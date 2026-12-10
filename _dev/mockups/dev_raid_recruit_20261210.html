@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>공대 모집 조건 — 목업</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-gov-dynamic-subset.min.css">
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<link rel="stylesheet" href="../../css/styles.css">
+<!--
+  [2026-12-10 목업 · 공대 모집 조건 칸 · 결정대기 2026-12-08 「recruitMinLevel · recruitNote」 ① · Claude 2]
+  데이터: raids.recruitMinLevel(정수 1~200 · 비우면 조건 없음) · raids.recruitNote(≤100자 · 비우면 없음). 운영 규칙(K1 a85a4461) 그대로 공대장만 저장(에뮬레이터 4/4).
+  새 CSS 클래스 · hex 0 — 마크업은 라이브 그대로(설정 탭 rdRenderSettings · 찾기 줄 renderRaidList .tr-room · 신청 창 #applyRaidModal) + 칸만 더함.
+  ① 설정 탭: 「모집 상태」 줄(.rd-form-half · 오른쪽 칸이 비어 있음)에 「최소 레벨」 · 그 아래 「모집 조건」 한 줄(.rd-form-full)
+  ② 찾기 줄: 둘째 줄에 회색 .tr-tag 「Lv.120+」 — PC = 상태 · Lv · 인원 · 활동 / ≤760 = 상태 · Lv(있으면 · 없으면 지금처럼 활동 또는 인원)
+  ③ 신청 창: 「공대:」 아래 한 줄 「모집 조건 Lv.120 이상 · {메모}」(글자 · 상자 없음) · 고른 캐릭터 레벨이 낮으면 기존 .alert(경고 톤) 한 줄 — 신청은 막지 않음
+-->
+<style>
+  /* 목업 틀만 */
+  body{ background:var(--bg); color:var(--text); margin:0; }
+  .mk-wrap{ max-width:1100px; margin:0 auto; padding:24px 16px 64px; }
+  .mk-top{ display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:8px; }
+  .mk-top h1{ font-size:var(--text-xl, 20px); margin:0 auto 0 0; }
+  .mk-note{ color:var(--text-sub); line-height:1.6; margin:4px 0 16px; font-size:var(--text-sm); }
+  .mk-h2{ font-size:var(--text-lg, 17px); margin:36px 0 6px; }
+  .mk-m{ font-size:var(--text-sm); color:var(--text-sub); margin:0 0 10px; line-height:1.6; }
+  .mk-frame{ border:1px dashed var(--border); border-radius:var(--radius); padding:12px; }
+  .mk-phone{ width:375px; max-width:100%; }
+  .mk-row2{ display:flex; flex-wrap:wrap; gap:16px; align-items:flex-start; }
+  .mk-frame .modal{ position:static; box-shadow:none; border:1px solid var(--border); }
+  [data-theme="dark"] .mk-frame .modal{ background:var(--surface); }
+</style>
+</head>
+<body>
+<div class="mk-wrap">
+  <div class="mk-top">
+    <h1>공대 모집 조건 — 설정 · 찾기 줄 · 신청 창</h1>
+    <button class="btn btn-outline btn-sm" type="button" onclick="document.documentElement.dataset.theme = document.documentElement.dataset.theme==='dark'?'light':'dark'">라이트 / 다크</button>
+  </div>
+  <p class="mk-note">공대장이 「최소 레벨」과 「모집 조건」 한 줄을 적으면 찾기 줄에 레벨 칩이 붙고, 신청 창에서 조건과 내 캐릭터 레벨을 같이 봅니다. 조건은 안내일 뿐 신청을 막지 않습니다. 비워 두면 지금과 똑같습니다.</p>
+
+  <!-- ① 설정 탭 -->
+  <h2 class="mk-h2">① 공대 설정 탭 (공대장만 저장 · 부공대장은 지금처럼 읽기만)</h2>
+  <p class="mk-m">「모집 상태」 줄 오른쪽 빈칸에 「최소 레벨」(숫자 · 비우면 조건 없음) · 그 아래 「모집 조건」 한 줄(100자). 「공대 설명」은 그대로.</p>
+  <div class="mk-frame" id="mkSettings">
+    <div class="rd-tab-body">
+      <div class="card">
+        <div style="font-size:var(--text-md);font-weight:700;margin-bottom:20px;color:var(--text);">공대 설정</div>
+        <div class="rd-form-grid">
+          <div><label class="rd-form-label">공대명 *</label><input class="rd-form-input" type="text" value="장미공대"></div>
+          <div><label class="rd-form-label">보스 *</label><select class="rd-form-input"><option>혼테일</option></select></div>
+        </div>
+        <div class="rd-form-grid">
+          <div><label class="rd-form-label">최대 인원 <span style="font-weight:400;color:var(--text-sub);font-size:var(--text-2xs);">(최대 200명)</span></label><input class="rd-form-input" type="number" value="12"></div>
+          <div><label class="rd-form-label">클리어 시간</label><input class="rd-form-input" type="text" placeholder="예) 23:00~23:30" value="22:00~22:40"></div>
+        </div>
+        <div class="rd-form-full">
+          <label class="rd-form-label">공대 설명</label>
+          <div style="font-size:var(--text-2xs);color:var(--text-sub);margin:-2px 0 6px;line-height:1.5;">어떤 공대인가요? 활동 시간, 분위기, 참여 조건 등을 자유롭게 적어주세요.</div>
+          <textarea class="rd-form-input" rows="3" style="resize:vertical;">주 2회 화 · 목 밤 10시 · 초보 환영</textarea>
+        </div>
+        <div class="rd-form-half">
+          <div><label class="rd-form-label">모집 상태</label><select class="rd-form-input"><option>모집중</option></select></div>
+          <!-- 새 칸 1 -->
+          <div><label class="rd-form-label">최소 레벨 <span style="font-weight:400;color:var(--text-sub);font-size:var(--text-2xs);">(비우면 조건 없음)</span></label><input class="rd-form-input" type="number" min="1" max="200" placeholder="예) 120" value="120"></div>
+        </div>
+        <!-- 새 칸 2 -->
+        <div class="rd-form-full">
+          <label class="rd-form-label">모집 조건 <span style="font-weight:400;color:var(--text-sub);font-size:var(--text-2xs);">(신청 창에 보여요 · 100자)</span></label>
+          <input class="rd-form-input" type="text" maxlength="100" placeholder="예) 디스코드 필수 · 주 2회 이상" value="디스코드 필수 · 주 2회 이상">
+        </div>
+        <div class="rd-form-full" style="margin-top:16px;padding-top:16px;border-top:1px solid var(--row-line);color:var(--text-sub);font-size:var(--text-sm);">… 공대 아이콘 · 저장 줄(그대로)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ② 찾기 줄 -->
+  <h2 class="mk-h2">② 공대 찾기 줄</h2>
+  <p class="mk-m">둘째 줄에 회색 칩 「Lv.120+」. 조건 없는 공대는 지금과 같습니다. 폰(≤760)은 칸이 좁아(상태 38 + 칩 하나) 레벨 칩이 활동 · 인원 칩 자리를 대신합니다.</p>
+  <div class="mk-row2">
+    <div class="mk-frame" style="flex:1 1 560px;" id="mkRowsPc">
+      <div class="tr-room"><span class="tr-gi">장</span><div class="tr-txt"><div class="tr-room-nm"><span>장미공대</span><span class="tr-tag">혼테일</span></div>
+        <div class="tr-room-meta"><span class="tr-tag is-live">모집중</span><span class="tr-tag">Lv.120+</span><span class="tr-tag">8명</span><span class="tr-tag">3일 전 정산</span></div></div>
+        <button type="button" class="tr-go is-primary" aria-label="신청"><span class="material-icons">person_add</span></button></div>
+      <div class="tr-room"><span class="tr-gi">참</span><div class="tr-txt"><div class="tr-room-nm"><span>참깨원정대</span><span class="tr-tag">자쿰</span></div>
+        <div class="tr-room-meta"><span class="tr-tag is-live">모집중</span><span class="tr-tag">5명</span><span class="tr-tag">어제 정산</span></div></div>
+        <button type="button" class="tr-go is-primary" aria-label="신청"><span class="material-icons">person_add</span></button></div>
+    </div>
+    <div class="mk-frame mk-phone" id="mkRowsPhone">
+      <div class="tr-room"><span class="tr-gi">장</span><div class="tr-txt"><div class="tr-room-nm"><span>장미공대</span><span class="tr-tag">혼테일</span></div>
+        <div class="tr-room-meta"><span class="tr-tag is-live">모집중</span><span class="tr-tag">Lv.120+</span></div></div>
+        <button type="button" class="tr-go is-primary" aria-label="신청"><span class="material-icons">person_add</span></button></div>
+      <div class="tr-room"><span class="tr-gi">참</span><div class="tr-txt"><div class="tr-room-nm"><span>참깨원정대</span><span class="tr-tag">자쿰</span></div>
+        <div class="tr-room-meta"><span class="tr-tag is-live">모집중</span><span class="tr-tag">어제</span></div></div>
+        <button type="button" class="tr-go is-primary" aria-label="신청"><span class="material-icons">person_add</span></button></div>
+    </div>
+  </div>
+
+  <!-- ③ 신청 창 -->
+  <h2 class="mk-h2">③ 가입 신청 창</h2>
+  <p class="mk-m">「공대:」 아래 「모집 조건」 한 줄(상자 없음 · 레벨 · 메모). 고른 캐릭터가 최소 레벨보다 낮으면 기존 경고 띠(.alert) 한 줄 — 「신청」 단추는 그대로 눌립니다. 캐릭터를 바꾸면 띠가 사라지거나 나타납니다.</p>
+  <div class="mk-row2">
+    <div class="mk-frame" id="mkApplyLow">
+      <div class="modal" style="max-width:460px;width:auto;">
+        <h2 style="margin-bottom:20px;">공대원 가입 신청</h2>
+        <div style="font-size:var(--text-base);font-weight:600;color:var(--text-sub);margin-bottom:6px;">공대: <span style="color:var(--text);">장미공대</span></div>
+        <div style="font-size:var(--text-sm);color:var(--text-sub);margin-bottom:14px;line-height:1.5;">모집 조건 <span style="color:var(--text);">Lv.120 이상 · 디스코드 필수 · 주 2회 이상</span></div>
+        <div class="form-group" style="margin-bottom:14px;"><label>신청 캐릭터</label><select class="krds-select" style="width:100%;"><option>들깨 · 보우마스터 · Lv.95</option></select></div>
+        <div class="alert" style="margin-bottom:14px;"><span>이 캐릭터는 Lv.95 — 모집 조건(Lv.120 이상)보다 낮아요. 신청은 할 수 있어요.</span></div>
+        <div style="background:var(--bg);border-radius:10px;padding:14px 16px;margin-bottom:14px;border:1px solid var(--border);color:var(--text-sub);font-size:var(--text-sm);">내 캐릭터 정보(그대로)</div>
+        <div class="form-group"><label>공대장에게 남길 메시지 <span style="font-weight:400;color:var(--text-sub);">(선택)</span></label><input type="text" placeholder="자기소개, 참여 가능 시간 등"></div>
+        <div class="modal-actions"><button class="btn btn-outline" type="button">취소</button><button class="btn btn-primary" type="button">신청</button></div>
+      </div>
+    </div>
+    <div class="mk-frame mk-phone" id="mkApplyOk">
+      <div class="modal" style="width:auto;">
+        <h2 style="margin-bottom:20px;">공대원 가입 신청</h2>
+        <div style="font-size:var(--text-base);font-weight:600;color:var(--text-sub);margin-bottom:6px;">공대: <span style="color:var(--text);">장미공대</span></div>
+        <div style="font-size:var(--text-sm);color:var(--text-sub);margin-bottom:14px;line-height:1.5;">모집 조건 <span style="color:var(--text);">Lv.120 이상 · 디스코드 필수 · 주 2회 이상</span></div>
+        <div class="form-group" style="margin-bottom:14px;"><label>신청 캐릭터</label><select class="krds-select" style="width:100%;"><option>참깨 · 나이트로드 · Lv.131</option></select></div>
+        <div style="background:var(--bg);border-radius:10px;padding:14px 16px;margin-bottom:14px;border:1px solid var(--border);color:var(--text-sub);font-size:var(--text-sm);">내 캐릭터 정보(그대로)</div>
+        <div class="modal-actions"><button class="btn btn-outline" type="button">취소</button><button class="btn btn-primary" type="button">신청</button></div>
+      </div>
+      <p class="mk-m" style="margin-top:8px;">375 · 조건을 넘는 캐릭터 = 경고 없음</p>
+    </div>
+  </div>
+
+  <h2 class="mk-h2">하지 않는 것</h2>
+  <p class="mk-m">신청 막기 · 자동 거절 · 레벨 외 조건 칸(직업 · 스공) · 새 화면 · 새 CSS. 레벨 칸은 사용자가 적은 내 캐릭터 레벨을 그대로 봅니다(레벨이 없는 캐릭터 = 경고 없음). 부공대장 저장은 규칙상 거부 — 설정 탭이 지금처럼 공대장에게만 열려 있어 화면 변화 없음.</p>
+</div>
+</body>
+</html>

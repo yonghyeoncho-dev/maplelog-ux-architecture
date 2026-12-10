@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>광고 배치 비교 — 앵커 · 상태 · 밀림</title>
+<link rel="stylesheet" href="../../../../css/styles.css">
+<style>
+  /* 실험실 조작판 — 색은 :root 토큰만 · 운영 .btn 사다리 그대로 */
+  body{margin:0;background:var(--bg);color:var(--text)}
+  .al{max-width:1600px;margin:0 auto;padding:var(--space-16)}
+  .al h1{font-size:var(--text-lg);margin:0 0 4px}
+  .al .lead{color:var(--text-sub);font-size:var(--text-sm);margin:0 0 var(--space-12)}
+  .al-ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:var(--space-8) var(--space-16);background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius);padding:var(--space-12) var(--space-16);margin-bottom:var(--space-12)}
+  .al-g{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+  .al-g > span{font-size:var(--text-xs);color:var(--text-sub);width:100%}
+  .al-g .btn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--card-bg)}
+  .al-sum{display:flex;flex-wrap:wrap;gap:var(--space-8);margin-bottom:var(--space-12)}
+  .al-kpi{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius);padding:8px 12px;font-size:var(--text-xs);color:var(--text-sub)}
+  .al-kpi b{display:block;font-size:var(--text-lg);color:var(--text)}
+  .al-kpi.is-bad b{color:var(--color-danger)}
+  .al-body{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:var(--space-16);align-items:start}
+  .al-body > *{min-width:0}
+  @media (max-width:1100px){ .al-body{grid-template-columns:1fr} }
+  .al-stage{background:var(--surface-alt);border:1px solid var(--border);border-radius:var(--radius);padding:var(--space-8);overflow:hidden}
+  .al-wrap{position:relative;overflow:hidden;margin:0 auto;box-shadow:0 0 0 1px var(--border)}
+  .al-wrap iframe{border:0;transform-origin:0 0;display:block;background:var(--bg)}
+  .al-cap{font-size:var(--text-xs);color:var(--text-sub);margin:0 0 6px}
+  .al-tbl{display:block;overflow-x:auto;max-width:100%;width:100%;border-collapse:collapse;font-size:var(--text-xs);background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:var(--space-12)}
+  .al-tbl th,.al-tbl td{padding:6px 8px;border-bottom:1px solid var(--row-line);text-align:right;white-space:nowrap}
+  .al-tbl th:first-child,.al-tbl td:first-child{text-align:left}
+  .al-tbl th{color:var(--text-sub);font-weight:600}
+  .al-tbl .bad{color:var(--color-danger);font-weight:700}
+  .al-note{font-size:var(--text-xs);color:var(--text-sub);line-height:1.6}
+</style>
+</head>
+<body>
+<div class="al">
+  <h1>광고 배치 비교 — 앵커 ON/OFF × 정상 · 로딩 · 빈 · 차단</h1>
+  <p class="lead">실제 styles.css · 가짜 화면 · 광고 스크립트 0. 규격 <code>_dev/정찰/광고아키텍처_20261210.md</code> §5. 가운데 화면은 고른 폭 그대로(미디어 쿼리 실제 적용) · 넓으면 줄여 보여 준다. 숫자는 화면 안에서 잰 값.</p>
+
+  <div class="al-ctl">
+    <div class="al-g" data-k="screen"><span>화면</span>
+      <button class="btn btn-outline btn-sm" data-v="home">홈</button><button class="btn btn-outline btn-sm" data-v="items">아이템</button><button class="btn btn-outline btn-sm" data-v="settle">정산 · 타이머(밑 고정 부품)</button></div>
+    <div class="al-g" data-k="width"><span>화면 폭</span>
+      <button class="btn btn-outline btn-sm" data-v="1920">1920</button><button class="btn btn-outline btn-sm" data-v="1600">1600</button><button class="btn btn-outline btn-sm" data-v="1440">1440</button><button class="btn btn-outline btn-sm" data-v="1280">1280</button><button class="btn btn-outline btn-sm" data-v="1024">1024</button><button class="btn btn-outline btn-sm" data-v="768">768</button><button class="btn btn-outline btn-sm" data-v="375">375</button></div>
+    <div class="al-g" data-k="band"><span>띠 슬롯 상태(H1 · I1 · F1)</span>
+      <button class="btn btn-outline btn-sm" data-v="filled">정상</button><button class="btn btn-outline btn-sm" data-v="loading">로딩</button><button class="btn btn-outline btn-sm" data-v="empty">빈(미수신)</button><button class="btn btn-outline btn-sm" data-v="blocked">차단</button></div>
+    <div class="al-g" data-k="inline"><span>본문 슬롯 상태(I3)</span>
+      <button class="btn btn-outline btn-sm" data-v="filled">정상</button><button class="btn btn-outline btn-sm" data-v="loading">로딩</button><button class="btn btn-outline btn-sm" data-v="empty">빈(미수신)</button><button class="btn btn-outline btn-sm" data-v="blocked">차단</button></div>
+    <div class="al-g" data-k="anchor"><span>앵커 광고(폰 밑 고정 · 운영 = 켜짐 유지 확정)</span><button class="btn btn-outline btn-sm" data-v="1">켜짐</button><button class="btn btn-outline btn-sm" data-v="0">꺼짐</button></div>
+    <div class="al-g" data-k="label"><span>「광고」 라벨(결정 ①)</span><button class="btn btn-outline btn-sm" data-v="1">켬</button><button class="btn btn-outline btn-sm" data-v="0">끔(지금)</button></div>
+    <div class="al-g" data-k="reserve"><span>본문 예약 높이(결정 ②)</span><button class="btn btn-outline btn-sm" data-v="1">켬(280 · 폰 250)</button><button class="btn btn-outline btn-sm" data-v="0">끔(지금)</button></div>
+    <div class="al-g" data-k="collapse"><span>차단 빈칸 접기(결정 ③)</span><button class="btn btn-outline btn-sm" data-v="1">켬</button><button class="btn btn-outline btn-sm" data-v="0">끔(지금)</button></div>
+    <div class="al-g" data-k="timerVar"><span>미래 하단 단추(가정) — 앵커 변수</span><button class="btn btn-outline btn-sm" data-v="1">씀(규격)</button><button class="btn btn-outline btn-sm" data-v="0">안 씀</button></div>
+    <div class="al-g" data-k="theme"><span>테마</span><button class="btn btn-outline btn-sm" data-v="light">라이트</button><button class="btn btn-outline btn-sm" data-v="dark">다크</button></div>
+  </div>
+
+  <div class="al-sum" id="alSum" aria-live="polite"></div>
+
+  <div class="al-body">
+    <div class="al-stage" id="alStage">
+      <p class="al-cap" id="alCap"></p>
+      <div class="al-wrap" id="alWrap"><iframe id="alFrame" src="frame.html" title="광고 배치 화면"></iframe></div>
+    </div>
+    <div>
+      <table class="al-tbl" id="alSlots"></table>
+      <table class="al-tbl" id="alParts"></table>
+      <div class="al-note">
+        <p><b>밀림(로딩→최종)</b> = 같은 설정에서 광고가 오기 전(로딩) 높이와 온 뒤 높이의 차이 — 그 자리 아래 콘텐츠가 그만큼 움직인다(+ 아래로 · − 위로 접힘). <b>첫 화면 밀림 합</b> = 첫 화면 안에 있는 자리들의 + 밀림 합.</p>
+        <p><b>지금 운영</b>: 띠는 채우는 순간 높이를 잡는다(로딩 = 정상 높이) · 본문은 예약 없음(0 → 광고 높이) · 미수신은 접힘 · 차단은 띠가 빈칸으로 남고 본문은 0(여백 16×2 남음).</p>
+        <p><b>앵커</b>: 구글 자동 광고라 사이트 층보다 위 — 사이트는 <code>--lz-anchor-h</code>(앵커 높이 + 8)만큼 밑 고정 부품을 올려 비켜 준다. 빨간 테두리 = 앵커와 겹치는 부품.</p>
+        <p>본문 광고 높이(넓은 칸 280 · 폰 250)와 앵커 높이(124)는 대표값이다 — 실제는 구글이 정한다.</p>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  const cfg = { screen:'settle', width:'375', band:'filled', inline:'filled', anchor:'1', label:'0', reserve:'0', collapse:'0', timerVar:'1', theme:'light' };
+  const VH = { 375:812, 768:1024 };
+  const frame = document.getElementById('alFrame'), wrap = document.getElementById('alWrap'), stage = document.getElementById('alStage');
+  const fmt = n => (n > 0 ? '+' : '') + n;
+
+  function sync(){
+    document.querySelectorAll('.al-g').forEach(g => g.querySelectorAll('[data-v]').forEach(b => b.setAttribute('aria-pressed', String(cfg[g.dataset.k] === b.dataset.v))));
+    document.documentElement.dataset.theme = cfg.theme;
+  }
+  function size(){
+    const W = Number(cfg.width), H = VH[W] || 900, avail = stage.clientWidth - 16, s = Math.min(1, avail / W);
+    frame.style.width = W + 'px'; frame.style.height = H + 'px'; frame.style.transform = 'scale(' + s + ')';
+    wrap.style.width = Math.round(W * s) + 'px'; wrap.style.height = Math.round(H * s) + 'px';
+    document.getElementById('alCap').textContent = W + ' × ' + H + (s < 1 ? ' · ' + Math.round(s * 100) + '% 로 줄여 보임' : ' · 실제 크기');
+  }
+  function render(r){
+    const K = (label, v, bad) => '<div class="al-kpi' + (bad ? ' is-bad' : '') + '">' + label + '<b>' + v + '</b></div>';
+    const ov = r.parts.reduce((a, p) => a + (p.overlap > 0 ? 1 : 0), 0);
+    document.getElementById('alSum').innerHTML = K('첫 화면 밀림 합', r.foldShift + 'px', r.foldShift > 0) + K('광고 높이 합(여백 포함)', r.adTotal + 'px') + K('문서 높이', r.docH + 'px')
+      + K('가로 넘침', r.overflow ? '있음' : '0', r.overflow) + K('앵커와 겹치는 부품', ov + '개', ov > 0);
+    document.getElementById('alSlots').innerHTML = '<tr><th>자리</th><th>종류 · 상태</th><th>위치 y</th><th>로딩 높이</th><th>최종 높이</th><th>밀림</th><th>첫 화면</th></tr>'
+      + r.slots.map(s => '<tr><td>' + s.id + '</td><td>' + (s.kind === 'band' ? '띠' : '본문') + ' · ' + ({filled:'정상', loading:'로딩', empty:'빈', blocked:'차단'})[s.state] + '</td><td>' + s.top + '</td><td>' + s.load + '</td><td>' + s.fin + '</td><td class="' + (s.delta > 0 && s.first ? 'bad' : '') + '">' + fmt(s.delta) + '</td><td>' + (s.first ? '안' : '밖') + '</td></tr>').join('');
+    document.getElementById('alParts').innerHTML = '<tr><th>밑 고정 부품</th><th>화면 밑에서</th><th>앵커와 겹침</th></tr>'
+      + (r.parts.length ? r.parts.map(p => '<tr><td>' + p.name + '</td><td>' + p.bottom + 'px</td><td class="' + (p.overlap > 0 ? 'bad' : '') + '">' + p.overlap + 'px</td></tr>').join('') : '<tr><td colspan="3">이 화면에는 밑 고정 부품 없음(정산 · 타이머 화면에서 보임)</td></tr>');
+  }
+  function apply(){
+    sync(); size();
+    const w = frame.contentWindow;
+    if(!w || !w.lab) return;
+    // 크기를 바꾼 뒤 한 프레임 기다려 미디어 쿼리가 걸린 상태에서 그린다
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      const c = Object.assign({}, cfg, { anchor: cfg.anchor === '1', label: cfg.label === '1', reserve: cfg.reserve === '1', collapse: cfg.collapse === '1', timerVar: cfg.timerVar === '1' });
+      render(w.lab.apply(c));
+    }));
+  }
+  document.querySelectorAll('.al-g').forEach(g => g.addEventListener('click', e => {
+    const b = e.target.closest('[data-v]'); if(!b) return; cfg[g.dataset.k] = b.dataset.v; apply();
+  }));
+  frame.addEventListener('load', apply);
+  let rt = 0; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(apply, 150); });
+  window.alLab = { cfg, apply };   // 시험용
+  sync(); size();
+})();
+</script>
+</body>
+</html>

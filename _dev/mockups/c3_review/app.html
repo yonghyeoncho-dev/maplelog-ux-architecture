@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>로그지지 — 검토용 실제 화면(가짜 데이터)</title>
+<meta name="robots" content="noindex">
+<!--
+  [2026-12-10 통합 UX 검토 · Claude 3] 진짜 앱(/maplelog-ux-architecture/_app/index.html)을 가짜 firebase 로 띄우는 적재기. 허브 서버(node _dev/mockups/ux_review/serve.js) 아래에서 연다 — 별도 서버 0.
+  - /index.html 을 받아 Firebase SDK · 광고 스크립트(adsbygoogle · lz-ads)를 빼고 _dev/tools/_fake_firebase_boot.js(가짜 로그인 U1 · 가짜 DB · 운영 주소 요청 막음)를 앞에 넣어 그대로 그린다.
+  - 운영 Firebase 요청 0 · 광고 요청 0 · 쓰기는 이 탭 메모리에만. 제품 코드 0.
+  - home=ASIS|IMP|A|B|C|E 이면(이름 main 은 앱의 아이템 거르기 쿼리와 겹쳐 강화 시뮬로 착지 — 쓰지 않음) 메인 2.0 비교 — C5 가상 슬롯(vslot.js · 운영 H1 상자 그대로 · ad=filled|loading|empty|blocked) · 고확 예시 기록(seed_main.js) · inject_main.js
+    · [12-10 사용자 최우선] frame=A|B|C 를 함께 주면 inject_frame.js 도 얹는다(메인 안 × 프레임 × 메뉴 × 머리 검색 한 화면) — 메인 화면에서는 메인 2.0 광고 규칙 우선(프레임 광고 칸 0 · H1 하나 · 첫 화면 밖) · 다른 화면은 프레임 규칙 그대로
+  - mc=now|new 이면 내 캐릭터 P1 · P3 · P4 목업(_dev/mockups/mychar_p134_20261210 · 예시 캐릭터 다섯 · 내 보스 줄) — 프레임 주입 없음
+  - 쿼리: nav=ASIS|A|B|C|D · ia=base|alt · frame=ASIS|A|B|C · ad=normal|empty|loading · label · reserve · collapse · anchor(0|1) · guest=1 · theme=light|dark · q=통합검색어 · srch=0(지금 검색 그대로) · 해시 = 화면(#items 등)
+-->
+</head>
+<body>
+<p style="font-family:sans-serif;color:#888;padding:24px">불러오는 중…</p>
+<script>
+(async function(){
+  const q = new URLSearchParams(location.search);
+  const theme = q.get('theme') === 'dark' ? 'dark' : 'light';
+  const nav = (q.get('nav') || 'ASIS').toUpperCase();
+  const main = q.get('home') ? q.get('home').toUpperCase() : '';
+  const mc = (q.get('mc') || '').toLowerCase();   // [2026-12-10 내 캐릭터 P1 · P3 · P4] now = 지금(예시 캐릭터 다섯만) · new = 목업 얹기
+  let h = await (await fetch('/maplelog-ux-architecture/_app/index.html', { cache: 'no-store' })).text();
+  const pre = '<base href="/maplelog-ux-architecture/">'
+    + '<script>window.__GUEST=' + (q.get('guest') === '1') + ';window.__LAT=5;window.__AUTHMS=100;'
+    + 'try{localStorage.setItem("erp-theme",' + JSON.stringify(theme) + ');localStorage.setItem("_membersMigrated_v1","1");}catch(e){}<\/script>'
+    + '<script src="/maplelog-ux-architecture/_dev/tools/_fake_firebase_boot.js"><\/script>'
+    + (main ? '<script src="/maplelog-ux-architecture/_dev/mockups/c3_review/seed_main.js"><\/script>' : '')
+    + (mc ? '<script src="/maplelog-ux-architecture/_dev/mockups/mychar_p134_20261210/seed.js"><\/script>' : '');
+  h = h.replace(/<script[^>]*src="https:\/\/(?:www\.gstatic\.com\/firebasejs|pagead2\.googlesyndication\.com)[^"]*"[^>]*><\/script>/g, '')
+       .replace(/<script[^>]*src="js\/lz-ads\.js[^"]*"[^>]*><\/script>/g, '')
+       .replace(/<head>/i, '<head>' + pre);
+  const post = (q.get('srch') === '0' ? '' : '<script src="/maplelog-ux-architecture/_dev/mockups/search_guide_20261210/inject_search.js"><\/script>')
+    + (main ? '<script src="/maplelog-ux-architecture/_dev/mockups/c3_review/inject_main.js"><\/script><script src="/maplelog-ux-architecture/_dev/mockups/ux_review/ad_layout/vslot.js"><\/script>'
+            + (['A', 'B', 'C'].includes((q.get('frame') || '').toUpperCase()) ? '<script src="/maplelog-ux-architecture/_dev/mockups/c3_review/inject_frame.js"><\/script>' : '')
+            : mc ? (mc === 'new' ? '<script src="/maplelog-ux-architecture/_dev/mockups/mychar_p134_20261210/inject.js"><\/script>' : '')
+            : '<script src="/maplelog-ux-architecture/_dev/mockups/c3_review/inject_frame.js"><\/script>')
+    + (nav !== 'ASIS' ? '<script src="/maplelog-ux-architecture/_dev/mockups/search_guide_20261210/inject_nav.js"><\/script>' : '')
+    + (q.get('q') ? '<script>setTimeout(function(){var i=document.getElementById("mhSearch");if(!i)return;i.focus();i.value=' + JSON.stringify(q.get('q')) + ';lzMainSearch();},2500);<\/script>' : '');
+  h = h.replace(/<\/body>/i, post + '</body>');
+  document.open(); document.write(h); document.close();
+})();
+</script>
+</body>
+</html>

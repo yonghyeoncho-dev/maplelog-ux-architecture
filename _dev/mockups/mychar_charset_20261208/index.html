@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>내 캐릭터 × 세팅 시뮬 — 목업 개요 2026-12-08</title>
+<!-- 목업 전용 · 구현 아님. 이 파일을 브라우저로 바로 열면 된다(서버 없이도 됨). 프로토타입 = proto.html -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-gov-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+<link rel="stylesheet" href="../../../css/styles.css">
+<style>
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:'Pretendard GOV',-apple-system,sans-serif;font-size:var(--text-base);line-height:1.6}
+*{box-sizing:border-box}
+.w{max-width:1280px;margin:0 auto;padding:var(--space-24) var(--space-16) 80px}
+h1{font-size:var(--text-xl);margin:0}
+h2{font-size:var(--text-lg);margin:var(--space-32, 32px) 0 var(--space-12)}
+.sub{color:var(--text-sub-strong);margin:var(--space-4) 0 var(--space-16)}
+.bar{display:flex;flex-wrap:wrap;gap:var(--space-8);align-items:center}
+.bar a,.bar button{display:inline-flex;align-items:center;gap:var(--space-4);border:1px solid var(--border);background:var(--card-bg);border-radius:var(--radius-pill);padding:var(--space-6) var(--space-12);color:var(--text);text-decoration:none;font:inherit;font-size:var(--text-sm);cursor:pointer}
+.bar a.pri{background:var(--accent);border-color:var(--accent);color:var(--krds-gray-0);font-weight:700}
+.frames{display:grid;grid-template-columns:minmax(0,1fr) 410px;gap:var(--space-16);align-items:start}
+.fr{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden}
+.fr .h{display:flex;gap:var(--space-8);align-items:center;padding:var(--space-8) var(--space-12);border-bottom:1px solid var(--border);font-size:var(--text-sm);font-weight:700}
+.fr .h select{margin-left:auto;font:inherit;font-size:var(--text-sm);padding:2px var(--space-6);border:1px solid var(--border);border-radius:var(--radius-md);background:var(--card-bg);color:var(--text)}
+.pc{position:relative;height:620px;overflow:hidden}
+.pc iframe{position:absolute;left:0;top:0;width:1440px;height:1240px;border:0;transform-origin:0 0}
+.ph{display:flex;justify-content:center;padding:var(--space-12);background:var(--surface-alt)}
+.ph iframe{width:390px;height:780px;border:1px solid var(--border);border-radius:28px;background:var(--bg)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:var(--space-10)}
+.st{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius-lg);padding:var(--space-12)}
+.st b{display:block}
+.st span{font-size:var(--text-sm);color:var(--text-sub-strong)}
+.st a{font-size:var(--text-sm);color:var(--accent)}
+table{width:100%;border-collapse:collapse;background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;font-size:var(--text-sm)}
+th,td{text-align:left;padding:var(--space-10) var(--space-12);border-top:1px solid var(--border);vertical-align:top}
+th{background:var(--surface-alt);color:var(--text-sub-strong);font-weight:700;border-top:0}
+td b{white-space:nowrap}
+.dec{display:grid;gap:var(--space-10)}
+.dec .q{background:var(--card-bg);border:1px solid var(--accent);border-radius:var(--radius-lg);padding:var(--space-12) var(--space-16)}
+.dec .q b{color:var(--accent)}
+.dec .q span{display:block;font-size:var(--text-sm);color:var(--text-sub-strong)}
+ul{margin:var(--space-4) 0;padding-left:1.2em}
+.pill{display:inline-block;font-size:var(--text-xs);font-weight:700;border:1px solid currentColor;border-radius:var(--radius-pill);padding:0 var(--space-6)}
+.pill.ok{color:var(--color-success-strong, var(--color-success))} .pill.ex{color:var(--color-warn)}
+@media (max-width: 980px){ .frames{grid-template-columns:minmax(0,1fr)} .pc{display:none} }
+</style>
+</head>
+<body>
+<div class="w">
+  <h1>내 캐릭터 × 세팅 시뮬레이터 — UI/UX 목업</h1>
+  <p class="sub">2026-12-08 · Claude 3 · 가지 <code>mockup/mychar-charset-20261208</code>(바탕 <code>feat/char-setting-v2-20261207</code> f00364af) · 구현 아님 · 저장 0 · Firestore 0 · 이번 단계의 목표 = <b>디자인 승인</b></p>
+  <div class="bar">
+    <a class="pri" href="proto.html" target="_blank"><span class="material-icons">open_in_new</span>프로토타입 열기(클릭해 보기)</a>
+    <a href="proto.html?t=dark" target="_blank">다크로 열기</a>
+    <button onclick="document.documentElement.toggleAttribute('data-theme');document.documentElement.getAttribute('data-theme')!==null&&document.documentElement.setAttribute('data-theme','dark');sync()"><span class="material-icons">contrast</span>이 페이지 테마</button>
+  </div>
+
+  <h2>한눈에 — PC 1440 · 폰 390</h2>
+  <div class="frames">
+    <div class="fr"><div class="h"><span class="material-icons">desktop_windows</span>PC 1440(줄여 보임)<select id="pcS" onchange="sync()"></select></div><div class="pc"><iframe id="pcF" title="PC 프로토타입"></iframe></div></div>
+    <div class="fr"><div class="h"><span class="material-icons">smartphone</span>폰 390<select id="phS" onchange="sync()"></select></div><div class="ph"><iframe id="phF" title="폰 프로토타입"></iframe></div></div>
+  </div>
+
+  <h2>주요 사용자 흐름</h2>
+  <div class="steps">
+    <div class="st"><b>① 내 캐릭터 카드</b><span>마이로그 › 캐릭터. 카드에 「등록 스공 | 세팅 계산」 두 칸 + 등급 · 「세팅 시뮬」 단추</span><br><a href="proto.html?s=card" target="_blank">열기 →</a></div>
+    <div class="st"><b>② 세팅 시뮬</b><span>캐릭터 머리 · 세팅 칩 · 게임 장비창 · 능력치 창 · 버프 · 오른쪽 결과 카드</span><br><a href="proto.html?s=sim" target="_blank">열기 →</a></div>
+    <div class="st"><b>③ 장비 바꾸기</b><span>칸 누름 → 서랍(폰 = 아래 시트) · 지금 장비 실제 값 · 후보마다 「바꾸면 최대 스공 ▲▼」</span><br><a href="proto.html?s=drawer" target="_blank">열기 →</a></div>
+    <div class="st"><b>④ 결과 · 비교</b><span>예상 범위 · 등급 · 등록 스공과 차이 · 저장한 세팅과 칸마다 비교 · 성장 기록</span><br><a href="proto.html?s=result" target="_blank">열기 →</a></div>
+    <div class="st"><b>⑤ 세팅 저장</b><span>덮어쓰기 / 새 세팅 · 메모 · 성장 기록에 남기기 — 등록 스공은 그대로</span><br><a href="proto.html?s=save" target="_blank">열기 →</a></div>
+    <div class="st"><b>⑥ 등록 스공 반영</b><span>따로 누르는 확인창 · 기준(버프 포함 / 버프 전) 고르기 · A 바로 · B 체크 뒤 · C/D 불가</span><br><a href="proto.html?s=apply" target="_blank">열기 →</a></div>
+  </div>
+
+  <h2>정해 주실 것(결정 필요)</h2>
+  <div class="dec">
+    <div class="q"><b>1. 들어가는 길</b> — 추천: 마이로그 캐릭터 카드 「세팅 시뮬」 + 내 캐릭터 화면 카드에도 같은 단추(메뉴 「세팅 시뮬레이터」는 캐릭터 고르기부터 시작)<span>사용자 결정 ①(2026-12-08 「독립 메뉴」)과 함께 갈 수 있다 — 화면 하나 · 들어가는 길 셋</span></div>
+    <div class="q"><b>2. 장비 칸 모양</b> — 추천: 게임 장비창형(캐릭터를 가운데 두고 둘레에 칸 · 이 목업)<span>지금 가지의 #charset 은 목록형 칸(이름 · 요약 글) — 게임형은 한눈에 빈 칸 · 강화 등급이 보이고, 목록형은 글이 많아 비교가 쉽다</span></div>
+    <div class="q"><b>3. 「등록 스공에 반영」을 열지 · 기준</b> — 추천: 별도 확인창 · 기본 기준 「버프 포함 최대」 · A 바로, B 는 체크 뒤, C/D 불가 · 출처 「세팅 시뮬 · 세팅 이름」 함께 저장<span>사용자 결정 ③(계산 스공 ≠ 등록 스공 · 명시적 동작만)의 화면 모양. 실제로 켜는 것은 별도 승인 판(HIGH RISK · 규칙 허용 목록)</span></div>
+    <div class="q"><b>4. 화면 자리</b> — 추천: 캐릭터 맥락 안(빵부스러기 「마이로그 › 캐릭터 › 이름 › 세팅 시뮬」)<span>독립 주소 #charset 은 그대로 두고 같은 화면을 연다</span></div>
+  </div>
+
+  <h2>디자인 결정(세션이 정한 것 · 피드백 주세요)</h2>
+  <table>
+    <tr><th style="width:190px">무엇</th><th>어떻게</th><th style="width:34%">왜</th></tr>
+    <tr><td><b>카드 「스펙」 칸</b></td><td>왼쪽 등록 스공(직접 입력 · 날짜) · 오른쪽 세팅 계산(첫 세팅 · 범위 · 등급 칩) · 차이 ▲▼</td><td>지금 마이로그 카드엔 스공이 없다 — 「세팅해 보면 얼마」를 카드에서 바로 보이게. 두 값을 나란히 둬 섞이지 않게</td></tr>
+    <tr><td><b>정확성 표현</b></td><td>A = 보통 숫자 · B · C = 점선 밑줄 + 「참고값」 칩 · D = 숫자 없이 「계산하지 않아요」 · 명중 · 회피 = 장비 합만</td><td>지시 「확인되지 않은 공식은 실제 값처럼 표현하지 않는다」 — 숫자 모양만 봐도 구분되게(색만으로 구분하지 않음)</td></tr>
+    <tr><td><b>게임 장비창</b></td><td>캐릭터 그림 가운데 · 왼쪽 머리 · 장신구 · 오른쪽 옷 · 아래 무기 · 투사체 · 방패 · 반지 넷 · +N 색 = 앱 강화 등급 · 가상 = 점선</td><td>「관리자 입력 화면」이 아니라 게임 캐릭터를 꾸미는 느낌 · 빈 칸이 한눈에</td></tr>
+    <tr><td><b>장비 서랍</b></td><td>PC 오른쪽 · 폰 아래 시트(86%) · 지금 장비 실제 값 · 실제 착용 / 가상 · 후보 목록에 「바꾸면 최대 스공 ▲▼」(같은 엔진 계산)</td><td>바꾸기 전에 효과를 본다 · 화면을 떠나지 않는다</td></tr>
+    <tr><td><b>결과 카드</b></td><td>PC 오른쪽 고정 · 폰 아래 결과 줄 → 결과 시트 · 범위 · 등급 · 버프 전 · 등록 스공 비교 · 바뀐 것 칩</td><td>어느 칸을 만져도 결과가 늘 보이게 · 바뀌면 잠깐 빛남</td></tr>
+    <tr><td><b>저장 ≠ 반영</b></td><td>「세팅 저장」(이 브라우저 · 성장 기록) 과 「등록 스공에 반영…」(확인창)을 다른 단추 · 다른 모양으로</td><td>저장했다고 공대 모집 스공이 바뀌면 안 된다(결정 ③)</td></tr>
+    <tr><td><b>폰</b></td><td>장비 | 능력치 | 버프 세 탭 · 스테퍼 44px · 입력 16px(확대 없음) · 아래 결과 줄 · 확인창 = 아래 시트</td><td>한 손 조작 · 긴 스크롤 대신 탭</td></tr>
+    <tr><td><b>디자인 시스템</b></td><td>styles.css 토큰만(hex 0) · 버튼 사다리(btn-primary · btn-fill · btn-outline · btn-link) · 마이로그 탭 · 카드 모양 그대로</td><td>새 부품(장비창 · 서랍 · 결과 카드 · 스펙 칸)은 승인 뒤 KRDS §3 에 등재</td></tr>
+  </table>
+
+  <h2>무엇이 진짜이고 무엇이 예시인가</h2>
+  <table>
+    <tr><th style="width:240px">항목</th><th>출처</th></tr>
+    <tr><td><span class="pill ok">진짜</span> 계산</td><td><code>js/char_calc.js</code>(cc1) — 세팅 시뮬 가지의 엔진 그대로. 나이트로드 · 아대는 게임 화면과 일치(A · 회귀 63/63) · 두손검 등은 B(확정 아님) · 마법 D</td></tr>
+    <tr><td><span class="pill ok">진짜</span> 아이템 이름 · 기본 능력치</td><td>로그지지 DB(<code>js/item_db*.js</code>) 행 복사 · 앱과 같은 조립 규칙</td></tr>
+    <tr><td><span class="pill ok">진짜</span> 버프 값</td><td><code>app.js MC_BUFF</code>(내 캐릭터 화면과 같은 표)</td></tr>
+    <tr><td><span class="pill ex">예시</span> 캐릭터 · 순수 스탯 · 장비 조합 · 작 결과 · 등록 스공 · 성장 기록</td><td>목업용으로 지어낸 값(달빛로드 · 강철검 · 새벽힐러) — 실제 사용자 데이터 0</td></tr>
+  </table>
+  <p class="sub">캡처(1440 · 390 · 375 × 라이트 · 다크): <code>_dev/shots/mychar_mockup_20261208/</code>(저장소에 올리지 않는 폴더) · 다시 만들기 <code>shot.py</code></p>
+</div>
+<script>
+const ST = [['card','① 카드'],['sim','② 세팅 시뮬'],['drawer','③ 장비 바꾸기'],['result','④ 결과'],['save','⑤ 저장'],['apply','⑥ 반영'],['sim&c=1','② 히어로(B)'],['sim&c=2','② 비숍(D)']];
+['pcS','phS'].forEach(id => { document.getElementById(id).innerHTML = ST.map(([v,l]) => '<option value="' + v + '">' + l + '</option>').join(''); });
+document.getElementById('pcS').value = 'sim';
+function sync(){
+  const dk = document.documentElement.getAttribute('data-theme') === 'dark' ? '&t=dark' : '';
+  document.getElementById('pcF').src = 'proto.html?s=' + document.getElementById('pcS').value + dk;
+  document.getElementById('phF').src = 'proto.html?s=' + document.getElementById('phS').value + dk;
+}
+function fit(){ const box = document.querySelector('.pc'); const f = document.getElementById('pcF'); const k = box.clientWidth / 1440; f.style.transform = 'scale(' + k + ')'; box.style.height = Math.round(1240 * k) + 'px'; }
+addEventListener('resize', fit); fit(); sync();
+</script>
+</body>
+</html>

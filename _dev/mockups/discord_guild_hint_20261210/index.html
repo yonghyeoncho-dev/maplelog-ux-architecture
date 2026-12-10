@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>목업 — 디스코드 서버 미입장 홈 띠(A) · 2026-12-10</title>
+<style>
+  body{font-family:system-ui,-apple-system,"Malgun Gothic",sans-serif;margin:24px;color:#222;line-height:1.6;max-width:1500px}
+  h1{font-size:20px;margin:0 0 4px} h2{font-size:16px;margin:28px 0 8px}
+  .note{color:#555;font-size:14px}
+  table{border-collapse:collapse;font-size:14px} td,th{border:1px solid #ccc;padding:6px 10px;text-align:left;vertical-align:top}
+  .shots{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start}
+  figure{margin:0} figcaption{font-size:13px;color:#555}
+  img{border:1px solid #ccc;display:block}
+</style>
+</head>
+<body>
+<h1>디스코드 서버 미입장 — 홈 띠(A) 목업</h1>
+<p class="note">목적: 디스코드로 로그인했지만 로그지지 디스코드 서버에 없는 회원에게 「알림 DM 이 안 오는 이유」를 홈에서 알린다(notificationLogs <code>no_mutual_guild</code> 21/73). 화면은 실제 홈에 띠를 넣어 찍었다(가짜 데이터 · 운영 0).</p>
+
+<h2>1. 모양 — 기존 「메인 대표 배너」(.hm-banner · KRDS §3-36 ⑤) 그대로</h2>
+<p class="note">새 부품 · 새 CSS 0. 칩 「안내」 · 제목 · 설명 한 줄 · 「서버 입장」(기존 초대 링크 · 새 탭) · 닫기(×).</p>
+<div class="shots">
+  <figure><img src="home_1440_light.png" width="720" alt="1440 라이트"><figcaption>1440 · 라이트</figcaption></figure>
+  <figure><img src="home_375_light.png" width="250" alt="375 라이트"><figcaption>375 · 라이트</figcaption></figure>
+  <figure><img src="home_1440_dark.png" width="720" alt="1440 다크"><figcaption>1440 · 다크</figcaption></figure>
+  <figure><img src="home_375_dark.png" width="250" alt="375 다크"><figcaption>375 · 다크</figcaption></figure>
+</div>
+
+<h2>2. 동작(제안)</h2>
+<table>
+  <tr><th>언제 뜨나</th><td>디스코드 연동 회원이 홈에 왔을 때 · 이 페이지에서 확인 한 번(기존 checkGuildMembership · B 토스트 · 알림 탭과 결과 공유) · 답이 「미입장」일 때만. 「모름」(확인 실패) · 미연동 · 비로그인은 안 뜬다</td></tr>
+  <tr><th>닫기</th><td>× → 7일 동안 숨김(브라우저 저장 한 칸 · 대표 배너의 「새 배너가 올 때까지」와 따로)</td></tr>
+  <tr><th>입장하면</th><td>다음 확인부터 안 뜬다(창으로 돌아오면 다시 확인 — 알림 탭과 같은 방식)</td></tr>
+  <tr><th>대표 배너와 겹칠 때</th><td><b>제안: 미입장 띠가 먼저</b>(본인 알림이 실제로 막힌 문제 · 닫으면 그 자리에 공지 배너가 다시 보인다). 다른 안: 공지 배너가 있으면 띠를 안 띄움</td></tr>
+  <tr><th>비용</th><td>홈에 올 때마다가 아니라 페이지당 1번 — 함수 1번 + Discord 멤버 조회 1번(봇 토큰)</td></tr>
+</table>
+
+<h2>3. 문구</h2>
+<table>
+  <tr><th>제목</th><td>디스코드 서버 입장이 필요해요</td></tr>
+  <tr><th>설명</th><td>같은 서버에 있어야 알림 DM이 와요 <span class="note">(375 에서 잘리지 않는 길이)</span></td></tr>
+  <tr><th>단추</th><td>서버 입장</td></tr>
+</table>
+
+<h2>4. 정할 것</h2>
+<ul>
+  <li>이 띠를 넣을지(홈 화면 구조 변경)</li>
+  <li>대표 배너와 겹칠 때 순서 — 권장: 미입장 띠 먼저</li>
+  <li>닫기 기간 — 권장: 7일</li>
+</ul>
+</body>
+</html>

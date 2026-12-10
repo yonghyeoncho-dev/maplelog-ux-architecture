@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>로그지지 IA — AS-IS / TO-BE (검토용)</title>
+<link rel="stylesheet" href="/maplelog-ux-architecture/css/styles.css">
+<style>
+  /* 검토 전용(목업 폴더 · 배포 안 됨) — 색은 :root 토큰만 */
+  body{margin:0;background:var(--bg);color:var(--text);font-family:Pretendard GOV,Pretendard,sans-serif;font-size:var(--text-sm)}
+  .ia-wrap{max-width:1280px;margin:0 auto;padding:var(--space-24) var(--space-16)}
+  .ia-bar{display:flex;flex-wrap:wrap;gap:var(--space-8);align-items:center;margin:var(--space-12) 0}
+  .ia-bar label{display:flex;gap:var(--space-4);align-items:center}
+  .ia-cols{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:var(--space-12)}
+  .ia-col{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius);padding:var(--space-12)}
+  .ia-col h2{font-size:var(--text-md);margin:0 0 var(--space-8);display:flex;justify-content:space-between}
+  .ia-it{padding:var(--space-6) 0;border-top:1px solid var(--border)}
+  .ia-it b{font-weight:600}
+  .ia-it .m{color:var(--text-sub);font-size:var(--text-xs);line-height:1.6}
+  .ia-tag{font-size:var(--text-xs);padding:0 6px;border-radius:999px;border:1px solid var(--border);color:var(--text-sub);margin-left:4px}
+  .ia-tag.planned,.ia-tag.off{color:var(--color-danger);border-color:var(--color-danger)}
+  .ia-tag.gated,.ia-tag.hidden{color:var(--accent);border-color:var(--accent)}
+  .ia-note{color:var(--text-sub);line-height:1.6}
+</style>
+</head>
+<body>
+<div class="ia-wrap">
+  <h1 style="font-size:var(--text-xl);margin:0">로그지지 정보 구조 — AS-IS / TO-BE 출발점</h1>
+  <p class="ia-note">원천 <code>data/ia.json</code> 하나를 메뉴 시안 · 통합검색 · 도움말 센터가 같이 읽습니다. TO-BE 대메뉴 일곱은 <b>출발점</b> — 이름 · 묶음은 시안을 보고 정합니다. 주소(url)는 바꾸지 않습니다.</p>
+  <div class="ia-bar">
+    <label>묶음 <select id="grp" class="form-select"><option value="top">TO-BE 대메뉴</option><option value="asIs">AS-IS 들어가는 곳</option><option value="help">도움말 카테고리</option><option value="searchType">통합검색 유형</option><option value="frame">화면 유형(프레임)</option></select></label>
+    <label>보는 사람 <select id="who" class="form-select"><option value="all">전부(설계자)</option><option value="public">비로그인</option><option value="login">로그인</option></select></label>
+    <label><input type="checkbox" id="hidePlanned"> 미출시 · 꺼짐 숨김</label>
+    <label title="가상 항목 하나를 넣어 메뉴 · 검색 · 도움말 · 프레임에 어디 나타나는지 보기"><input type="checkbox" id="newEx"> 신규 메뉴 추가 예시(가상)</label>
+    <button class="btn btn-sm" type="button" onclick="var d=document.documentElement;d.setAttribute('data-theme',d.getAttribute('data-theme')==='dark'?'light':'dark')">라이트 / 다크</button>
+    <span id="cnt" class="ia-note"></span>
+  </div>
+  <div id="cols" class="ia-cols"></div>
+  <h2 style="font-size:var(--text-md);margin-top:var(--space-24)">통합검색에 절대 나오지 않는 것</h2>
+  <p id="never" class="ia-note"></p>
+</div>
+<script>
+(async function(){
+  const d = await (await fetch('data/ia.json')).json();
+  const name = (list, id) => (list.find(x => x.id === id) || {}).name || id;
+  const RANK = { public:0, login:1, self:1, member:2, leader:3, master:4 };
+  const WHO = { all:9, public:0, login:1 };
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  // 신규 메뉴 추가 예시 — 가상(미출시) 항목. ia.json 에 한 줄만 넣으면 메뉴 · 통합검색 · 도움말 · 프레임이 같이 따라온다는 것을 보이려는 것
+  const EX = { id:'example.new', name:'(예시) 새 기능', desc:'ia.json 한 줄로 메뉴 · 검색 · 도움말 · 프레임에 함께 등록', aliases:['새 기능'], url:'#new-feature', asIs:'없음(가상)', top:'timer', help:'timer', guide:null, access:'public', release:'planned', searchType:'feature', frame:'F05', note:'가상 예시 — 실제 기능 아님' };
+  document.getElementById('never').textContent = d.neverInSearch.join(' · ');
+  function draw(){
+    const g = document.getElementById('grp').value, who = WHO[document.getElementById('who').value];
+    const hide = document.getElementById('hidePlanned').checked;
+    const ents = document.getElementById('newEx').checked ? d.entries.concat([EX]) : d.entries;
+    const rows = ents.filter(e => RANK[e.access] <= who && !(hide && (e.release === 'planned' || e.release === 'off')));
+    const key = e => g === 'asIs' ? (e.asIs.match(/^GNB \d+/) ? 'GNB' : e.asIs.split(/[ (·]/)[0]) : (e[g] || '(없음)');
+    const FR = { F01:'F01 포털', F02:'F02 정보 탐색', F03:'F03 업무 관리', F04:'F04 와이드 작업', F05:'F05 실시간 도구', F06:'F06 개인화', F08:'F08 컴팩트' };
+    const label = k => g === 'frame' ? (FR[k] || k) : g === 'top' ? (k === '(없음)' ? '대메뉴 밖(머리 · 푸터 · 도움말)' : name(d.topMenus, k))
+      : g === 'help' ? name(d.helpCategories, k) : g === 'searchType' ? name(d.searchTypes, k) : k;
+    const order = g === 'top' ? d.topMenus.map(t => t.id).concat('(없음)') : [...new Set(rows.map(key))];
+    document.getElementById('cols').innerHTML = order.map(k => {
+      const its = rows.filter(e => key(e) === k);
+      if (!its.length) return '';
+      return '<div class="ia-col"><h2><span>' + esc(label(k)) + '</span><span class="ia-note">' + its.length + '</span></h2>' + its.map(e =>
+        '<div class="ia-it"><b>' + esc(e.name) + '</b>' + (e.release !== 'live' ? '<span class="ia-tag ' + e.release + '">' + e.release + '</span>' : '') +
+        (e.frame ? '<span class="ia-tag">' + e.frame + '</span>' : '') + '<span class="ia-tag">' + e.access + '</span><div class="m">' + (e.desc ? esc(e.desc) + '<br>' : '') + esc(e.url || '주소 없음') + ' · 지금: ' + esc(e.asIs) +
+        (e.note ? '<br>' + esc(e.note) : '') + '</div></div>').join('') + '</div>';
+    }).join('');
+    document.getElementById('cnt').textContent = rows.length + ' / ' + d.entries.length + '항목 · ' + d.version;
+  }
+  ['grp','who','hidePlanned','newEx'].forEach(id => document.getElementById(id).addEventListener('change', draw));
+  draw();
+})();
+</script>
+</body>
+</html>

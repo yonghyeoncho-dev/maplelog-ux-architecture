@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>가상 광고 슬롯 — 메인 2.0 끼워 쓰기 예</title>
+<!-- C3 메인 2.0 시안용 예: 운영 CSS + vslot.js 만. 가짜 내용 · 광고 스크립트 0. 규칙 _dev/정찰/메인광고규칙_20261210.md -->
+<link rel="stylesheet" href="../../../../css/styles.css">
+<style>
+  body{margin:0;background:var(--bg);color:var(--text)}
+  .ex-main{box-sizing:border-box;max-width:1088px;margin:0 auto;padding:var(--space-24)}
+  @media (max-width:768px){ .ex-main{padding:var(--space-16)} }
+  .ex-card{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius);padding:var(--space-16);margin:0 0 var(--space-16);min-height:120px;box-sizing:border-box}
+  .ex-card h2{margin:0;font-size:var(--text-md)}
+  .ex-foot{border-top:1px solid var(--border);padding:var(--space-24);text-align:center;color:var(--text-sub);font-size:var(--text-xs)}
+</style>
+</head>
+<body>
+<main class="ex-main">
+  <section class="ex-card" style="min-height:200px"><h2>로고 · 통합검색(첫 화면 — 광고 0)</h2></section>
+  <section class="ex-card"><h2>주요 서비스 진입(타일 — 광고 0)</h2></section>
+  <section class="ex-card" style="min-height:320px"><h2>실시간 고확 · 인기 검색어 · 아이템 트렌드</h2></section>
+  <section class="ex-card" style="min-height:240px"><h2>(로그인) 내 보스 · 내 공대 · 내 정산</h2></section>
+  <section class="ex-card"><h2>공지 · 새 콘텐츠</h2></section>
+  <!-- 메인 수동 광고 = 이 한 자리(운영 H1 그대로) -->
+  <div class="lz-ad hm-ad" data-lz-ad="H1" data-kind="band"></div>
+</main>
+<div class="ex-foot">푸터</div>
+<script src="vslot.js"></script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>내 보스 · 타이머 — 목록형 vs 포틀릿형</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-gov-dynamic-subset.min.css">
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<link rel="stylesheet" href="../../../css/styles.css">
+<link rel="stylesheet" href="proto.css">
+<!--
+  [2026-12-10 · Claude 2 · 목업만 · 운영 반영 0] 사용자 지시 「포틀릿형 개인화(내 보스 + 타이머 2.0)」 — 지금 목록형 vs 포틀릿형.
+  열기: node _dev/mockups/ux_review/serve.js → http://127.0.0.1:8790/_dev/mockups/timer_v2_20261210/portlet.html?m=list|portlet&edit=1&t=light|dark&ad=1|0
+  원칙: 포틀릿 빼기 ≠ 보스 기록 지우기(확인창 · 문구 · 되돌리기) · 정해진 크기 1칸/2칸 · 순서만(자유 크기 · 복잡한 편집 없음) · PC 자동 배치 · 375 한 열.
+  구성 저장 후보: ① 이 브라우저(localStorage — 이 목업이 쓰는 방식 · 데이터 변경 0) ② 사용자 문서 칸(기기 간 같은 구성 · 데이터 변경 = 별도 제안 · 승인 필요).
+  보스 · 타이머 · 알림 표본 = 타이머 2.0 프로토타입과 같은 가짜 값(운영 데이터 0) · 보스 그림 · 이름 = 운영 TB_PRESET(bosses_all.json).
+  공통 포틀릿 부품 규격 초안 = _dev/정찰/포틀릿규격_20261210.md(머리 · 몸 · 편집 손잡이 · 빈 상태 · 375 한 열) — MY 적용 예는 C3.
+-->
+</head>
+<body>
+<div class="px-bar" role="toolbar" aria-label="목업 조작">
+  <b class="px-ttl">내 보스 · 타이머</b>
+  <div class="gr-sw" role="group" aria-label="보기 방식"><button type="button" data-m="list">목록형(지금 방식)</button><button type="button" data-m="portlet">포틀릿형</button></div>
+  <div class="gr-sw" role="group" aria-label="테마"><button type="button" data-t="light">라이트</button><button type="button" data-t="dark">다크</button></div>
+  <div class="gr-sw" role="group" aria-label="모바일 앵커 광고"><button type="button" data-ad="1">앵커 ON</button><button type="button" data-ad="0">OFF</button></div>
+  <button type="button" class="btn btn-text btn-sm" data-act="resetcfg">구성 처음으로</button>
+  <a class="btn-link" href="index.html?v=b&s=1">타이머 2.0 프로토타입 →</a>
+</div>
+<main class="px-page" id="plPage"></main>
+<div class="px-anchor" aria-label="모바일 앵커 광고 자리(가짜)">광고 · 모바일 앵커(가짜 자리)</div>
+<div class="modal-overlay" id="plConfirm" role="dialog" aria-modal="true" aria-labelledby="plCfT"><div class="modal" style="max-width:420px;">
+  <h2 id="plCfT" style="margin-bottom:12px;">이 상자를 화면에서 뺄까요?</h2>
+  <p id="plCfBody" class="px-sub" style="margin:0 0 16px;line-height:1.6;"></p>
+  <div class="modal-actions"><button type="button" class="btn btn-outline" data-act="cfno">취소</button><button type="button" class="btn btn-primary" data-act="cfyes">화면에서 빼기</button></div></div></div>
+<script src="portlet.js"></script>
+</body>
+</html>

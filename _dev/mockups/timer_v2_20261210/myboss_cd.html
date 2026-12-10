@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>내 보스 등록 — C안(검색 중심) vs D안(보스 목록 탐색)</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-gov-dynamic-subset.min.css">
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<link rel="stylesheet" href="../../../css/styles.css">
+<link rel="stylesheet" href="proto.css">
+<!--
+  [2026-12-10 · Claude 2 · 목업만 · 운영 반영 0] 사용자 지시 「내 보스 등록 D안(보스 목록 탐색형)」 — C안(사용자 승인 · 검색 중심)은 그대로, 비교용 D안.
+  열기: node _dev/mockups/ux_review/serve.js → http://127.0.0.1:8790/_dev/mockups/timer_v2_20261210/myboss_cd.html?k=c|d&t=light|dark&ad=1|0
+  데이터(지어내지 않음): bosses_all.json = 운영 js/app.js TB_PRESET 31(그림 · 이름 · 쿨 글자 · type · area) — 미출시 핑크빈은 목록에서 뺌.
+    묶음 = 있는 칸만: area(네오도쿄 4) · type(fixed 24 고정 쿨 · window 6 랜덤 젠 · daily 1 하루 횟수). 지역 칸이 없는 27종에 지역을 만들어 넣지 않는다 → 「지역 칸 비어 있음 · 데이터 추가 제안」.
+    「새 보스」 = 공지 날짜 뒤 30일(시안 기준). 실제 이력: 공지 n-20261105(2026-11-05 「내 보스에 말레이시아 · 두꺼비 영주 추가」) · 네오도쿄 넷 = git b12c8540(2026-12-07) — 공지 아직 없음(updates 2026-12-10 기준) → 공지 날짜가 생기기 전까지 커밋 날짜를 임시 기준으로(시안에 표시).
+    「새 보스 이력」 표(아래 NEWLOG)는 지금 데이터에 없는 칸이다 → 데이터 추가 제안(별도 · 승인 필요).
+  등록 = 지금 등록 규칙 그대로(보스|캐릭터 줄 · 같은 줄 있으면 그 줄 보여 줌) — 여러 개 고르기는 같은 등록을 여러 번(데이터 모양 같음).
+-->
+</head>
+<body>
+<div class="px-bar" role="toolbar" aria-label="목업 조작">
+  <b class="px-ttl">내 보스 등록</b>
+  <div class="gr-sw" role="group" aria-label="안"><button type="button" data-k="c">C안 검색 중심(승인)</button><button type="button" data-k="d">D안 목록 탐색</button></div>
+  <div class="gr-sw" role="group" aria-label="테마"><button type="button" data-t="light">라이트</button><button type="button" data-t="dark">다크</button></div>
+  <div class="gr-sw" role="group" aria-label="모바일 앵커 광고"><button type="button" data-ad="1">앵커 ON</button><button type="button" data-ad="0">OFF</button></div>
+  <a class="btn-link" href="index.html?v=b&s=2">타이머 2.0 프로토타입 →</a>
+</div>
+<main class="px-page" id="cdPage"></main>
+<div class="px-anchor" aria-label="모바일 앵커 광고 자리(가짜)">광고 · 모바일 앵커(가짜 자리)</div>
+<script src="myboss_cd.js"></script>
+</body>
+</html>

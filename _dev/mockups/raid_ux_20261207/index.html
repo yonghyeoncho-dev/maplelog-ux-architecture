@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>공대 UX 프로토타입 · 로그지지 R&amp;D</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="../../../assets/favicon-32-v2.png?v=20260829a">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap">
+<link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-gov-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+<!-- 운영 디자인 토큰 · 헤더 · 탑메뉴 · 버튼 사다리 · 칩을 그대로 쓴다(새 디자인 시스템 없음) -->
+<link rel="stylesheet" href="../../../css/styles.css">
+<link rel="stylesheet" href="raid_ux.css">
+<script>(function(){try{var t=localStorage.getItem('rx-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+</head>
+<body class="topnav">
+<div class="layout">
+  <!-- 운영 index.html 헤더 마크업을 옮김(동작은 프로토타입 전용) -->
+  <header class="header">
+    <div class="header-left">
+      <div class="topnav-logo" title="메인으로" data-go="#find">
+        <img src="../../../assets/favicon-48-v2.png?v=20260829a" alt="로그지지">
+        <span class="topnav-logo-text">로그지지</span>
+      </div>
+      <span class="mobile-page-title" id="mobilePageTitle">공대</span>
+    </div>
+    <div class="header-right">
+      <button class="theme-toggle" id="themeToggle" title="라이트/다크 모드" type="button">
+        <span class="material-icons" id="themeIcon">dark_mode</span>
+      </button>
+      <div id="rxAuth"></div>
+    </div>
+  </header>
+  <nav class="sidebar-nav" id="rxNav" aria-label="메뉴"></nav>
+  <div class="main rx-main">
+    <div id="rxApp" class="rx-app" aria-live="polite"></div>
+  </div>
+</div>
+
+<!-- 프로토타입 표식 · 상태 전환(왼쪽 아래 · 메인 개편 미리보기 표식과 같은 자리) -->
+<div class="rx-proto" id="rxProto">
+  <button class="rx-proto-pill" id="rxProtoPill" type="button" aria-expanded="false" aria-controls="rxProtoPanel">
+    <span class="material-icons" aria-hidden="true">science</span>프로토타입 · 가상 데이터
+  </button>
+  <div class="rx-proto-panel" id="rxProtoPanel" hidden>
+    <div class="rx-proto-h">사용자 상태</div>
+    <div class="rx-proto-opts" id="rxPersonaOpts"></div>
+    <div class="rx-proto-h">바로 가기</div>
+    <div class="rx-proto-links" id="rxProtoLinks"></div>
+    <label class="rx-proto-chk"><input type="checkbox" id="rxShowTags" checked> 기능 상태 표시(기존 · 일부 · 제안)</label>
+    <p class="rx-proto-note">실제 공대 · 개인 정보가 아닌 가상 데이터입니다. 누르는 동작은 이 화면 안에서만 바뀌고 어디에도 저장되지 않습니다.</p>
+    <button class="btn btn-fill btn-sm" id="rxReset" type="button">처음 상태로</button>
+  </div>
+</div>
+<div class="rx-toast" id="rxToast" role="status" hidden></div>
+<script src="raid_ux_data.js"></script>
+<script src="raid_ux.js"></script>
+</body>
+</html>

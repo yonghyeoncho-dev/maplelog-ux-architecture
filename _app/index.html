@@ -1,0 +1,2956 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>로그지지 - 메이플랜드 공대 찾기 · 정산 · 강화 시뮬레이터</title>
+<meta name="description" content="메이플랜드 종합 플레이 지원 서비스. 공대 찾기와 운영, 정산시트, 강화 시뮬레이터, 아이템 DB, 보스 타이머, 내 캐릭터, 실시간 고확을 한곳에서 이용하세요.">
+<!-- [4-A44] Open Graph (og:image / og:url은 도메인 이전 후 추가) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="로그지지">
+<meta property="og:title" content="로그지지 - 메이플랜드 공대 찾기 · 정산 · 강화 시뮬레이터">
+<meta property="og:description" content="메이플랜드 종합 플레이 지원 서비스. 공대 찾기와 운영, 정산시트, 강화 시뮬레이터, 아이템 DB, 보스 타이머, 내 캐릭터, 실시간 고확을 한곳에서 이용하세요.">
+<link rel="icon" type="image/x-icon" href="assets/favicon-v2.ico?v=20260829a">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32-v2.png?v=20260829a">
+<link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48-v2.png?v=20260829a">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192-v2.png?v=20260829a">
+<link rel="apple-touch-icon" sizes="192x192" href="assets/favicon-192-v2.png?v=20260829a">
+
+<meta name="theme-color" content="#1a1d23">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="로그지지">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+<!-- 이미지 다운로드 -->
+<!-- [2026-09-22 첫 방문] html2canvas 동기 <script> 를 걷었다 — 첫 화면 그리기를 막고 있었다
+     (폰 캐시없음 실측 215~1,543ms 렌더 차단 · 전송 37,929B). 이제 「이미지 복사·저장」을 누를 때
+     js/app.js 의 _h2cLoad() 가 같은 주소·같은 버전을 받는다. 근거 _dev/정찰/외부요청_20260922.md §3-a -->
+
+
+<!-- ===== SEO ===== -->
+<link rel="canonical" href="https://maplelog.gg/">
+<meta name="robots" content="index, follow">
+<meta name="keywords" content="리버스 시뮬레이터, 메랜 리버스 시뮬, 타임리스 시뮬레이터, 리버스 람피온, 메이플랜드 강화 시뮬, 메랜 강화 시뮬레이터, 주문서 시뮬, 메이플랜드 주문서, 메이커 제작, 옵션 부여, 아이템 DB, 메이플랜드, 메랜, 로그지지, maplelog, 혼테일 타이머, 레이드 정산, 공대 정산, 정산시트, 공대 찾기, 보스템">
+<meta property="og:url" content="https://maplelog.gg/">
+<meta property="og:image" content="https://maplelog.gg/assets/og-card-v2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="로그지지.GG — 메이플랜드 아이템 · 보스 · 정산을 한 번에">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="로그지지 - 메이플랜드 공대 찾기 · 정산 · 강화 시뮬레이터">
+<meta name="twitter:description" content="메이플랜드 종합 플레이 지원 서비스. 공대 찾기와 운영, 정산시트, 강화 시뮬레이터, 아이템 DB, 보스 타이머, 내 캐릭터, 실시간 고확을 한곳에서 이용하세요.">
+<meta name="twitter:image" content="https://maplelog.gg/assets/og-card-v2.png">
+<!-- 검색엔진 소유확인: 구글은 DNS TXT로 인증 완료. 네이버는 아래 메타태그. -->
+<!-- <meta name="google-site-verification" content="여기에_구글_코드"> -->
+<meta name="naver-site-verification" content="fdcbbb9105c067bc950cc66684dfd7d57a3e9cb1" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://maplelog.gg/#webapp","name":"로그지지","alternateName":"maplelog.gg","url":"https://maplelog.gg/","description":"메이플랜드 종합 플레이 지원 서비스. 공대 찾기와 운영, 정산시트, 강화 시뮬레이터, 아이템 DB, 보스 타이머, 내 캐릭터, 실시간 고확을 한곳에서 이용하세요.","applicationCategory":"GameApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":"ko-KR","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"about":{"@type":"Thing","name":"메이플랜드","alternateName":"메랜"}},{"@type":"WebSite","@id":"https://maplelog.gg/#website","name":"로그지지","alternateName":"maplelog.gg","url":"https://maplelog.gg/","description":"메이플랜드 종합 플레이 지원 서비스. 공대 찾기와 운영, 정산시트, 강화 시뮬레이터, 아이템 DB, 보스 타이머, 내 캐릭터, 실시간 고확을 한곳에서 이용하세요.","inLanguage":"ko-KR"}]}
+</script>
+
+<script>(function(){ document.documentElement.setAttribute('data-theme', localStorage.getItem('erp-theme')||'dark');
+  /* [2026-12-01] 브라우저 막대 색 = 헤더 색(라이트 --card-bg 흰색 · 다크 --card-bg) — toggleTheme 도 부른다 · 정적 쪽은 js/shell.js */
+  window._lzThemeColor=function(){ var m=document.querySelector('meta[name="theme-color"]'); if(m) m.content=document.documentElement.getAttribute('data-theme')==='dark'?'#1a1d23':'#ffffff'; }; window._lzThemeColor();
+  /* [SEO] 직전 세션이 로그인 상태였으면 lz-about을 첫 페인트부터 숨김 → 강력새로고침 깜빡임 제거.
+     실제 상태는 app.js updateLoginUI()가 확정. Googlebot은 캐시가 없으므로 항상 노출됨 */
+  try{ if(localStorage.getItem('_profileCache')) document.documentElement.classList.add('lz-authed-boot'); }catch(_){}
+})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-gov-dynamic-subset.min.css">
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<!-- [2026-10-29] Material Symbols Outlined 도 icon_names 서브셋(전체 2.3MB → 6KB · 정찰 시뮬시작비용_20261029 §1-3).
+     ★ .material-symbols-outlined 에 아이콘을 새로 쓰면 그 이름을 아래 icon_names 에도 더한다(알파벳순) — 빠지면 그 아이콘만 글자로 뜬다.
+     지금 쓰는 곳: app.js 즐겨찾기 star · 강화/북 restart_alt · layers_clear · 정산 저장 check_circle / index.html 상세 star · link(옛 기록 터미널 소리 버튼 volume_up · volume_off 는 2026-11-18 판 ab 에서 걷었다 — 효과음 버튼은 Material Icons) -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..400,0..1,0&amp;icon_names=campaign,check_circle,layers_clear,link,restart_alt,star,storefront">
+<!-- [20260826] Material Symbols Rounded — 지금은 「내 보스」 탭 안에서만 쓴다(css/styles.css 말미).
+     Material+Icons 링크(53행)는 그대로 둔다 — 나머지 화면 251곳이 아직 그 폰트를 쓴다.
+     [20260908] ★★ 이 링크는 icon_names 서브셋이다. 「내 보스」·PIP 에 아이콘을 새로 추가하면
+       그 이름을 아래 icon_names 에도 반드시 더해야 한다 — 안 그러면 그 아이콘만 글자로 뜬다.
+       (전체 폰트 409KB → 서브셋 4KB. 목록은 알파벳순으로 유지한다.)
+     [20260908] display=block — 이 폰트는 「내 보스」 진입 순간에야 처음 받는다(그 전엔 셀렉터가
+       display:none 요소에만 걸려 요청 자체가 안 난다). 지정이 없으면 도착이 늦을 때
+       리거처 이름(picture_in_picture_alt 등)이 본문 폰트로 조판돼 표가 벌어진다.
+       block 은 그 구간을 빈칸으로 둔다 — 아이콘 자리가 잠깐 비는 것이 코드값 노출보다 낫다.
+     [20260908] FILL 을 0..1 범위로 열었다 — 고정(0)이면 가변 인스턴스가 아니라
+       styles.css 의 font-variation-settings:'FILL' 1 이 통째로 무효였다(알림 종 채움이 안 먹던 이유). -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,300,0..1,0&amp;icon_names=close,delete_outline,drag_indicator,expand_more,grid_view,notifications,notifications_active,notifications_off,picture_in_picture_alt,view_list,volume_off,volume_up&amp;display=block">
+<link rel="stylesheet" href="css/styles.min.css?v=20261210b">
+<!-- [2026-10-29] Toast UI 에디터 CSS · JS 는 게시판 글쓰기를 처음 열 때 받는다(app.js _lzLoadEditor) -->
+<style id="krdsFormBase">
+/* [2026-09-24] select 전역 기본(R1-24 · R1-27 · .krds-select · 정산 소형 화살표 · 읽기전용 필)은 css/styles.css 맨 끝으로 옮겼다.
+   목업(_dev/mockups/*)이 styles.css 만 물어도 사이트와 같은 select 를 보게 하려는 것이다. 여기에는 .itf-* 만 남는다. */
+/* 아이템 옵션 필터 — 관리탭 옵션행(.im-opt-row 계열) 선언값을 그대로 복사해 시각 통일
+   (값 복사만 — 클래스 공용화·병합 금지, 관리탭 CSS는 미수정) */
+.itf-grid{padding:0;display:flex;flex-direction:column;}
+.itf-addbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:10px;}                       /* = .im-opt-bar */
+.itf-addbar select{flex:0 0 auto;width:auto;max-width:250px;}
+.itf-addbar select.krds-select{height:32px;padding-top:4px;padding-bottom:4px;}
+.itf-hint{font-size:var(--text-xs);color:var(--text-sub);font-weight:400;}                                    /* = .im-hint */
+.itf-rows{display:flex;flex-direction:column;gap:6px;margin-bottom:12px;}                                      /* = .im-opt-rows */
+.itf-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:var(--card-bg);border:1px solid var(--border);border-radius:8px;padding:4px 6px 4px 12px;}   /* = .im-opt-row */
+.itf-row label{width:126px;flex:0 0 auto;font-size:var(--text-sm);font-weight:600;color:var(--text);}          /* = .im-opt-row .ol (색: .ol 무선언 → 상속 --text) */
+.itf-in{height:32px;padding:4px 11px;font-family:inherit;background:var(--surface-alt);border:1px solid transparent;border-radius:8px;color:var(--text);font-variant-numeric:tabular-nums;width:100%;min-width:0;max-width:140px;box-sizing:border-box;}   /* = #itemMgmtRoot input[669] + .im-opt-row input[713] */
+.itf-in:focus{border-color:var(--accent);}
+.itf-in::placeholder{color:var(--text-sub);opacity:.7;}
+.itf-x{appearance:none;border:none;background:none;color:var(--text-sub);width:28px;height:28px;border-radius:6px;cursor:pointer;flex:0 0 auto;margin-left:auto;font-family:inherit;}   /* = .im-opt-row .ox */
+.itf-x:hover{background:var(--color-danger-bg);color:var(--color-danger);}                                     /* = .im-opt-row .ox:hover */
+/* [20260824] 광고 aside 은닉(§9-④c)에 맞춰 우측 300px 트랙 제거 — 승인 후 aside 복원 시
+   이 트랙도 300px 로 함께 복원한다. ≤768px 1열 미디어쿼리(101행)는 무접촉. */
+.itf-split{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-items:start;padding:4px 16px 16px;}
+.itf-ad{height:250px;border:1px dashed var(--border);border-radius:var(--radius);background:var(--card-bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;}
+.itf-ad-sz{font-size:var(--text-2xs);color:var(--text-sub);opacity:.6;}
+@media (max-width:768px){
+  .itf-split{grid-template-columns:minmax(0,1fr);padding:4px 12px 14px;gap:12px;}
+  .itf-ad{height:200px;}
+}
+@media (max-width:480px){   /* = 관리탭 @480 옵션행 스택 규칙 (min/max 넘침 방지) */
+  .itf-row label{flex:1 0 100%;width:auto;}
+  .itf-in{max-width:none;flex:1;}
+}
+</style>
+<style>html{scrollbar-gutter:stable;}</style>
+<!-- ═══ Google AdSense 로더 — 가입·승인 후 발급받은 pub-ID로 아래 ca-pub-XXXX 를 전부 교체 ═══ -->
+
+
+<style>
+  /* [20260831] margin 40px 은 강화 시뮬 하단 시절 값이다 — 대시보드 섹션 리듬(--space-16 ×4)으로 맞췄다.
+     border-top 은 남긴다: 카드 두 덩어리 뒤에 오는 산문 구간이라 경계가 있는 편이 읽힌다. */
+  /* [2026-10-20 홈 c2b] 소개가 한 줄이 되어 「소개 더 보기」가 올라오면 광고 H1 과 130(375 131) — KRDS §3-27 150 미달. 위 여백만 64 → 96 · ≤768 48 → 80(목업 실측 162 · 163) */
+  .lz-about{max-width:1100px;margin:calc(var(--space-16) * 6) auto 0;padding:28px 20px 8px;border-top:1px solid var(--border);}
+  @media (max-width:768px){ .lz-about{margin-top:calc(var(--space-16) * 5);} }
+  /* [20260831] 소개 블록이 #page-dashboard 로 옮겨가면서 아래 두 줄을 지웠다:
+       · #itemCardRoot.itm-detail-open ~ .lz-about{display:none}      — 형제가 아니게 됐다
+       · body:not(.lz-authed) …landing-auto ~ .lz-about{display:block} — 위 규칙의 예외였다
+     이제 숨김은 .lz-hub/.lz-guides 와 같은 2겹 로그인 숨김 하나뿐이다(아래). */
+  .lz-about h2{font-size:var(--text-md);margin:0 0 10px;color:var(--text);}  /* [2026-10-20 홈 c2b] --text-lg → --text-md(레터링 h1 아래 단계) */
+  .lz-about > p{color:var(--text-sub);font-size:var(--text-sm);line-height:1.7;margin:0 0 22px;max-width:760px;}
+  /* [2026-10-13 홈 다이어트] 서문 한 단락 + 「소개 더 보기 →」만 남았다. 도구 6편 · 비교표 · 데이터 단락 · 맺음말 규칙
+     (.lz-about-grid · -note · -h3 · -lead · -cmp)은 about.html 로 옮기면서 지웠다. 링크는 단락 첫머리에 붙인다(.btn-link 좌우 여백 0). */
+  .lz-about .btn-link{padding:0}
+  /* [2026-08-19] 소개 블록 로그인 시 숨김 복구 — 크롤러·비로그인 전용(app.js updateLoginUI 주석과 일치).
+     경위: 2026-07-24 f6a8d8a(애드센스 대응)에서 본문 노출을 늘리려고 아래 두 줄을 주석 처리했다.
+     이후 확인 결과 크롤러와 애드센스 심사자는 모두 비로그인 상태로 들어오므로 lz-authed·
+     lz-authed-boot 가 붙지 않고, 이 규칙이 있어도 소개 블록 전문을 그대로 본다.
+     ⇒ 크롤러·심사 노출에는 영향 없음. 애드센스를 이유로 다시 지우지 말 것. */
+  /* [20260830] 카드 허브·가이드 스트립·소개는 전부 #page-dashboard 에 있고 숨김 조건이 같다.
+     로그인하면 대시보드가 정산 위젯 화면이 되므로 셋을 함께 접고, 비로그인에선 항상 보인다.
+     [20260831] .lz-about 이 여기로 합류했다 — 따로 있던 두 줄을 지우고 이 목록에 이름만 더했다.
+     [20260901] ★ 숨김을 철회했다. 위 전제 「로그인하면 대시보드가 정산 위젯 화면이 된다」가
+     실제로는 성립하지 않는다 — 그 위젯은 만들어진 적이 없다. 그래서 로그인 홈이 히어로와 검색만
+     남은 빈 화면이었다. 대체 콘텐츠가 실제로 생기기 전까지 셋은 로그인·비로그인·사이트마스터
+     전부에게 보인다. 지운 두 줄은 아래와 같다(다시 넣으려면 대체 화면부터 만들 것):
+       · body.lz-authed .lz-about, .lz-hub, .lz-guides{display:none}
+       · html.lz-authed-boot .lz-about, .lz-hub, .lz-guides{display:none}
+     ⚠ 바로 위 [2026-08-19] 주석의 「애드센스를 이유로 다시 지우지 말 것」은 이번 삭제와 무관하다.
+     그 경고는 「크롤러 노출이 는다」는 잘못된 이유로 지우는 것을 막으려던 것이고, 이번 사유는
+     로그인 홈이 비어 보인다는 것이다. 크롤러·심사자는 여전히 비로그인이라 어느 쪽이든 전문을 본다. */
+  /* [20260830] 마지막 블록–푸터 간격을 정적 페이지와 같은 64px 로 맞춘다.
+     .main 의 padding-bottom 24px 가 이미 깔려 있으므로 여기서는 40px 만 낸다(24+40=64).
+     .main 은 전역 레이아웃이라 건드리지 않는다. ≤768 은 한 단계 줄여 24+24=48. */
+  .lz-site-footer{border-top:1px solid var(--border);background:var(--card-bg);
+    padding:22px 20px 28px;text-align:center;margin-top:calc(var(--space-24) + var(--space-16))}
+  /* ≤768 은 .main 의 padding-bottom 이 16px 로 줄어든다(styles.css:1997, 같은 브레이크포인트) —
+     16+32=48 로 정적 페이지의 ≤768 값과 맞춘다. */
+  @media (max-width:768px){ .lz-site-footer{margin-top:calc(var(--space-16) * 2)} }
+  .lz-footer-links{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
+  .lz-footer-links a{color:var(--text-sub);font-size:var(--text-xs);text-decoration:none}
+  .lz-footer-links a:hover{color:var(--text);text-decoration:underline}
+  .lz-footer-copy{color:var(--text-sub);font-size:var(--text-xs);opacity:.8}
+</style>
+</head>
+<body class="topnav">
+<!-- [20260916] 아이콘 스프라이트 — 검색칸 돋보기. Material search 보다 손잡이가 짧다. 사용처는 <use href="#ic-search">. KRDS §6-7a 예외 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="ic-search" viewBox="0 0 24 24">
+    <circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/>
+    <path d="M15.3 15.3 L19 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+  </symbol>
+  <!-- [2026-09-18 거래1b] 디스코드 마크 — 경로는 app.js ST_DC_PATH 원문. 색은 currentColor(거래 카드 .trd-dc 가 호버에 반전한다) -->
+  <symbol id="ic-discord" viewBox="0 0 24 24"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></symbol>
+</svg>
+<!-- 5) 바텀 앵커 (비활성) — 이용자 닫기(✕) 버튼 포함 -->
+<div class="lz-ad-anchor lz-ad-off" id="lzAdAnchor">
+  <!-- <ins class="adsbygoogle" style="display:block;width:100%;height:60px" data-ad-client="ca-pub-0000000000" data-ad-slot="0000000005"></ins> -->
+  <button class="lz-ad-anchor-close" onclick="document.getElementById('lzAdAnchor').style.display='none'" aria-label="광고 닫기">✕</button>
+</div>
+
+
+<!-- [2026-09-28 메인 판] 숨은 좌측 사이드바는 .layout 뒤로 옮겼다(무JS 본문이 먼저 읽히게) -->
+
+<div class="mobile-overlay" id="mobileOverlay" onclick="toggleSidebar()"></div>
+
+<!-- [4-A23 step16] 모바일 footer 폐기 — 햄버거 사이드바 단일 navigation -->
+
+<!-- ===== RIGHT: Layout ===== -->
+<div class="layout">
+
+  <!-- ===== TOP: Header (공통) ===== -->
+  <header class="header">
+    <div class="header-left">
+      <div class="topnav-logo" onclick="showPage('dashboard',null)" title="메인으로">
+        <img src="assets/favicon-48-v2.png?v=20260829a" alt="로그지지">
+        <span class="topnav-logo-text">로그지지</span>
+      </div>
+      <button class="hamburger" onclick="toggleSidebar()">
+        <span class="material-icons">menu</span>
+      </button>
+      <span class="mobile-page-title" id="mobilePageTitle">대시보드</span>
+      <span id="breadcrumb">대시보드</span>
+    </div>
+    <!-- [2026-10-17] 헤더 가운데 공지 — renderHeaderNotice() 가 채운다. ≤768 은 숨는다 -->
+    <div class="hd-notice" id="hdNotice" role="region" aria-label="공지" hidden></div>
+    <div class="header-right">
+      <!-- [2026-10-17 2차] 공지 아이콘 — 모든 폭 · /updates.html(공지 게시판). 점 = 최신 anchor(/maplelog-ux-architecture/updates-latest.json) ≠ lzNoticeSeen(_hdNoticeDot).
+           알약 X(lzNoticeDismissed)와 따로다. 옛 375 팝오버(#hdNoticeWrap)는 걷었다. -->
+      <a class="inquiry-btn active hd-notice-btn" id="hdNoticeBtn" href="/updates.html" aria-label="공지사항" title="공지사항"><span class="material-icons" aria-hidden="true">campaign</span><span class="inquiry-dot"></span></a>
+      <button class="inquiry-btn" id="inquiryBtn" onclick="openInquiryModal()" title="문의 보내기">
+        <span class="material-icons">mail_outline</span>
+        <span class="inquiry-dot" id="inquiryDot"></span>
+      </button>
+      <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" title="라이트/다크 모드">
+        <span class="material-icons" id="themeIcon">dark_mode</span>
+      </button>
+      <div id="loginArea">
+        <button class="discord-btn" onclick="discordLogin()">
+          <svg width="16" height="12" viewBox="0 0 71 55" fill="white"><path d="M60.1 4.9A58.5 58.5 0 0045.4.2a.2.2 0 00-.2.1 40.8 40.8 0 00-1.8 3.7 54 54 0 00-16.2 0A37.3 37.3 0 0025.4.3a.2.2 0 00-.2-.1A58.4 58.4 0 0010.5 4.9a.2.2 0 00-.1.1C1.5 18.7-.9 32.2.3 45.5v.2a58.9 58.9 0 0017.7 9 .2.2 0 00.3-.1 42 42 0 003.6-5.9.2.2 0 00-.1-.3 38.8 38.8 0 01-5.5-2.7.2.2 0 01 0-.4l1.1-.9a.2.2 0 01.2 0 42 42 0 0035.6 0 .2.2 0 01.2 0l1.1.9a.2.2 0 010 .4 36.4 36.4 0 01-5.5 2.7.2.2 0 00-.1.3 47.2 47.2 0 003.6 5.9.2.2 0 00.3.1A58.7 58.7 0 0070.4 45.7v-.2c1.4-15-2.3-28.1-9.8-39.7a.2.2 0 00-.1 0zM23.7 37.3c-3.4 0-6.3-3.2-6.3-7s2.8-7 6.3-7 6.4 3.1 6.3 7-2.8 7-6.3 7zm23.2 0c-3.4 0-6.3-3.2-6.3-7s2.8-7 6.3-7 6.4 3.1 6.3 7-2.8 7-6.3 7z"/></svg>
+          로그인
+        </button>
+      </div>
+      <div id="userArea" style="display:none;">
+        <div class="user-chip" id="userChip" onclick="toggleUserDropdown(event)" title="계정 메뉴" style="cursor:pointer;">
+          <img id="userPhoto" src="" alt="">
+          <span class="uname" id="userName">-</span>
+          <span class="urole" id="userRoleBadge">-</span>
+          <!-- 드롭다운 -->
+          <div class="user-dropdown" id="userDropdown">
+            <div class="user-dropdown-header" onclick="lzGoProfile();closeUserDropdown();" style="cursor:pointer;" title="내 프로필 보기">
+              <img id="ddUserPhoto" src="" alt="">
+              <div>
+                <div class="dd-name" id="ddUserName">-</div>
+                <span class="dd-role" id="ddUserRole">-</span>
+              </div>
+            </div>
+            <div class="user-dropdown-item" onclick="lzGoProfile();closeUserDropdown();"><!-- [2026-11-08 판 B2] 맨 위 「프로필」 -->
+              <span class="material-icons">account_circle</span> 프로필
+            </div>
+            <div class="user-dropdown-item" id="ddMyLog" onclick="event.stopPropagation();location.hash='#me';closeUserDropdown();">
+              <span class="material-icons">auto_stories</span> 마이로그
+            </div>
+            <div class="user-dropdown-item" onclick="showPage('mychar',null);closeUserDropdown();">
+              <span class="material-icons">person</span> 내 캐릭터
+            </div>
+            <div class="user-dropdown-item" onclick="showPage('mysettings',null);closeUserDropdown();">
+              <span class="material-icons">settings</span> 내 설정
+            </div>
+            <div class="user-dropdown-item danger" onclick="doLogout();closeUserDropdown();">
+              <span class="material-icons">logout</span> 로그아웃
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== TOP: 메뉴 탭바 (2행) — renderSidebar()가 .sidebar-nav를 채움 ===== -->
+  <nav class="sidebar-nav"></nav>
+
+  <!-- 내 공대 관리 탭바 (공대원/보스정산/손님정산 페이지에서 표시) -->
+  <div id="myRaidTabBar" class="rd-tabs" style="display:none;">
+    <button id="raidTab-members" class="rd-tab active" onclick="showPage('members',null)">👥 공대원</button>
+    <button id="raidTab-settlement" class="rd-tab" onclick="showPage('settlement',null)">💰 보스 정산</button>
+    <button id="raidTab-guestlist" class="rd-tab" onclick="showPage('guestlist',null)" style="display:none;">📋 손님 신청목록</button>
+  </div>
+
+  <!-- [2026-11-28 A-나] 메인 대표 배너 — 메뉴 아래 · .main 밖 전체 폭 띠(KRDS §3-36 ⑤ · 목업 _dev/mockups/home_opgg_20261128b.html 안 ㄱ).
+       속은 js/app.js _hmBanner 가 /home-notices.json 의 banner 로 채운다 · 없으면 hidden(빈 띠 0) · 메인이 아닐 때는 CSS 가 숨긴다 -->
+  <aside class="hm-banner" id="hmBanner" aria-label="대표 소식" hidden></aside>
+
+  <!-- ===== MAIN: Content ===== -->
+  <div class="main">
+
+    <!-- 대시보드 -->
+    <div id="page-dashboard" class="page-section active">
+
+      <!-- ===== [2026-10-19 홈 재설계 b] 목업 _dev/mockups/dev_home_20261018.html(4f6bc9e) b 안 1:1 — 통합검색 → 두 단(공지 5줄 · 바로가기 넷) → 광고 한 자리 → 소개 → 푸터 =====
+           걷은 것: 히어로의 NPC 프레드릭 · 「로그지지」 큰 글자 · 한 줄 둘 / 검색 결과 패널 #lzSearchResult(→ 드롭다운) / 도구 허브 「여섯 가지 도구」 /
+           광고 H2 · H3 상자 / 가이드 스트립 「게임 지식 5편」. 광고 H1 은 주석에서 꺼내 두 단 아래로 옮겼다(KRDS §3-27 · 검색 버튼과 150 이상). -->
+      <!-- [2026-10-19 홈 c] 목업 dev_home_20261018(94a43cb) c 안 1:1 — b 에서 둘만 다르다: 검색칸 위 NPC 프레드릭(장식 · 큰 글자 · 한 줄 문구 없음) · 공지 전체 폭 → 그 아래 도구 한 줄 -->
+      <!-- ① 통합검색 — 칸 하나 · 드롭다운(묶음 아이템 · 보스 · 가이드 · 도구 · js/app.js lzMainSearch) -->
+      <!-- [2026-10-20 홈 c2b] 목업 dev_home_20261018(80a66c7) c2b 안 1:1 — NPC 옆 가로 레터링(h1 · 홈의 하나뿐인 h1) · 소개 한 줄 · 본문 글자 링크 줄은 푸터 「도구 · 가이드」 줄로 -->
+      <!-- [2026-11-29 차세대 메인 ②] 목업 _dev/mockups/home_next_20261129.html(승인 2026-11-29) — NPC 그림 → 브랜드 심볼(인라인 · 토큰 색) · 레터링 「로그지지.GG」(--text-display) · 한 줄 소개 ·
+           위쪽 부분 그라데이션 번짐(.hm-glow · 번짐만 자르고 검색 펼침은 안 자름) · 검색칸 절제된 입체감 · 돋보기(#ic-search) · 단축키 / 안내 · .GG 그라데이션 단추. KRDS §3-36 ① -->
+      <!-- [2026-12-02 로고 복원] 사용자 피드백 · 제품 책임자 결정 — 상승 막대 심볼 철회 · 히어로 심볼 = 기존 시간의 조각(assets/favicon-192-v2.png 원본 그대로 · 2026-08-29 자산). 다른 형태로 바꾸려면 사용자 승인(KRDS §1-3) -->
+      <!-- [2026-12-07 메인 UX 개편 → 최종 보정] 소개 줄 · 번짐(.hm-glow) · 시즌 눈송이(_hmSeason) · 검색 아래 안내 글은 걷은 채 · 로고 · 검색칸 · .GG 단추는 운영(0bf47b13) 디자인 그대로 되살림. h1 은 화면에서만 숨긴다(.trd-vh 공용 시각 숨김 — 쪽의 하나뿐인 제목 · 검색 엔진 · 스크린 리더) -->
+      <!-- [2026-12-07 메인 최종 디자인] 가운데 탐색 영역 = 브랜드(시간의 조각 원본 + 「로그지지.GG」 · 2026-12-02 로고 복원 자산 그대로 · 그라데이션 · 번짐 없음) → 통합 검색 → 바로가기(아래 .hm-tiles · 같은 가운데 폭) -->
+      <div class="mh-hero">
+        <div class="mh-brand">
+          <img class="hm-sym" src="assets/favicon-192-v2.png?v=20260829a" alt="" width="40" height="40">
+          <h1 class="mh-title">로그지지<small>.GG</small></h1>
+        </div>
+        <div class="hm-sr">
+          <div class="mh-searchbar">
+            <svg class="hm-sr-ico" aria-hidden="true"><use href="#ic-search"/></svg>
+            <div class="mh-field mh-field-search">
+              <label class="mh-field-label" for="mhSearch">통합 검색</label>
+              <input id="mhSearch" type="text" autocomplete="off" enterkeyhint="search" name="mh_q_nofill" readonly onfocus="this.removeAttribute('readonly')" placeholder="아이템 · 보스 · 가이드 (예: 혼테일)" role="combobox" aria-expanded="false" aria-controls="hmSrPop" aria-autocomplete="list">
+            </div>
+            <kbd class="hm-kbd" aria-hidden="true">/</kbd>
+            <button class="mh-search-btn" type="button" onclick="lzSearchGo()" aria-label="검색">.GG</button>
+          </div>
+          <div class="st-ac-pop rs-jlist hm-sr-pop" id="hmSrPop" role="listbox" aria-label="검색 결과" hidden></div>
+        </div>
+      </div>
+
+      <div class="hm-wrap">
+        <!-- [2026-12-07 메인 데이터 정정] 바로가기 = 통합 검색 바로 아래 도트 아이콘 한 줄(네이버형 · 카드 없음 · CSS 만 · 마크업 그대로) — 옛 「고확 줄 다음 그림 타일」 자리에서 올림. 도착지 = 메뉴와 같은 화면(lzHubGo) · 그림은 장식 -->
+        <section class="hm-sec">
+          <!-- [2026-12-07 메인 최종 디자인] 바로가기 8 — 아이콘 칸 46 · 도트 28 안 · 이름 12~13 · 가운데 · 검색칸 폭 안. 그림 = 아이템 아이콘(정적 · maplestory.io GMS 83 을 한 번 받아 둔 4031138 돈 자루 · 4000443 모래시계 · 4031297 파티 초대장 · 나머지는 있던 파일) — 보스 전신 그림은 뺐다.
+               [최종 보정] 공대 찾기 = 더보기 안으로(아이콘이 기능을 못 알림) · 더보기(…) = 공대 찾기 · 내 공대 · 내 정산내역(탑메뉴도 그대로) -->
+          <ul class="hm-tiles">
+            <li><a class="hm-tile" href="#items" onclick="return lzHubGo(event,'items')"><span class="hm-tile-art"><img src="assets/icon/2043001.png?v=20260830d" alt="" width="30" height="29"></span><span class="ti">강화 시뮬</span></a></li>
+            <li><a class="hm-tile" href="#settlement" onclick="return lzHubGo(event,'settlement')"><span class="hm-tile-art"><img src="assets/icon/4031138.png?v=20261207a" alt="" width="32" height="32"></span><span class="ti">정산시트</span></a></li>
+            <li><a class="hm-tile" href="#horntail-timer" onclick="return lzHubGo(event,'horntail-timer')"><span class="hm-tile-art"><img src="assets/icon/4000443.png?v=20261207a" alt="" width="26" height="30"></span><span class="ti">타이머</span></a></li>
+            <li><a class="hm-tile" href="#trade" onclick="return lzHubGo(event,'trade')"><span class="hm-tile-art"><img src="assets/icon/4031423.png" alt="" width="31" height="29"></span><span class="ti">아이템 거래</span></a></li>
+            <li><a class="hm-tile" href="#trade/seat" onclick="return lzHubGo(event,'trade-seat')"><span class="hm-tile-art"><img src="assets/mob/mob_100040001.png" alt="" width="64" height="49"></span><span class="ti">자리 거래</span></a></li>
+            <li><a class="hm-tile" href="#gohwak" onclick="return lzHubGo(event,'gohwak')"><span class="hm-tile-art"><img src="assets/icon/5072000.png?v=20261207a" alt="" width="30" height="30"></span><span class="ti">고확 다시보기</span></a></li>
+            <li><a class="hm-tile" href="#mychar" onclick="return lzHubGo(event,'mychar')"><span class="hm-tile-art"><img src="assets/job/beginner.png" alt="" width="94" height="140"></span><span class="ti">내 캐릭터</span></a></li>
+            <li><button type="button" class="hm-tile" data-hm-more aria-expanded="false" aria-controls="hmMorePop" aria-haspopup="true"><span class="hm-tile-art"><span class="material-icons" aria-hidden="true">more_horiz</span></span><span class="ti">더보기</span></button>
+              <div class="st-ac-pop" id="hmMorePop" data-hm-more-pop hidden>
+                <a class="st-ac-row" href="#raids" onclick="return lzHubGo(event,'raids')">공대 찾기</a>
+                <a class="st-ac-row" href="#myraids-v2" onclick="return lzHubGo(event,'myraids-v2')">내 공대</a>
+                <a class="st-ac-row" href="#mysettlement" onclick="return lzHubGo(event,'mysettlement')">내 정산내역</a>
+              </div></li>
+          </ul>
+        </section>
+        <!-- [2026-12-06 고확 중심 A+] ① 실시간 고확(왼쪽 · 크게) | 많이 언급된 아이템 TOP 5 / 인기 검색 키워드 TOP 5 — 히어로 다음 · 타일 앞(2026-12-06 배치 확정). 안 = js/gohwak_live.js renderMain(KRDS §3-60) · 그리기 = js/app.js _hmGohwak.
+             GOHWAK_DORMANT = true(기본) 면 hidden 그대로 · Firestore 읽기 0 · 부품 파일 받지 않음 — 승인 목업 design/gohwak-market-ux-20261205 8bcd7e37(오른쪽 두 칸만 체결가 → 고확 순위로 · 2026-12-06 사용자 결정) -->
+        <section class="hm-sec hm-mk" id="hmMkTop" aria-label="실시간 고확 · 실시간 검색어 · 아이템 트렌드" hidden></section>
+        <!-- [2026-11-30 오늘 카드] 로그인 홈 「오늘」(G2 목업 승인 · KRDS §3-36 ⑨) — 타일 다음(2026-12-06 메인 배치 확정 — 히어로 · 고확 줄 · 타일 · 개인화) · 로그인일 때만. 안은 js/app.js _hmToday 가 그린다(Firestore 새 읽기 0).
+             비로그인 = hidden + CSS 2겹(승인 메인 그대로) · 직전 세션이 로그인(html.lz-authed-boot)이면 인증 전부터 뼈대로 자리를 잡는다 -->
+        <section class="hm-sec hm-today" id="hmToday" aria-labelledby="hmTodayH" hidden></section>
+        <!-- [2026-12-07 메인 데이터 정정] 아래 「아이템 트렌드」 블록(#hmTrend)을 걷었다 — 위 고확 줄 오른쪽 「아이템 트렌드」와 겹침 -->
+        <!-- [2026-12-05 A+ 메인] ② 거래량 TOP 10 | 최근 거래 — 트렌드 다음 · 공지 앞(js/home_market.js renderVol · 「시세 전체」 = 거래소 시세 탭 자리 #trade?view=price) · [2026-12-06] 시세 출시 보류 — HOME_PRICE_DORMANT = true 면 hidden · 읽기 0 · 코드 보존 -->
+        <section class="hm-sec hm-mk" id="hmMkVolSec" aria-labelledby="hmMkVolH" hidden>
+          <div class="lz-guides-head">
+            <div><h2 id="hmMkVolH">시세 · 거래</h2></div>
+            <a class="btn btn-outline btn-sm" href="#trade?view=price">시세 전체<span class="material-icons">chevron_right</span></a>
+          </div>
+          <div id="hmMkVol"></div>
+        </section>
+        <!-- [2026-11-29 차세대 메인 ④] 시장 · 고확 두 칸은 실제 데이터 확보 뒤에 켠다(예시 값 출시 안 함 · 결정대기 2026-11-29) — 지금은 마크업도 없다.
+             Desktop 연결 띠 — 목업 home_next_20261129 그대로 · 누르는 자리 없음(광고 H1 거리 그대로) · 미니 창 그림은 장식(≤900 숨김) · KRDS §3-36 ⑧ -->
+        <!-- [2026-11-30 결정 · 미완성 기능 공개 정책] Desktop 띠(「준비 중」 · 출시 예고)는 운영 메인에서 뺀다 — Desktop 은 사용자가 직접 써 보고 최종 승인할 때 낸다.
+             삭제가 아니라 주석 — 출시 승인 때 이 블록을 되살린다(CSS #page-dashboard .hm-desk* · assets/brand/lz-app.svg 는 그대로 둔다 · 2026-12-02 로고 복원으로 띠 아이콘도 시간의 조각).
+        <section class="hm-sec hm-desk" aria-labelledby="hmDeskH">
+          <img class="hm-desk-ico" src="assets/favicon-192-v2.png?v=20260829a" alt="" width="64" height="64">
+          <div class="hm-desk-txt">
+            <h2 id="hmDeskH">로그지지 Desktop <span class="nb-chip">준비 중</span></h2>
+            <p>게임하면서 창을 바꾸지 않고 — 웹과 같은 검색 · 같은 타이머</p>
+            <ul class="hm-desk-feat">
+              <li><span class="material-icons" aria-hidden="true">keyboard</span>Ctrl+K 아이템 검색</li>
+              <li><span class="material-icons" aria-hidden="true">timer</span>보스 타이머 미니 창</li>
+              <li><span class="material-icons" aria-hidden="true">campaign</span>관심 고확 알림(예정)</li>
+            </ul>
+          </div>
+          <div class="hm-desk-mini" aria-hidden="true">
+            <div class="bar"><i></i><i></i><span>항상 위</span></div>
+            <div class="s">혼테일 · 다음 패턴</div>
+            <div class="t">4:12</div>
+            <div class="k"><kbd>Ctrl</kbd><kbd>K</kbd> 아이템 찾기</div>
+          </div>
+        </section>
+        -->
+        <!-- ③ 공지사항(타일 아래 세 줄 · /home-notices.json · _hmNotices · [2026-11-28 A-나] 전: 5줄) -->
+        <section class="hm-sec">
+          <div class="lz-guides-head">
+            <div><h2>공지사항</h2></div>
+            <a class="btn btn-outline btn-sm" href="/updates.html">전체 보기<span class="material-icons">chevron_right</span></a>
+          </div>
+          <div class="card hm-notice" id="hmNotice" hidden></div>
+        </section>
+        <!-- [2026-12-03 메인 A안] 디스코드 연결(KRDS §3-55) — 목업 「Desktop · Discord 연결」 자리에서 운영 중인 것만: 디스코드 로그인 · 공대 정산 DM.
+             Desktop 줄은 위 주석 블록(hm-desk)과 같이 출시 승인 때. 시장 데이터 · 「데이터가 쌓이는 중」 블록은 넣지 않는다(실제 원천 없음 · 제품 책임자 2026-12-03) -->
+        <section class="hm-sec" aria-labelledby="hmCnH">
+          <div class="lz-guides-head">
+            <div><h2 id="hmCnH">디스코드 연결</h2></div>
+          </div>
+          <div class="card hm-cn">
+            <span class="hm-cn-ico"><svg aria-hidden="true"><use href="#ic-discord"/></svg></span>
+            <p class="hm-cn-txt"><b>디스코드 로그인 · 정산 알림</b><span>디스코드 계정 하나로 공대 · 정산 기록 · 내 캐릭터를 어느 기기에서든 이어 씁니다. 공대 정산이 저장되면 참여자에게 디스코드 DM 으로 알립니다(받을지는 사람마다).</span></p>
+            <button class="btn btn-outline btn-sm hm-cn-out" type="button" onclick="discordLogin()">디스코드로 로그인</button>
+            <a class="btn btn-outline btn-sm hm-cn-in" href="#myraids-v2">내 공대에서 알림 설정</a>
+          </div>
+        </section>
+
+        <!-- ④ 광고 한 자리 — 기존 H1 상자(띠 · ≥1033 970×90 · 791~1032 728×90 · ≤790 320×100). 위 여백 160(.hm-ad · 바로가기 줄과 150 이상) -->
+        <div class="lz-ad hm-ad" data-lz-ad="H1"></div>
+      </div>
+
+      <!-- [20260831] 소개 블록 — #page-items(강화 시뮬 하단)에서 여기로 옮겼다.
+           도구를 쓰러 온 사람에게 긴 소개문이 딸려 나오는 게 어색했다. 순수 이동이고 마크업은 그대로다.
+           ★ 옮기면서 숨김 규칙이 둘 바뀌었다(위 <style> 참조):
+             · #itemCardRoot 의 형제가 아니게 되어 형제 선택자(itm-detail-open ~)와
+               .landing-auto 예외가 둘 다 무의미해져 제거했다.
+             · 이제 .lz-hub/.lz-guides 와 같은 2겹 로그인 숨김만 받는다.
+           ★ 랜딩이 items 인 동안은 이 블록이 display:none 이라 크롤러 가중치가 낮다 —
+             재심사 제출 전 _LANDING_PAGE 를 dashboard 로 되돌릴 때 회복된다(대응 문서 §2-6).
+           [2026-10-13 홈 다이어트] 서문 한 단락만 남겼다. 도구 6편 · 로그인 없이/하면은 about.html #tools · #login 으로 옮겼고,
+           데이터 단락과 맺음말(팬 도구 · 상표 · 약관 · 문의)은 about.html 에 이미 같은 내용이 있어 합쳤다. -->
+      <section class="lz-about">
+        <h2>로그지지 — 메이플랜드 정산 · 아이템 · 타이머 도구</h2>
+        <!-- [2026-10-20 홈 c2b] 소개 한 줄(긴 서문은 about.html 에 같은 내용). 크롤러용 글자 링크 줄(도구 6 · 가이드 5 · 2026-10-19 b)은 공용 푸터 「도구 · 가이드」 줄로 옮겼다 — 정적 HTML 그대로 -->
+        <p>메이플랜드 정산 · 아이템 · 타이머를 한곳에서. 강화 시뮬 · 내 보스 · 정산 계산은 로그인 없이 바로 씁니다. <a class="btn-link" href="/about.html#tools">소개 더 보기 →</a></p>
+      </section>
+      <!-- [2026-10-13 홈 다이어트] 숨은 위젯(공대원 뷰 #dashViewMember · 공대장 뷰 #dashViewLeader · 옛 집계 빈 칸 묶음)과
+           고확 패널(.gh-wrap)을 걷었다. 고확 모듈 js/gohwak.js 는 별도 보존(2026-09-22 결정) — 문서 끝 로드 줄 주석 참조. -->
+
+    </div><!-- /page-dashboard -->
+
+    <!-- 캐릭터 정보 -->
+<!-- [20260907] 비활성 화면·모달 1/2. 원문 HTML 텍스트 추출에서 제외. 바로 아래 스크립트가 파싱 직후 본문으로 옮긴다. 기능 변경 없음 -->
+<template id="lzAppScreens1">
+    <div id="page-mychar" class="page-section">
+      <div class="top-bar">
+        <div>
+          <h2 class="page-title">내 캐릭터</h2>
+          <p class="page-desc"><span id="mcCountBadge" class="mc-count-badge">0개 · 슬롯 0/18</span></p>
+        </div>
+      </div>
+      <!-- 동적 렌더 컨테이너 — [2026-10-14 ①-a] 한 페이지 목록 · 직접 입력 폼(app.js mcRenderPage) · 등록 모달 · 시즌 띠는 걷었다 -->
+      <div id="myCharsRoot"></div>
+    </div>
+
+    <!-- 공대원 신청 모달 -->
+    <div class="modal-overlay" id="applyRaidModal">
+      <div class="modal" style="max-width:460px;">
+        <h2 style="margin-bottom:20px;">공대원 가입 신청</h2>
+        <input type="hidden" id="applyRaidId">
+        <div style="font-size:var(--text-base);font-weight:600;color:var(--text-sub);margin-bottom:14px;">공대: <span id="applyRaidNameLabel" style="color:var(--text);"></span></div>
+        <!-- [2026-12-10 모집 조건 · 목업 dev_raid_recruit_20261210] 한 줄(상자 없음) — 조건이 없으면 숨김(이름 줄 아래 14px 그대로) · 보이면 위로 8px 당겨 이름 줄과 6px · 아래 14px -->
+        <div id="applyRaidCond" style="display:none;margin:-8px 0 14px;font-size:var(--text-sm);color:var(--text-sub);line-height:1.5;">모집 조건 <span id="applyRaidCondTxt" style="color:var(--text);"></span></div>
+        <!-- 신청 캐릭터 선택 -->
+        <div class="form-group" style="margin-bottom:14px;">
+          <label>신청 캐릭터</label>
+          <select id="applyCharSelect" class="krds-select" style="width:100%;" onchange="onApplyCharChange()"></select>
+        </div>
+        <div class="alert" id="applyLvWarn" style="display:none;margin-bottom:14px;"><span id="applyLvWarnTxt"></span></div>
+        <!-- 내 캐릭터 정보 카드 -->
+        <div style="background:var(--bg);border-radius:10px;padding:14px 16px;margin-bottom:14px;border:1px solid var(--border);">
+          <div style="font-size:var(--text-xs);font-weight:600;color:var(--text-sub);margin-bottom:10px;letter-spacing:.5px;">내 캐릭터 정보</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:var(--text-sm);">
+            <div><span style="color:var(--text-sub);">캐릭터명</span><br><strong id="applyCharName"></strong></div>
+            <div><span style="color:var(--text-sub);">직업</span><br><strong id="applyCharCls"></strong></div>
+            <div><span style="color:var(--text-sub);">레벨</span><br><strong id="applyCharLevel"></strong></div>
+            <div><span style="color:var(--text-sub);">역할</span><br><strong id="applyCharRole"></strong></div>
+            <div id="applyCharSkillAtkRow" style="grid-column:1/-1;"><span style="color:var(--text-sub);">스킬공격력</span><br><strong id="applyCharSkillAtk"></strong></div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>공대장에게 남길 메시지 <span style="font-weight:400;color:var(--text-sub);">(선택)</span></label>
+          <input type="text" id="applyMemo" placeholder="자기소개, 참여 가능 시간 등">
+        </div>
+        <div style="text-align:center;margin:4px 0 14px;">
+          <button onclick="switchToGuestApply()" style="background:none;border:none;color:var(--accent);font-size:var(--text-sm);cursor:pointer;text-decoration:underline;padding:4px;">공대원 말고 손님(아이템 구매)으로 신청할게요</button>
+        </div>
+        <div class="modal-actions">
+          <button class="btn btn-fill" onclick="closeApplyModal()">취소</button>
+          <button class="btn btn-primary" onclick="confirmApply()">신청하기</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 손님 신청 모달 -->
+    <div class="modal-overlay" id="guestApplyModal">
+      <div class="modal" style="max-width:500px;">
+        <h2 style="margin-bottom:6px;">손님 신청</h2>
+        <div style="font-size:var(--text-sm);color:var(--text-sub);margin-bottom:18px;">공대: <strong id="guestRaidNameLabel" style="color:var(--text);"></strong></div>
+
+        <!-- Step 1 -->
+        <div class="guest-step active" id="guestStep1">
+          <div class="form-group">
+            <label>신청자 이름 <span style="color:var(--color-danger-light);">*</span></label>
+            <input type="text" id="guestGuestName" placeholder="디스코드 닉네임 또는 캐릭터명">
+          </div>
+          <div style="font-size:var(--text-xs);color:var(--text-sub);background:var(--accent-light);border:1px solid var(--accent);border-radius:8px;padding:10px 12px;margin-top:6px;">
+            손님 신청은 공대원이 아닌 단순 구매 신청입니다.<br>공대원 가입을 원하시면 <strong>공대원 신청</strong>을 이용해주세요.
+          </div>
+          <div class="modal-actions">
+            <button class="btn btn-fill" onclick="closeGuestApplyModal()">취소</button>
+            <button class="btn btn-primary" onclick="guestNextStep()">다음</button>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="guest-step" id="guestStep2">
+          <div style="font-size:var(--text-base);font-weight:600;color:var(--text);margin-bottom:10px;">구매할 아이템 선택</div>
+          <div class="guest-item-grid" id="guestItemGrid"></div>
+          <div class="form-group" style="margin-top:12px;">
+            <label>직접 입력 <span style="font-weight:400;color:var(--text-sub);">(쉼표로 구분)</span></label>
+            <input type="text" id="guestCustomItem" placeholder="예) 자쿰의 투구, 혼테일의 귀걸이">
+          </div>
+          <div class="modal-actions">
+            <button class="btn btn-outline" onclick="guestPrevStep()">이전</button>
+            <button class="btn btn-primary" onclick="submitGuestApply()">신청 완료</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 문의 모달 (Step 3) — 우상단 메일 아이콘에서 열림. 로그인 사용자 전용 -->
+    <!-- [알림 일원화] 보스 젠 알림 시점 팝업 (body 직속 — 모달 fixed 정상 작동) -->
+    <div class="modal-overlay" id="msOffsetModal">
+      <div class="modal" style="width:420px;max-width:95vw;padding:24px 28px;">
+        <h3 class="modal-title">보스 젠 알림 시점</h3>
+        <p class="dn-row-desc" style="margin:-4px 0 16px;">젠까지 남은 시간 기준으로 미리 알림받을 시점을 고르세요. (복수 선택)</p>
+        <div id="msOffsetList" class="dn-card" style="padding:0;"></div>
+        <div class="modal-actions" style="margin-top:20px;">
+          <button class="btn btn-primary" onclick="msCloseOffsetModal()" style="width:100%;">완료</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-overlay" id="inquiryModal">
+      <div class="modal" style="max-width:440px;">
+        <h2 style="margin-bottom:6px;display:flex;align-items:center;gap:8px;">
+          <span class="material-icons" style="color:var(--accent);">mail_outline</span>
+          문의 보내기
+        </h2>
+        <p style="font-size:var(--text-sm);color:var(--text-sub);line-height:1.5;margin-bottom:16px;">
+          버그나 불편한 점을 알려주세요.
+        </p>
+        <div class="form-group" style="margin-bottom:12px;">
+          <textarea id="inquiryText" rows="7" maxlength="2000"
+            placeholder="어떤 페이지에서 어떤 문제가 있었는지 적어주시면 빠르게 처리됩니다."
+            style="width:100%;resize:vertical;min-height:140px;line-height:1.6;font-family:inherit;padding:12px 14px;box-sizing:border-box;"></textarea>
+          <div id="inquiryCounter" style="text-align:right;font-size:var(--text-xs);color:var(--text-sub);margin-top:4px;">0 / 2000</div>
+        </div>
+        <div class="modal-actions">
+          <button class="btn btn-fill" onclick="closeInquiryModal()">취소</button>
+          <button class="btn btn-primary" id="inquirySubmitBtn" onclick="submitInquiry()">보내기</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 내 정산내역 -->
+    <div id="page-mysettlement" class="page-section">
+      <div class="top-bar">
+        <div>
+          <h2 class="page-title">내 정산내역</h2>
+          <p class="page-desc">참여한 공대의 골드 정산 내역을 확인합니다</p>
+        </div>
+      </div>
+
+      <!-- 탭: 정산 내역 / 휴지통 -->
+      <div class="rd-tabs">
+        <button id="msTabList" class="rd-tab active" onclick="_msSetTab('list')">정산 내역</button>
+        <button id="msTabTrash" class="rd-tab" onclick="_msSetTab('trash')">
+          <span class="material-icons" style="font-size:16px;vertical-align:-3px;">delete_outline</span>
+          휴지통 <span id="msTrashCount" style="color:var(--text);font-size:var(--text-xs);margin-left:2px;"></span>
+        </button>
+      </div>
+
+      <!-- 정산 내역 뷰 -->
+      <div id="msListView">
+      <!-- 요약 카드 3칸 -->
+      <div class="ms-summary">
+        <div class="card-stat gold">
+          <div class="ms-stat-lbl">이번 달 수령액</div>
+          <div class="ms-stat-val" id="msMonthGold">-</div>
+          <div class="ms-stat-sub" id="msMonthCount">0건</div>
+        </div>
+        <div class="card-stat gold">
+          <div class="ms-stat-lbl">누적 수령액</div>
+          <div class="ms-stat-val" id="msTotalGold">-</div>
+          <div class="ms-stat-sub" id="msTotalCount">총 0건</div>
+        </div>
+        <div class="card-stat due" id="msDueCard">
+          <div class="ms-stat-lbl">아직 안 받은 금액</div>
+          <div class="ms-stat-val" id="msUnreceivedGold">-</div>
+          <div class="ms-stat-sub" id="msUnreceivedCount">0건</div>
+          <div class="ms-stat-sub" id="msEstLine" hidden></div><!-- [2026-10-13 결정 1] 「예상 N건 · ≈금액」 — 미수령 · 누적에 안 든 예상 시트 몫 -->
+
+        </div>
+        <div class="card-stat">
+          <div class="ms-stat-lbl">최근 정산일</div>
+          <div class="ms-stat-val" id="msLastDate">-</div>
+          <div class="ms-stat-sub" id="msLastBoss">-</div>
+        </div>
+      </div>
+
+      <!-- [2026-12-10 보스별 받은 금액 · 목업 dev_mysettle_boss_20261210 승인] 요약 카드와 같은 기준 · 확정만 · 기간 .gr-sw · 표 = 전역 table 규칙(KRDS §3-13) · 그리기 app.js _msBossRender -->
+      <div class="card" id="msBossCard" style="margin-bottom:var(--space-16);">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-8);margin-bottom:var(--space-12);">
+          <div style="font-size:var(--text-md);font-weight:700;margin-right:auto;">보스별 받은 금액</div>
+          <div class="gr-sw" role="group" aria-label="기간"><button type="button" data-p="month" class="is-on" aria-pressed="true" onclick="msSetBossPeriod('month')">이번 달</button><button type="button" data-p="prev" aria-pressed="false" onclick="msSetBossPeriod('prev')">지난달</button><button type="button" data-p="all" aria-pressed="false" onclick="msSetBossPeriod('all')">전체</button></div>
+        </div>
+        <table>
+          <thead><tr><th>보스</th><th style="text-align:right;">받음</th><th style="text-align:right;">안 받음</th></tr></thead>
+          <tbody id="msBossBody"><tr><td colspan="3" class="ms-empty">불러오는 중…</td></tr></tbody>
+        </table>
+      </div>
+
+      <!-- 필터 (보스별) — [4-A?] 칩 → select 전환 -->
+      <div class="settle-filter-bar">
+        <select id="bossFilter" class="form-select form-select-lg" onchange="filterByBoss(this.value)">
+          <option value="all">전체</option>
+          <!-- [4-A41] 정산 보스 4종 (SETTLEMENT_BOSSES) -->
+          <option value="zakum">자쿰</option>
+          <option value="horntail">혼테일</option>
+          <option value="kawoopa">크우파</option>
+          <option value="czakum">카오스 자쿰</option>
+          <option value="malaysia">말레이시아</option>
+          <option value="toad">두꺼비 영주</option>
+          <option value="etc">기타</option>
+        </select>
+      </div>
+
+      <!-- [조각4'] 일괄삭제 선택바 -->
+      <div class="ms-bulkbar" id="msBulkBar">
+        <span class="ms-bulk-count" id="msBulkCount">0개 선택</span>
+        <button class="btn btn-danger btn-sm ms-bulk-del" onclick="msBulkMoveToTrash()">선택삭제</button>
+      </div>
+
+      <!-- 정산 테이블 -->
+      <div class="ms-table-wrap">
+        <table class="ms-table">
+          <thead>
+            <tr>
+              <th class="ms-chk-cell"><input type="checkbox" class="ms-chk" id="msChkAll" title="전체 선택" aria-label="전체 선택"></th>
+              <th style="width:26px;"></th>
+              <th>날짜</th>
+              <th>보스</th>
+              <th>아이템</th>
+              <th>총 매출</th>
+              <th>내 배분</th>
+              <th style="color:var(--text);">내 수령액</th>
+              <th style="width:90px;text-align:center;">받음</th>
+              <th style="width:60px;text-align:center;">관리</th>
+            </tr>
+          </thead>
+          <tbody id="msTableBody">
+            <tr><td colspan="10" class="ms-empty">불러오는 중…</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="ms-card-list" id="msCardList"></div>
+      </div>
+
+      <!-- 휴지통 뷰 -->
+      <div id="msTrashView" style="display:none;"></div>
+    </div>
+
+    <!-- 내 설정 -->
+<div class="page-section" id="page-mysettings">
+      <div class="top-bar">
+        <div>
+          <h2 class="page-title">내 설정</h2>
+          <p class="page-desc">프로필, 알림, 메뉴 표시, 계정을 관리합니다</p>
+        </div>
+      </div>
+      <div class="rd-tabs" id="msTabBar">
+        <button class="rd-tab active" id="msTab-profile"  onclick="msSwitchTab('profile')">프로필</button>
+        <button class="rd-tab"        id="msTab-notify"   onclick="msSwitchTab('notify')">알림</button>
+        <button class="rd-tab"        id="msTab-apps"     onclick="msSwitchTab('apps')">신청 현황 <span class="rd-badge" id="msTabAppsCount"></span></button>
+        <button class="rd-tab"        id="msTab-account"  onclick="msSwitchTab('account')">계정</button>
+      </div>
+      
+      <div id="msPanel-profile">
+        <div style="padding-top:8px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+            <h3 style="margin:0;font-size:var(--text-md);">프로필 사진</h3>
+            <span class="rd-badge-discord" style="display:inline-flex;align-items:center;gap:4px;font-size:var(--text-xs);color:var(--accent);">🔗 디스코드 연동</span>
+          </div>
+          <p class="page-desc" style="margin-bottom:10px;">다른 사람들에게 표시될 프로필 사진입니다. (최대 1MB)</p>
+          <div style="display:flex;align-items:center;gap:14px;padding:14px;border:var(--border-thin) solid var(--border);border-radius:var(--radius-md);margin-bottom:24px;">
+            <img id="msProfilePhoto" src="" alt="" style="width:48px;height:48px;border-radius:50%;object-fit:cover;background:var(--surface-alt);">
+            <div style="flex:1;min-width:0;">
+              <div style="font-weight:600;">디스코드 아바타에서 가져옴</div>
+              <div id="msProfilePhotoName" style="font-size:var(--text-xs);color:var(--text-sub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">—</div>
+            </div>
+          </div>
+          <h3 style="margin:0 0 4px;font-size:var(--text-md);">닉네임</h3>
+          <p class="page-desc" style="margin-bottom:8px;">다른 사람들에게 표시될 닉네임입니다.</p>
+          <input id="msNicknameInput" type="text" maxlength="20" style="width:100%;height:38px;padding:0 12px;border:var(--border-thin) solid var(--border);border-radius:var(--radius-md);font-family:inherit;display:block;margin-bottom:24px;">
+          <hr style="border:none;border-top:var(--border-thin) solid var(--border);margin:0 0 16px;">
+          <div style="display:flex;justify-content:flex-start;align-items:center;">
+            <button class="btn btn-primary" onclick="msSaveProfile()">저장하기</button>
+          </div>
+        </div>
+      </div>
+      <div id="msPanel-notify"  style="display:none;">
+        <div style="padding-top:8px;">
+          <!-- [디스코드 통합 상태 카드] 연동 시 파란 점등 + 서버 입장 버튼 / 미연동 시 회색 -->
+          <div class="ms-dc-card" id="msNotifyStatusCard">
+            <div class="ms-dc-icon"><svg width="20" height="20" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.099.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg></div>
+            <div class="ms-dc-text">
+              <div class="ms-dc-title"><span id="msNotifyBanner">디스코드 미연동</span> <span class="dn-pill is-off" id="msNotifyStatus">미연동</span></div>
+              <div class="ms-dc-desc" id="msNotifyDesc">디스코드를 연동하면 파티·공대·정산 알림을 DM으로 받을 수 있습니다</div>
+            </div>
+            <button class="btn btn-primary ms-dc-btn" id="msJoinDcBtn" onclick="window.open('https://discord.gg/BXtCCtNYTs','_blank')" style="display:none;">서버 입장</button>
+          </div>
+          <div id="msNotifyBody">
+          <h3 style="margin:0 0 4px;font-size:var(--text-md);">전역 설정</h3>
+          <!-- [알림 탭 v4] 컴팩트 행(카드 padding:0 + 행 12px 16px) / 순서: 전체→파티→공대→보스 젠→알림 시점(보스 젠 페어, 하단 고정) -->
+          <div class="dn-card" style="margin:8px 0 20px;padding:0;">
+            <div class="dn-row" style="padding:12px 16px;">
+              <div class="dn-row-text">
+                <div class="dn-row-title" style="font-weight:600;">전체 알림</div>
+                <div class="dn-row-desc">끄면 아래 모든 알림이 발송되지 않습니다</div>
+              </div>
+              <label class="toggle-switch"><input type="checkbox" id="msBnAll" checked onchange="msToggleAll(this.checked)"><span class="toggle-slider"></span></label>
+            </div>
+            <div class="dn-row ms-sub-row" style="padding:12px 16px;border-top:1px solid var(--row-line);">
+              <div class="dn-row-text">
+                <div class="dn-row-title">파티 알림</div>
+                <div class="dn-row-desc">파티 신청 도착·수락/거절 결과·파티 완성 디스코드 DM</div>
+              </div>
+              <label class="toggle-switch"><input type="checkbox" id="msPartyNotify" checked onchange="msTogglePartyNotify(this.checked)"><span class="toggle-slider"></span></label>
+            </div>
+            <div class="dn-row ms-sub-row" style="padding:12px 16px;border-top:1px solid var(--row-line);">
+              <div class="dn-row-text">
+                <div class="dn-row-title">공대 신청 결과</div>
+                <div class="dn-row-desc">내가 신청한 공대 승인·거절 알림</div>
+              </div>
+              <label class="toggle-switch"><input type="checkbox" id="msRaidApplyNotify" checked onchange="msToggleRaidApplyNotify(this.checked)"><span class="toggle-slider"></span></label>
+            </div>
+            <div class="dn-row ms-sub-row" style="padding:12px 16px;border-top:1px solid var(--row-line);">
+              <div class="dn-row-text">
+                <div class="dn-row-title">보스 젠 알림</div>
+                <div class="dn-row-desc">내가 등록한 보스의 젠 시각에 맞춰 디스코드 DM</div>
+              </div>
+              <label class="toggle-switch"><input type="checkbox" id="msBnGen" checked onchange="tbBnToggleGlobal('_gen', this.checked)"><span class="toggle-slider"></span></label>
+            </div>
+            <div class="dn-row ms-sub-row" style="padding:12px 16px;cursor:pointer;" onclick="msOpenOffsetModal()">
+              <div class="dn-row-text">
+                <div class="dn-row-title">보스 젠 알림 시점</div>
+                <div class="dn-row-desc" id="msOffsetSummary">젠까지 남은 시간 기준</div>
+              </div>
+              <span class="material-icons" style="color:var(--text-sub);">chevron_right</span>
+            </div>
+          </div>
+          <div id="msNsSection" style="display:none;">
+          <h3 style="margin:0 0 4px;font-size:var(--text-md);">알림 갈래</h3>
+          <div class="dn-card" style="margin:8px 0 20px;padding:0;">
+            <div class="dn-row" style="padding:12px 16px;"><div class="dn-row-text"><div class="dn-row-title">공대 · 정산</div><div class="dn-row-desc">공대 신청 결과 · 정산 확정 · 이름 연결 안내</div></div><label class="toggle-switch"><input type="checkbox" id="msNsRaid" onchange="msNsSave()"><span class="toggle-slider"></span></label></div>
+            <div class="dn-row" style="padding:12px 16px;border-top:1px solid var(--row-line);"><div class="dn-row-text"><div class="dn-row-title">공대 일정</div><div class="dn-row-desc">공대 일정 시작 전 안내</div></div><label class="toggle-switch"><input type="checkbox" id="msNsSchedule" onchange="msNsSave()"><span class="toggle-slider"></span></label></div>
+            <div class="dn-row" style="padding:12px 16px;border-top:1px solid var(--row-line);"><div class="dn-row-text"><div class="dn-row-title">파티</div><div class="dn-row-desc">파티 신청 · 결과 · 완성</div></div><label class="toggle-switch"><input type="checkbox" id="msNsParty" onchange="msNsSave()"><span class="toggle-slider"></span></label></div>
+            <div class="dn-row" style="padding:12px 16px;border-top:1px solid var(--row-line);"><div class="dn-row-text"><div class="dn-row-title">보스 타이머</div><div class="dn-row-desc">내가 등록한 보스의 젠 알림</div></div><label class="toggle-switch"><input type="checkbox" id="msNsTimer" onchange="msNsSave()"><span class="toggle-slider"></span></label></div>
+          </div>
+          <h3 style="margin:0 0 4px;font-size:var(--text-md);">조용한 시간</h3>
+          <div class="dn-card" style="margin:8px 0 20px;padding:0;">
+            <div class="dn-row" style="padding:12px 16px;"><div class="dn-row-text"><div class="dn-row-title">조용한 시간 사용</div><div class="dn-row-desc">정한 시간에는 공대 · 일정 · 파티 알림을 보내지 않고 건너뜁니다. 나중에 다시 보내 주지는 않아요.</div></div><label class="toggle-switch"><input type="checkbox" id="msNsQuiet" onchange="msNsSave()"><span class="toggle-slider"></span></label></div>
+            <div class="dn-row ms-ns-trow" id="msNsTimeRow" style="padding:12px 16px;border-top:1px solid var(--row-line);display:none;"><div class="dn-row-text"><div class="dn-row-title">시간대</div><div class="dn-row-desc">보스 젠 알림 · 운영 알림은 이 시간에도 옵니다</div></div><div class="ms-ns-time"><select class="krds-select" id="msNsStart" aria-label="시작 시각" onchange="msNsSave()"></select><span aria-hidden="true">~</span><select class="krds-select" id="msNsEnd" aria-label="끝 시각" onchange="msNsSave()"></select></div></div>
+            <div class="ms-ns-err" id="msNsErr" role="alert" style="display:none;">시작과 끝이 같아요. 다른 시각을 골라 주세요.</div>
+          </div>
+          </div>
+          <h3 style="margin:0 0 4px;font-size:var(--text-md);">공대별 정산 알림</h3>
+          <p class="dn-row-desc" style="margin-bottom:12px;">가입한 공대마다 따로 켜고 끌 수 있습니다.</p>
+          <div id="msNotifyList" class="dn-card" style="padding:0;"></div>
+          </div>
+        </div>
+      </div>
+      <div id="msPanel-apps" style="display:none;">
+        <div style="padding-top:8px;">
+          <div id="mrAppsGrid" style="display:grid;grid-template-columns:1fr;gap:12px;"></div>
+        </div>
+      </div>
+      <div id="msPanel-account" style="display:none;">
+        <div style="padding-top:8px;">
+          <h3 style="margin:0 0 10px;font-size:var(--text-md);">계정 정보</h3>
+          <div style="border:var(--border-thin) solid var(--border);border-radius:var(--radius-md);padding:16px;margin-bottom:24px;background:var(--surface-alt);">
+            <div style="display:flex;gap:12px;margin-bottom:10px;"><span style="width:80px;flex-shrink:0;color:var(--text-sub);font-size:var(--text-sm);">로그인 방식</span><span id="msAcctLoginType" style="font-size:var(--text-sm);">Discord OAuth</span></div>
+            <div style="display:flex;gap:12px;margin-bottom:10px;"><span style="width:80px;flex-shrink:0;color:var(--text-sub);font-size:var(--text-sm);">User ID</span><span id="msAcctUserId" style="font-size:var(--text-sm);font-family:monospace;color:var(--text-sub);">—</span></div>
+            <div style="display:flex;gap:12px;margin-bottom:10px;"><span style="width:80px;flex-shrink:0;color:var(--text-sub);font-size:var(--text-sm);">가입일</span><span id="msAcctCreated" style="font-size:var(--text-sm);">—</span></div>
+            <div style="display:flex;gap:12px;"><span style="width:80px;flex-shrink:0;color:var(--text-sub);font-size:var(--text-sm);">최근 접속</span><span id="msAcctLastSeen" style="font-size:var(--text-sm);">—</span></div>
+          </div>
+          <h3 style="margin:0 0 10px;font-size:var(--text-md);">위험 구역</h3>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;border:var(--border-thin) solid var(--border);border-radius:var(--radius-md);padding:16px;background:var(--surface-alt);">
+            <div style="flex:1;min-width:0;"><div style="font-weight:600;">회원 탈퇴</div><div style="font-size:var(--text-xs);color:var(--text-sub);margin-top:2px;">모든 데이터가 영구 삭제됩니다 (복구 불가)</div></div>
+            <button class="btn btn-danger-solid" style="flex-shrink:0;" onclick="openDeleteAccountModal()">탈퇴</button>
+          </div>
+        </div>
+      </div>
+      <!-- [20260828] 진단 정보 — 모바일에는 F12 가 없다. 콘솔로만 확인되던 것을 화면으로 옮긴다.
+           §0 검증 하나를 끝내는 데 왕복 네 번이 들었다(콘솔 레벨 필터 · 새로고침으로 날아간 정의 · F12 없음).
+           KRDS §3-2 접이식 섹션(.itd-sec / .itd-sec-head.tog / .itd-sec-body / .collapsed / .itd-caret) 재사용.
+           ★ 패널 밖(#msPanel-* 형제)에 둔다 — 탭과 무관하게 「페이지 하단」에 늘 보인다.
+           ★ 권한 분기를 두지 않는다 — 자기 데이터만 보이므로 누구에게 열려 있어도 해가 없다.
+           ★ uid · 이메일 · 디스코드 ID 는 찍지 않는다. 사용자가 이 결과를 그대로 채팅에 붙여넣는다. -->
+      <div class="itd-sec collapsed" id="msDiagSec">
+        <div class="itd-sec-head tog" role="button" tabindex="0" aria-expanded="false"
+             onclick="msDiagToggle()" onkeydown="msDiagKey(event)">
+          <span class="t">진단 정보</span><span class="sp"></span>
+          <span class="m">문제가 생겼을 때 결과를 복사해 알려주세요</span>
+          <span class="itd-caret">▾</span>
+        </div>
+        <div class="itd-sec-body">
+          <div class="ms-diag-row">
+            <button class="btn btn-outline btn-sm" onclick="msDiag('keys')">① 키 덤프</button>
+            <span class="d">타이머 · 알림 · 순서에 어떤 키가 저장돼 있는지</span>
+          </div>
+          <div class="ms-diag-row">
+            <button class="btn btn-outline btn-sm" onclick="msDiag('orphan')">② 잔여 키 검사</button>
+            <span class="d">보스를 지웠는데 캐릭터 줄만 남아 있지는 않은지</span>
+          </div>
+          <div class="ms-diag-row">
+            <button class="btn btn-outline btn-sm" onclick="msDiag('info')">③ 기본 정보</button>
+            <span class="d">로그인 · 캐릭터 수 · 물린 버전 · 알림음 상태</span>
+          </div>
+          <pre id="msDiagOut">버튼을 누르면 여기에 결과가 나옵니다.</pre>
+          <div class="ms-diag-row">
+            <button class="btn btn-outline btn-sm" id="msDiagCopy" onclick="msDiagCopy()">복사</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 공대 목록 -->
+    <div class="page-section" id="page-raids">
+
+      <!-- 인라인 등록/수정 폼 (공대장용) -->
+      <div id="raidInlineForm" style="display:none;margin-bottom:20px;">
+        <div class="card">
+          <div style="font-size:var(--text-md);font-weight:700;margin-bottom:16px;display:flex;align-items:center;gap:8px;">
+            <span style="width:28px;height:28px;background:var(--accent-light);color:var(--accent);border-radius:8px;display:flex;align-items:center;justify-content:center;">🗡️</span>
+            <span id="raidFormTitle">공대 등록</span>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>공대명 *</label><input type="text" id="rName" placeholder="예) 최하층" maxlength="20"></div>
+            <div class="form-group"><label>보스 *</label>
+              <select id="rBoss" data-boss-options class="krds-select" style="width:100%;">
+                <option value="">보스 선택</option>
+                <option value="일반 보스">일반 보스</option>
+                <option value="기타">기타</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>모집 인원</label><input type="number" id="rMax" placeholder="6" min="1" max="200"></div>
+            <div class="form-group"><label>모집 일정</label><input type="text" id="rClearTime" placeholder="예) 매주 화 21:00"></div>
+          </div>
+          <div class="form-group"><label>공대 설명</label><input type="text" id="rDesc" placeholder="요구 조건 등 (선택)"></div>
+          <div id="rCharFields" style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border);">
+            <div style="font-size:var(--text-sm);color:var(--text-sub);margin-bottom:8px;font-weight:600;">내 캐릭터 <span style="font-size:var(--text-xs);font-weight:400;">(선택 — 자동 등록 + 계정 연결)</span></div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>캐릭터명</label>
+                <div id="rCharNameWrap">
+                  <select id="rCharSelect" onchange="_rCharSelectChanged()" class="krds-select" style="width:100%;"></select>
+                  <div id="rCharInputWrap" style="display:none;gap:6px;align-items:center;">
+                    <input type="text" id="rCharName" placeholder="새 캐릭터명 입력" style="flex:1;">
+                    <button type="button" class="btn btn-outline" onclick="_rCharBackToSelect()" style="white-space:nowrap;padding:8px 12px;">↩ 목록</button>
+                  </div>
+                </div>
+              </div>
+              <div class="form-group"><label>직업</label><input type="text" id="rCharCls" placeholder="직업 입력"></div>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:8px;">
+            <button class="btn btn-outline" onclick="closeRaidForm()">취소</button>
+            <button class="btn btn-primary" onclick="saveRaid()">저장</button>
+          </div>
+          <input type="hidden" id="rEditId">
+        </div>
+      </div>
+
+      <!-- 헤더 [4-A54] 표준 page-title/page-desc로 통일 (다른 페이지와 폰트 일치) -->
+      <div class="top-bar">
+        <div>
+          <h2 class="page-title">공대 찾기</h2>
+          <p class="page-desc">참여할 공대를 찾고 신청하세요</p>
+        </div>
+      </div>
+
+      <!-- 필터 패널 [4-A63] 검색만 — 보스 필터/정렬 select 제거. JS는 옵셔널체이닝(?.)이라 element 부재 시 기본값(전체/모집중먼저)으로 동작. 검색 input 왼쪽 돋보기 아이콘. -->
+      <div class="rf-filters">
+        <div class="rf-filter-row">
+          <div style="position:relative;flex:1;min-width:120px;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--text-sub)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position:absolute;left:14px;top:50%;transform:translateY(-50%);pointer-events:none;"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input type="text" id="rfSearch" placeholder="공대명 또는 공대장 검색..." oninput="rfOnSearch('raids')" style="width:100%;height:32px;padding:4px 14px 4px 42px;border:1px solid var(--border);border-radius:var(--radius);background:var(--card-bg);color:var(--text);box-sizing:border-box;">
+          </div>
+        </div>
+      </div>
+
+      <!-- 결과 바 -->
+      <div class="rf-result-bar">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span class="rf-count">결과 <strong id="rfCount">-</strong>개</span>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button class="rf-chip on" data-rfstatus="전체" onclick="rfSetStatus('전체')">전체</button>
+          <button class="rf-chip" data-rfstatus="모집중" onclick="rfSetStatus('모집중')">모집중</button>
+          <button class="rf-chip" data-rfstatus="모집마감" onclick="rfSetStatus('모집마감')">모집마감</button>
+        </div>
+      </div>
+
+      <!-- 카드 그리드 -->
+      <div class="rf-grid" id="raidListGrid"></div>
+      <div id="rfSentinel" style="height:1px;"></div>
+
+    </div>
+
+
+    <!-- ═══ [20260901] 공대 — 속한 공대가 없을 때의 「찾기」 화면 ═══
+         ★ 목록은 옛 「공대찾기」와 【같은 renderRaidList】를 부른다. 컨테이너 id 만 다르다(_RF_SCOPES.guild).
+           복사본을 만들면 다음에 한쪽만 고치는 사고가 난다 — 절대 두 벌로 나누지 말 것.
+         ★ 속한 공대가 있으면 showPage 가 여기 오기 전에 「내 공대」로 보낸다(_guildRouteHasMine).
+         ★ 초대「코드」가 아니라 초대「링크」다 — raids 를 목록에서 전량 get 하므로 코드 필드를 두면
+           남의 코드가 클라이언트로 딸려 온다. 링크에서 raidId 만 뽑아 기존 신청 모달을 연다. -->
+    <div class="page-section" id="page-guild">
+      <div class="top-bar">
+        <div>
+          <h2 class="page-title">공대</h2>
+          <!-- [2026-10-17] 상태 문구 — 신청 대기(내 uid · '대기') 한 건마다 한 줄, 없으면 안내 한 줄. _gfRenderState() 가 h1 뒤를 바꾼다 -->
+          <p class="page-desc gf-state"><span>아직 속한 공대가 없어요 · <a class="btn-link" href="#raids" onclick="return lzHubGo(event,'raids')">공대 찾기</a>에서 들어갈 공대를 고르거나, 공대장에게 받은 초대 링크로 들어오세요</span></p>
+        </div>
+      </div>
+
+      <div class="gf-cols">
+        <div class="gf-side">
+          <div class="gf-card is-invite">
+            <h3><span class="material-icons">key</span>초대 링크로 참여</h3>
+            <div class="gf-row">
+              <input type="text" id="gfInviteLink" placeholder="초대 링크 붙여넣기"
+                     onkeydown="if(event.key==='Enter')gfJoinByLink()">
+              <button class="btn btn-primary" onclick="gfJoinByLink()">참여</button>
+            </div>
+            <p class="gf-hint">공대장이 준 초대 링크를 붙여넣으면 신청 창이 열립니다</p>
+          </div>
+          <div class="gf-card">
+            <h3>공대 만들기</h3>
+            <div class="gf-row">
+              <input type="text" id="gfCreateName" placeholder="공대 이름" maxlength="20"
+                     onkeydown="if(event.key==='Enter')gfCreateRaid()">
+              <button class="btn btn-outline" onclick="gfCreateRaid()">만들기</button>
+            </div>
+            <p class="gf-hint">이름을 적고 누르면 보스·인원을 정하는 창이 열립니다</p>
+          </div>
+        </div>
+
+        <div>
+          <div class="gf-head">
+            <span class="rf-count">모집 중인 공대 <strong id="gfCount">-</strong>개</span>
+            <input type="text" id="gfSearch" placeholder="공대 이름 · 공대장으로 검색"
+                   oninput="rfOnSearch('guild')">
+          </div>
+          <div class="rf-grid" id="gfListGrid"></div>
+          <div id="gfSentinel" style="height:1px;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 내 공대 현황 -->
+    <div id="page-myraids" class="page-section">
+      <div class="top-bar"><div><h2 class="page-title">내 공대 현황</h2><p class="page-desc">내가 신청하거나 가입된 공대 목록입니다</p></div></div>
+      <div id="myRaidListGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;"></div>
+    </div>
+
+    <!-- [4-A43] 내 공대 (myraids-v2) — IA 통일 + 카드 패턴 확장 -->
+    <div id="page-myraids-v2" class="page-section">
+      <div class="top-bar">
+        <div>
+          <h2 class="page-title">내 공대</h2>
+          <p class="page-desc">참여 중인 공대를 관리합니다 <span id="mrCountBadge" class="mc-count-badge" style="display:none;">0 / 9</span></p>
+        </div>
+      </div>
+      <!-- [신청현황 이관] 서브탭 제거 → 참여 중인 공대만. 신청 현황은 내 설정 > 신청 현황 탭으로 이동 -->
+      <div id="mrPanel-joined">
+        <div id="mrGrid"></div>
+      </div>
+    </div>
+
+    <!-- 길드관리 -->
+    <div id="page-guild-promo" class="page-section">
+      <div class="top-bar">
+        <div><h2 class="page-title">길드관리</h2><p class="page-desc">길드를 홍보하고 길드원을 모집하세요</p></div>
+        <button class="btn btn-primary" id="btnCreateGuild" onclick="openGuildPromoModal()" style="display:none;">+ 길드 홍보 등록</button>
+      </div>
+      <div id="guildPromoList" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;"></div>
+    </div>
+
+    <!-- 아이템 정보 -->
+    <div id="page-items" class="page-section">
+      <div class="top-bar">
+        <div><h2 class="page-title">아이템 · 시뮬</h2><p class="page-desc">아이템 강화 시뮬 · 제작 · 성장까지 그대로</p></div>
+      </div>
+      <div class="it-hero">
+        <div class="it-searchbar">
+          <div class="it-field">
+            <input id="itemSearch" type="text" autocomplete="off" name="it_q_nofill"
+                   placeholder="강화할 아이템 검색 — 리버스 니플하임, 자쿰의 투구…" oninput="itemSearchInput()"
+                   onfocus="itemSearchInput()"
+                   onkeydown="if(event.key==='Enter'&&!event.isComposing)itemSearchEnter()">
+          </div>
+          <button class="it-search-btn" onclick="itemSearchBtn()" aria-label="검색">
+            <span class="it-btn-gg">.GG</span><span class="it-btn-esc">ESC</span>
+          </button>
+        </div>
+        <!-- 인기 검색 TOP3 — 라벨·칩 전부 js/app.js 의 _itemPopChipsRender 가 그린다(정적 칩 두면 교체 시 깜빡임).
+             빈 상태 CLS는 .it-chips 의 min-height 로 예약 — 칩 높이를 바꾸면 그 값도 같이 맞출 것 -->
+        <div class="it-chips" id="itemPopChips"></div>
+      </div>
+      <!-- [2026-10-11] I1 · I3 — 상세(강화 시뮬)가 열린 동안은 styles.css 가 숨긴다(#page-items:has(.itm-detail-open)) -->
+      <div class="lz-ad" data-lz-ad="I1"></div>
+      <div class="card" id="itemCardRoot">
+        <!-- 대분류 탭 -->
+        <div id="itemViewTabs" style="margin-bottom:14px;"></div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;" id="itemMainTabs">
+          <button class="item-tab active" onclick="setItemFilter('main','전체')">전체</button>
+          <button class="item-tab" onclick="setItemFilter('main','장비')">장비</button>
+          <button class="item-tab" onclick="setItemFilter('main','소비')">소비</button>
+          <button class="item-tab" onclick="setItemFilter('main','설치')">설치</button>
+          <button class="item-tab" onclick="setItemFilter('main','기타')">기타</button>
+          <span style="margin-left:auto;font-size:var(--text-sm);color:var(--text-sub);" id="itemCount"></span>
+        </div>
+        <!-- 활성 필터 요약 바 -->
+        <div id="itemFilterSummary" class="item-filter-summary" style="display:none;"></div>
+        <!-- 직업 필터 (장비 선택 시 표시) -->
+        <div id="itemJobFilter" style="display:none;gap:6px;flex-wrap:wrap;margin-bottom:12px;">
+          <span style="font-size:var(--text-xs);color:var(--text-sub);align-self:center;margin-right:4px;">직업</span>
+          <button class="item-tab active" onclick="setItemFilter('job','전체')">전체</button>
+          <button class="item-tab" onclick="setItemFilter('job','공용')">공용</button>
+          <button class="item-tab" onclick="setItemFilter('job','전사')">전사</button>
+          <button class="item-tab" onclick="setItemFilter('job','마법사')">마법사</button>
+          <button class="item-tab" onclick="setItemFilter('job','궁수')">궁수</button>
+          <button class="item-tab" onclick="setItemFilter('job','도적')">도적</button>
+          <button class="item-tab" onclick="setItemFilter('job','해적')">해적</button>
+        </div>
+        <!-- 부위 필터 (장비 선택 시 표시) -->
+        <div id="itemSlotFilter" style="display:none;flex-direction:column;gap:8px;margin-bottom:16px;">
+          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+            <span class="item-slot-group-label">무기</span>
+            <button class="item-tab" data-slotgroup="무기" data-slot="한손검" onclick="setItemSlotFilter('한손검')">한손검</button>
+            <button class="item-tab" data-slotgroup="무기" data-slot="한손도끼" onclick="setItemSlotFilter('한손도끼')">한손도끼</button>
+            <button class="item-tab" data-slotgroup="무기" data-slot="한손둔기" onclick="setItemSlotFilter('한손둔기')">한손둔기</button>
+            <button class="item-tab" data-slotgroup="무기" data-slot="단검" onclick="setItemSlotFilter('단검')">단검</button>
+            <button class="item-tab" data-slotgroup="무기" data-slot="완드" onclick="setItemSlotFilter('완드')">완드</button>
+            <button class="item-tab" data-slotgroup="무기" data-slot="스태프" onclick="setItemSlotFilter('스태프')">스태프</button>
+            <button class="item-tab" data-slotgroup="무기" data-slot="두손검" onclick="setItemSlotFilter('두손검')">두손검</button>
+            <button class="item-tab" data-slotgroup="무기" data-slot="두손도끼" onclick="setItemSlotFilter('두손도끼')">두손도끼</button>
+            <button class="item-tab" data-slotgroup="무기" data-slot="두손둔기" onclick="setItemSlotFilter('두손둔기')">두손둔기</button>
+            <button class="item-tab" data-slotgroup="무기" data-slot="창" onclick="setItemSlotFilter('창')">창</button>
+            <button class="item-tab" data-slotgroup="무기" data-slot="폴암" onclick="setItemSlotFilter('폴암')">폴암</button>
+            <button class="item-tab" data-slotgroup="무기" data-slot="활" onclick="setItemSlotFilter('활')">활</button>
+            <button class="item-tab" data-slotgroup="무기" data-slot="석궁" onclick="setItemSlotFilter('석궁')">석궁</button>
+            <button class="item-tab" data-slotgroup="무기" data-slot="아대" onclick="setItemSlotFilter('아대')">아대</button>
+            <button class="item-tab" data-slotgroup="무기" data-slot="너클" onclick="setItemSlotFilter('너클')">너클</button>
+            <button class="item-tab" data-slotgroup="무기" data-slot="건" onclick="setItemSlotFilter('건')">건</button>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+            <span class="item-slot-group-label">방어구</span>
+            <button class="item-tab" data-slotgroup="방어구" data-slot="모자" onclick="setItemSlotFilter('모자')">모자</button>
+            <button class="item-tab" data-slotgroup="방어구" data-slot="상의" onclick="setItemSlotFilter('상의')">상의</button>
+            <button class="item-tab" data-slotgroup="방어구" data-slot="하의" onclick="setItemSlotFilter('하의')">하의</button>
+            <button class="item-tab" data-slotgroup="방어구" data-slot="한벌옷" onclick="setItemSlotFilter('한벌옷')">한벌옷</button>
+            <button class="item-tab" data-slotgroup="방어구" data-slot="신발" onclick="setItemSlotFilter('신발')">신발</button>
+            <button class="item-tab" data-slotgroup="방어구" data-slot="장갑" onclick="setItemSlotFilter('장갑')">장갑</button>
+            <button class="item-tab" data-slotgroup="방어구" data-slot="방패" onclick="setItemSlotFilter('방패')">방패</button>
+            <button class="item-tab" data-slotgroup="방어구" data-slot="망토" onclick="setItemSlotFilter('망토')">망토</button>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+            <span class="item-slot-group-label">장신구</span>
+            <button class="item-tab" data-slotgroup="장신구" data-slot="귀고리" onclick="setItemSlotFilter('귀고리')">귀고리</button>
+            <button class="item-tab" data-slotgroup="장신구" data-slot="펜던트" onclick="setItemSlotFilter('펜던트')">펜던트</button>
+            <button class="item-tab" data-slotgroup="장신구" data-slot="반지" onclick="setItemSlotFilter('반지')">반지</button>
+            <button class="item-tab" data-slotgroup="장신구" data-slot="얼굴장식" onclick="setItemSlotFilter('얼굴장식')">얼굴장식</button>
+            <button class="item-tab" data-slotgroup="장신구" data-slot="눈장식" onclick="setItemSlotFilter('눈장식')">눈장식</button>
+          </div>
+        </div>
+        <!-- [아이템DB개선] 옵션 필터 (items.json v2 스탯 기반) -->
+        <details style="border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);margin:0 0 12px;">
+          <summary style="padding:12px 16px;font-size:var(--text-base);color:var(--text-sub);cursor:pointer;user-select:none;">아이템 옵션 필터 <span id="itfBadge" style="display:none;background:var(--accent);color:#fff;border-radius:10px;font-size:var(--text-2xs);padding:1px 8px;margin-left:6px;">적용됨</span></summary>
+          <div class="itf-split">
+            <div class="itf-grid" id="itfGrid">
+              <div style="grid-column:1/-1;display:flex;gap:8px;margin-top:2px;" id="itfActions">
+                <button class="btn btn-primary" style="height:38px;padding:0 18px;font-size:var(--text-input);" onclick="itemOptApply()">필터 적용</button>
+                <button class="btn btn-outline" style="height:38px;padding:0 18px;font-size:var(--text-input);" onclick="itemOptReset()">초기화</button>
+              </div>
+            </div>
+            <!-- [20260824] 승인 전 빈 광고 자리(250px 점선 박스+"300 × 250" 문구)가 랜딩에 렌더되어
+                 '가치가 낮은 콘텐츠' 신호가 될 수 있어 은닉. 승인 후 이 자리는 자리표시 복원이 아니라
+                 실제 광고 유닛(<ins class="adsbygoogle"> + data-ad-slot)으로 교체한다. §9-④(c) -->
+            <!--
+            <aside class="itf-ad" aria-label="광고 영역">
+              <span class="itf-ad-sz">300 × 250</span>
+            </aside>
+            -->
+          </div>
+        </details>
+        <div id="itemMgmtRoot" style="display:none;"></div>
+        <!-- 목록 힌트 — 전체 탭에서만 노출(관리·즐겨찾기 탭은 _itemRenderListHint 가 숨김) -->
+        <div id="itemListHint" class="item-list-hint">아이템을 클릭하면 제작 · 주문서 강화 · 성장 시뮬레이터가 열립니다</div>
+        <div id="itemScrollBox" style="padding:4px 0;">
+          <div id="itemPageGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;"></div>
+          <div id="itemSentinel" style="height:1px;"></div>
+        </div>
+        <!-- 아이템 상세 뷰 (목록↔상세 인페이지 전환 — 카드에 itm-detail-open 시 표시) -->
+        <div id="itemDetailView">
+          <!-- 헤더 단일 행 — [목록으로][아이템명] ···flex··· [즐겨찾기][링크 복사][거래소(열린 사람만)] -->
+          <div class="itd-top">
+            <button class="itd-back" onclick="closeItemDetail()">← 목록으로</button>
+            <span class="itd-name" id="itdName"></span>
+            <span class="itd-top-sp"></span>
+            <button class="itd-act" id="itdFavBtn" onclick="_itemDetailFav()"><span class="material-symbols-outlined mi">star</span> 즐겨찾기</button>
+            <button class="itd-act" onclick="_itemDetailCopyLink()"><span class="material-symbols-outlined mi">link</span> 링크 복사</button>
+            <!-- [2026-11-29 아이템 흐름] 거래소에서 이 품목 보기 — 거래가 열린 사람만(_tradeOpenNow · _itdTradeSync 가 켠다) -->
+            <button class="itd-act" id="itdTradeBtn" onclick="_itemDetailTrade()" style="display:none"><span class="material-symbols-outlined mi">storefront</span> 거래소</button>
+            <!-- [2026-12-06 고확 아이템 연계] 이 아이템이 나온 고확 — GOHWAK_DORMANT 면 그리지 않는다(_itdGhSync) · 누르면 #gohwak?item=코드 -->
+            <button class="itd-act" id="itdGhBtn" onclick="_itemDetailGohwak()" style="display:none"><span class="material-symbols-outlined mi">campaign</span> 관련 고확</button>
+          </div>
+          <div class="itd-body" id="itdBody">
+            <div class="itd-left">
+              <div class="itd-tip" id="itemDetailBody"></div>
+            </div>
+            <div class="itd-side">
+              <!-- 시뮬레이터 — 제작① → 아이템 옵션② → 주문서 강화③ → 사용 내역④ (성장은 하단 듀오로 분리) -->
+              <div class="itd-enh" id="itdEnhance"></div>
+              <!-- [2026-11-30 E3] 강화 기대 비용 — 시뮬 흐름 끝 접이식(_ecSync 가 채운다 · 계산 모듈 js/enh_cost.js 는 펼칠 때만 받는다) -->
+              <div id="itdEcBox" hidden></div>
+            </div>
+          </div>
+          <!-- 전체폭 — 기록 터미널(좌측 아이템 열까지 덮는 폭) → 결과 공유 → 드랍 몬스터 -->
+          <div class="itd-full">
+            <div class="itd-term">
+              <div class="itd-term-head"><span class="td r"></span><span class="td y"></span><span class="td g"></span><span class="tt">기록</span><span class="ts"><span id="itdKeyQWE">Q/W/E</span> · A · S · <span id="itdKeyT">T · </span>G · R · V</span></div>
+              <div class="itd-enh-log" id="itdLogBox"></div>
+            </div>
+            <!-- [2026-12-02] 장비 — 「같은 … 아이템」(openItemDetail 이 채운다 · 정적 쪽과 같은 목록) -->
+            <!-- [2026-12-04] 거래소 시세(B안 · KRDS §3-59) — MARKET_DORMANT(js/app.js)가 true 인 동안은 비어 있고 hidden. 읽기 0 -->
+            <div class="itd-sec itd-mk" id="itdMarket" hidden></div>
+            <div class="itd-sec" id="itdRelated" hidden></div>
+            <!-- [20260824] AdSense 심사 대비 — 「준비 중」 표시 은닉(§9-④d).
+                 랜딩(_LANDING_PAGE=items)이 아이템 상세로 이어져 비로그인 심사자가 처음 만나는 화면이다.
+                 미완성 표시가 「가치가 낮은 콘텐츠 / 제작 중인 사이트」 신호가 되므로 기능 구현 전까지 감춘다.
+                 삭제가 아니라 주석 — 구현 시 이 블록을 되살린다. -->
+            <!--
+            <button class="itd-share" disabled aria-disabled="true" title="준비 중">🔗 결과 공유</button>
+            <div class="itd-drop">
+              <div class="itd-sec-head">드랍 몬스터 <span class="nb-chip">준비 중</span></div>
+              <div class="itd-drop-empty">드랍 데이터를 아직 확보하지 못했습니다.</div>
+            </div>
+            -->
+          </div>
+        </div>
+      </div>
+      <div class="lz-ad" data-lz-ad="I3"></div>
+      <!-- [U] 소개 블록 — 랜딩(강화 시뮬) 하단. 도구가 먼저, 글이 아래.
+           아이템 상세가 열리면 CSS 형제 선택자로 숨는다(#itemCardRoot.itm-detail-open ~ .lz-about).
+           도구 카드 허브·가이드 스트립은 20260830 에 #page-dashboard 로 옮겼다. -->
+      <!-- ===== 정적 소개 (SEO: 크롤러가 읽는 본문. JS 렌더 아님) ===== -->
+      <!-- [2026-09-29 자리 확정] 도구 설명은 화면 본문 맨 아래 — 로그인 · 비로그인 모두 보인다(숨김 없음 · 깜빡임 없음). 무JS 크롤러도 그대로 읽는다 --><p data-lz-tooldesc="items">메이플랜드 장비의 스탯과 업그레이드 횟수를 찾아보고 주문서를 실제 확률 그대로 발라 보는 강화 시뮬레이터입니다. 제작 · 성장 시뮬까지 모든 기능을 로그인 없이 씁니다. <a class="btn-link" href="/guide/enhance.html">사용법 보기</a></p>
+    </div>
+
+    <!-- 구인구직 게시판 -->
+    <div id="page-board" class="page-section">
+      <div class="top-bar">
+        <div>
+          <h2 class="page-title">게시판</h2>
+          <p class="page-desc">공대원·용병을 구하거나 들어갈 공대를 찾아보세요.</p>
+        </div>
+      </div>
+      <div class="card" id="brdListView">
+        <div class="brd-toolbar">
+          <div class="brd-tabs" id="brdTabs">
+            <button class="brd-tab active" data-type="all" onclick="brdSwitchTab('all')">전체</button>
+            <button class="brd-tab" data-type="recruit" onclick="brdSwitchTab('recruit')">구인</button>
+            <button class="brd-tab" data-type="seek" onclick="brdSwitchTab('seek')">구직</button>
+            <button class="brd-tab" data-type="free" onclick="brdSwitchTab('free')">자유</button>
+          </div>
+          <div class="brd-toolbar-right">
+            <select id="brdSortSelect" class="brd-sort-select" onchange="brdSortBy(this.value)">
+              <option value="latest">최신순</option>
+              <option value="popular">인기순</option>
+            </select>
+            <div class="brd-search-wrap">
+              <span class="material-icons brd-search-ico">search</span>
+              <input type="text" id="brdSearchInput" placeholder="제목·글쓴이 검색" oninput="brdSearch(this.value)" autocomplete="off">
+            </div>
+            <button class="brd-write-btn" onclick="brdOpenWrite()"><span class="material-icons" style="font-size:16px;vertical-align:-3px;">edit</span> 글쓰기</button>
+          </div>
+        </div>
+        <div class="brd-table">
+          <div class="brd-head">
+            <span class="brd-c-no brd-sortable" onclick="brdSort('no')">번호<span class="material-icons brd-ar" data-k="no" style="font-size:13px;vertical-align:middle;opacity:.35;">unfold_more</span></span>
+            <span class="brd-c-type">말머리</span>
+            <span class="brd-c-job">직업</span>
+            <span class="brd-c-title">제목</span>
+            <span class="brd-c-author">글쓴이</span>
+            <span class="brd-c-date brd-sortable" onclick="brdSort('date')">작성일<span class="material-icons brd-ar" data-k="date" style="font-size:13px;vertical-align:middle;opacity:.35;">unfold_more</span></span>
+            <span class="brd-c-view brd-sortable" onclick="brdSort('view')">조회<span class="material-icons brd-ar" data-k="view" style="font-size:13px;vertical-align:middle;opacity:.35;">unfold_more</span></span>
+            <span class="brd-c-vote brd-sortable" onclick="brdSort('vote')">추천<span class="material-icons brd-ar" data-k="vote" style="font-size:13px;vertical-align:middle;opacity:.35;">unfold_more</span></span>
+          </div>
+          <div id="brdList"></div>
+        </div>
+        <div id="brdSentinel"></div>
+      </div>
+
+      <div class="card" id="brdWriteView" style="display:none;">
+        <div class="brd-write-head">
+          <button class="brd-back-btn" onclick="brdCloseWrite()"><span class="material-icons" style="font-size:18px;vertical-align:-4px;">chevron_left</span> 목록</button>
+          <span class="brd-write-title">글쓰기</span>
+        </div>
+        <div class="brd-write-body">
+          <!-- [글쓴이 고정] 닉네임 입력 폐지 — 디스코드 계정명 + 대표 캐릭터 직업 자동 -->
+          <div class="brd-write-meta">
+            <div class="brd-field" style="flex:1;">
+              <label>글쓴이</label>
+              <div id="brdWAuthor" class="brd-w-author"></div>
+            </div>
+            <div class="brd-field" style="width:160px;">
+              <label>직업</label>
+              <div id="brdWJobText" class="brd-w-author"></div>
+            </div>
+          </div>
+          <input type="hidden" id="brdWName">
+          <input type="hidden" id="brdWJob">
+          <div class="brd-chips" id="brdWType">
+            <button class="brd-chip active" data-type="recruit" onclick="brdPickType('recruit')">구인</button>
+            <button class="brd-chip" data-type="seek" onclick="brdPickType('seek')">구직</button>
+            <button class="brd-chip" data-type="free" onclick="brdPickType('free')">자유</button>
+          </div>
+          <input type="text" id="brdWTitle" class="brd-w-title" placeholder="제목을 입력해주세요" maxlength="100">
+          <div id="brdWEditor"></div>
+          <div class="brd-write-actions">
+            <button class="brd-btn-cancel" onclick="brdCloseWrite()">취소</button>
+            <button class="brd-btn-submit" id="brdWSubmit" onclick="brdSubmit()">등록</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" id="brdDetailView" style="display:none;">
+        <div class="brd-detail-topbar">
+          <button class="brd-back-btn" onclick="brdBackToList()"><span class="material-icons" style="font-size:18px;vertical-align:-4px;">chevron_left</span> 목록</button>
+          <div class="brd-detail-actions" id="brdDActions" style="display:none;">
+            <button class="brd-d-edit" onclick="brdEditPost()"><span class="material-icons" style="font-size:15px;vertical-align:-3px;">edit</span> 수정</button>
+            <button class="brd-d-del" onclick="brdDeletePost()"><span class="material-icons" style="font-size:15px;vertical-align:-3px;">delete</span> 삭제</button>
+          </div>
+        </div>
+        <div class="brd-detail-head">
+          <div class="brd-detail-tags" id="brdDTags"></div>
+          <h2 class="brd-detail-title" id="brdDTitle"></h2>
+          <div class="brd-detail-meta">
+            <span id="brdDAuthor"></span>
+            <span class="brd-detail-metainfo"><span id="brdDDate"></span><span class="brd-detail-dot">·</span>조회 <span id="brdDView">0</span></span>
+          </div>
+        </div>
+        <div class="brd-detail-body" id="brdDBody"></div>
+        <div class="brd-pop">
+          <span class="brd-pop-label">추천</span>
+          <div class="brd-pop-val" id="brdPopVal">0</div>
+          <div class="brd-pop-btns">
+            <button class="brd-pop-btn brd-pop-up" id="brdPopUp" onclick="brdVote(1)" title="추천"><span class="material-icons">thumb_up</span></button>
+            <button class="brd-pop-btn brd-pop-down" id="brdPopDown" onclick="brdVote(-1)" title="비추천"><span class="material-icons">thumb_down</span></button>
+          </div>
+        </div>
+        <div class="brd-pop-report-row">
+          <button class="brd-pop-report" onclick="brdReportPost()"><span class="material-icons" style="font-size:15px;vertical-align:-3px;">flag</span> 신고</button>
+        </div>
+        <div class="brd-comments">
+          <div class="brd-comments-head"><span class="material-icons" style="font-size:17px;vertical-align:-3px;">chat_bubble_outline</span> 댓글 <span id="brdCCount">0</span></div>
+          <div id="brdCList"></div>
+          <div class="brd-comment-form" id="brdCForm">
+            <div class="brd-comment-form-title">댓글 작성</div>
+            <!-- [글쓴이 고정] 댓글도 디스코드 계정명 고정 -->
+            <div class="brd-comment-name-row">
+              <div id="brdCAuthor" class="brd-w-author" style="height:34px;"></div>
+            </div>
+            <input type="hidden" id="brdCName">
+            <div class="brd-comment-input-row">
+              <textarea id="brdCText" class="brd-comment-text" rows="1" maxlength="500" placeholder="댓글을 입력하세요 (Enter 등록 · Shift+Enter 줄바꿈)" onkeydown="brdCKeydown(event)" oninput="brdCAutoGrow(this)"></textarea>
+              <button class="brd-comment-submit" onclick="brdAddComment()">등록</button>
+            </div>
+          </div>
+          <div class="brd-comment-guest" id="brdCGuest" style="display:none;">
+            <div class="brd-comment-guest-msg">로그인 후 댓글을 달 수 있습니다.</div>
+            <button class="brd-comment-guest-btn" onclick="discordLogin()"><span class="material-icons" style="font-size:16px;vertical-align:-3px;">login</span> 로그인</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 오늘의 보스 -->
+    <div id="page-todayboss" class="page-section">
+      <div class="top-bar">
+        <div>
+          <h2 class="page-title">내 보스</h2>
+          <p class="page-desc">보스 젠을 계산해 디스코드로 알려 줍니다 <span id="tbCountBadge" class="mc-count-badge" style="display:none;">0 / 9</span></p>
+        </div>
+      </div>
+      <!-- [20260903f] 서브탭 줄 복구 — 이 페이지는 판(#htShell)을 쓰지 않아 #tmTabBar 가 따라오지 않는다.
+           그래서 여기만 별개의 한 벌이다. 여기서 혼테일·사냥터로 돌아갈 길이 있어야 한다.
+           마크업·클래스는 #tmTabBar 와 동일(.rd-tabs/.rd-tab). 자쿰은 없다.
+           위치는 사이트 규약(제목 위 → 탭 아래)을 따른다 — mysettlement·raid-detail·mychar·items·board 와 같은 순서. -->
+      <div class="rd-tabs" id="tmTabBarTb">
+        <!-- [20260910 · 지시서 18] 라벨만 「혼테일·카오스자쿰」이다 — 탭 하나가 두 보스를 함께 맡는다.
+             값('ht')·id·tmGoTab 판정은 그대로다. 카쿰 방에 들어가도 탭이 「혼테일」로 보여 헷갈렸다. -->
+        <button class="rd-tab" id="tmTabTb-ht" onclick="tmGoTab('ht')">혼테일·카오스자쿰</button>
+        <button class="rd-tab" id="tmTabTb-field" onclick="tmGoTab('field')">사냥터</button>
+        <button class="rd-tab active" id="tmTabTb-boss" onclick="tmGoTab('boss')">내 보스</button>
+      </div>
+      <!-- 내부 탭(tbSwitchTab)은 그대로다 — 그건 이 페이지 안의 것이다. -->
+      <!-- [알림 일원화] 디스코드 알림 탭 제거 → 알림은 내 설정에서 통합 관리. 보스 현황만 표시 -->
+      <!-- [20260826] 목업 v13.2 이식. 좌 = 상시 상태(알림·PIP) / 우 = 행위(추가·삭제·보기).
+           「내 보스」 섹션 제목은 위 탭이 이미 말하고 있어 넣지 않는다.
+           캐릭터 열은 1차 제외 — bossTimers 가 보스명 단독 키라 캐릭터 축을 넣으려면
+           스키마와 functions/index.js 알림 조회를 함께 바꿔야 한다(정찰 ②). -->
+      <div id="tbPanel-boss">
+        <div class="tb-head">
+          <span class="tb-tog-lb" id="dmLb">
+            <span class="material-icons">notifications</span>디스코드 알림
+            <label class="toggle-switch"><input type="checkbox" id="tbDmTog" onchange="tbToggleDmAll(this.checked)"><span class="toggle-slider"></span></label>
+          </span>
+          <button class="btn btn-outline btn-sm" id="tbPipBtn" onclick="tbPipOpen()" title="게임 옆에 작게 띄우기"><span class="material-icons">picture_in_picture_alt</span>PIP</button>
+          <!-- [20260828] 알림음 on/off — 옛 강화 시뮬 #itdSndBtn(2026-11-18 판 ab 에서 걷음)과 같은 구조였다(_tbSndBtnSync 가 아이콘·title·aria 를 맞춘다).
+               좌측 「상시 상태」 무리에 둔다 — 디스코드 알림·PIP 와 성격이 같다.
+               ★ 사운드 보드(인계 5-3)가 아니다. 보스별 지정·미리듣기·볼륨은 그 기획이 나온 뒤다. -->
+          <button class="btn btn-outline btn-sm" id="tbSndBtn" onclick="tbSndToggle()" aria-pressed="true" title="알림음 끄기"><span class="material-icons">volume_up</span>알림음</button>
+          <span class="sp"></span>
+          <button class="btn btn-outline btn-sm" id="tbDelBtn" onclick="tbSetDel()"><span class="material-icons">delete_outline</span>삭제</button>
+          <span class="view-toggle" role="group" aria-label="보기 방식">
+            <button class="active" data-view="table" onclick="tbSetView('table')" title="테이블"><span class="material-icons">view_list</span></button>
+            <button data-view="card" onclick="tbSetView('card')" title="카드"><span class="material-icons">grid_view</span></button>
+          </span>
+        </div>
+
+        <!-- [20260828] 비로그인 안내 — 로그인 상태에서는 _tbSyncGuestNote 가 숨긴다.
+             ★ 「저장이 안 된다」가 아니다. 저장은 된다(localStorage) — 한계는 기기 간 동기화이고
+               그것이 곧 로그인할 이유다. 그렇게 읽히게 쓴다.
+             ★ .tb-addnote 재사용 — 이 화면의 한 줄 안내 컴포넌트가 이미 그것이다(R3-0). -->
+        <div class="tb-addnote" id="tbGuestNote" style="display:none">이 브라우저에만 저장됩니다. 다른 기기에서 보려면 로그인하세요.</div>
+
+        <div class="tb-delbar" id="delbar">
+          <span class="material-icons">delete_outline</span>
+          <span id="tbDelMsg">삭제할 항목을 고르세요 — <b id="tbDelCnt">0</b>개 선택</span>
+          <span class="sp"></span>
+          <button class="btn btn-danger btn-sm" id="tbDelGo" onclick="tbDelGo()" disabled>선택 삭제</button>
+          <button class="btn btn-outline btn-sm" onclick="tbSetDel(false)">취소</button>
+        </div>
+
+        <div class="tb-addbox" id="addBox">
+          <div class="tb-addrow">
+            <span class="tb-af tb-af-nw">
+              <label for="af-name">보스</label>
+              <input class="modal-input tb-w-nm" id="af-name" placeholder="보스 이름 (예: 자쿰)" autocomplete="off" oninput="tbAfInput()" onfocus="tbAfSug()" onkeydown="tbAfKey(event)">
+              <div class="tb-af-sug" id="af-sug"></div>
+            </span>
+            <span class="tb-af man"><label for="af-type">유형</label>
+              <select class="krds-select" id="af-type" onchange="tbAfType()"><option value="fixed">확정 쿨타임</option><option value="window">랜덤젠 (구간)</option></select></span>
+            <span class="tb-af man" id="af-fixed"><label for="af-cd">쿨타임</label>
+              <span style="display:flex;gap:6px">
+                <input class="modal-input tb-w-num" id="af-cd" type="number" value="24" min="1">
+                <select class="krds-select tb-w-unit" id="af-cdunit"><option value="h">시간</option><option value="d">일</option></select>
+              </span></span>
+            <span class="tb-af man" id="af-win" style="display:none"><label for="af-w1">젠 구간</label>
+              <span style="display:flex;gap:6px;align-items:center">
+                <input class="modal-input tb-w-num" id="af-w1" type="number" value="2" min="0">
+                <span style="color:var(--text-sub)">~</span>
+                <input class="modal-input tb-w-num" id="af-w2" type="number" value="6" min="1">
+                <span style="color:var(--text-sub);font-size:var(--text-sm)">시간</span>
+              </span></span>
+            <button class="btn btn-primary" onclick="tbAfSubmit()">추가</button>
+            <button class="btn btn-outline" onclick="tbCloseAdd()">닫기</button>
+          </div>
+          <div class="tb-af-sum" id="af-sum"></div>
+          <div class="tb-addnote">보스 이름을 입력하면 목록이 뜹니다 — <b>쿨타임은 고르면 따라옵니다</b> · 목록에 없는 이름이면 직접 정하는 칸이 열립니다</div>
+        </div>
+
+        <!-- [20260826] 입력 패널 — 정산시트 「공대 일일 정산」 바(.st-topbar/.st-title/.st-field)를
+             그대로 쓴다. CSS 는 복제하지 않고 셀렉터에 #page-todayboss 를 콤마로 더했다.
+             [20260827] 순서를 뒤집었다 — 「누가」가 「무엇을」보다 앞이라야 캐릭터를 안 고른 채
+             보스만 넣는 실수가 준다. 라벨 폭은 가장 긴 라벨로 통일(76px) —
+             모바일에서 한 줄씩 쌓일 때 입력 시작 x 가 어긋나지 않는 유일한 방법이다. -->
+        <div class="st-topbar">
+          <span class="tb-fld">
+            <span class="st-title">내 캐릭터</span>
+            <!-- 자유 입력이다. 「내 캐릭터」에 등록된 것 + 이미 쓰고 있는 이름을 후보로 준다 —
+                 한 번 쓴 이름이 다음부터 목록에 떠서 「캐릭A」와 「캐릭a」로 갈라지지 않는다.
+                 비우면 계정 공용 줄이 된다. 후보 팝업은 정산시트 참여 인원 명단과 같은 컴포넌트(.st-ac-pop).
+                 [20260828] 아바타는 여기 두지 않는다 — 이름이 있을 때만 _tbChSyncAva 가 넣는다.
+                 정산시트 이름 칸과 같은 규칙이다(빈 이름 = 아바타 없음, styles.css:2368). -->
+            <span class="tb-charwrap">
+              <input class="st-field" id="tbChar" placeholder="비우면 계정 공용" autocomplete="off"
+                     oninput="tbChInput(this)" onfocus="tbChInput(this)" onkeydown="tbChKey(event,this)">
+            </span>
+          </span>
+          <span class="tb-fld">
+            <span class="st-title">보스 추가</span>
+            <!-- [20260828] 래퍼는 캐릭터 칸(.tb-charwrap)과 같은 구조다 — 확정된 보스의 아이콘이
+                 칸 안 왼쪽에 절대 배치로 얹힌다. 아이콘은 _tbAcSyncIco 가 필요할 때만 넣는다. -->
+            <span class="tb-addwrap">
+              <input class="st-field" id="tbAdd" placeholder="보스 이름 (예: 자쿰)" autocomplete="off"
+                     oninput="tbAcInput(this)" onfocus="tbAcInput(this)" onkeydown="tbAcKey(event,this)">
+            </span>
+          </span>
+          <span class="tb-fld">
+            <span class="st-title">팀 코드</span>
+            <!-- 미결 ①(firestore.rules:486) 선결이라 자리만 잡는다.
+                 동작하지 않는 칸이 멀쩡해 보이는 게 제일 나쁘다 → disabled + title -->
+            <input class="st-field" id="tbCode" placeholder="LZ-…" disabled
+                   title="팀 코드 공유는 아직 열려 있지 않습니다">
+          </span>
+          <button class="btn btn-primary" id="tbAddGo" onclick="tbAddFromPanel()">등록</button>
+        </div>
+        <div id="todayBossRoot">
+          <div class="tb-tblwrap">
+            <table>
+              <thead><tr>
+                <th class="c-no sortable" data-sort="no" onclick="tbSort('no')" title="번호순 — 내가 드래그로 정한 순서"><span class="th-in">No.<span class="sort-ar"><i class="up">▲</i><i class="dn">▼</i></span></span></th>
+                <th class="c-boss sortable" data-sort="boss" onclick="tbSort('boss')"><span class="th-in">보스 · 캐릭터<span class="sort-ar"><i class="up">▲</i><i class="dn">▼</i></span></span></th>
+                <th class="c-cut sortable" data-sort="cut" onclick="tbSort('cut')"><span class="th-in">입장 시각<span class="sort-ar"><i class="up">▲</i><i class="dn">▼</i></span></span></th>
+                <th class="c-rest">남은 시간</th>
+                <th class="c-gen sortable" data-sort="gen" onclick="tbSort('gen')"><span class="th-in">젠 시각<span class="sort-ar"><i class="up">▲</i><i class="dn">▼</i></span></span></th>
+                <th class="c-act"></th>
+                <th class="c-bell"><span class="th-in">알림</span></th>
+              </tr></thead>
+              <tbody id="tbTblBody"></tbody>
+            </table>
+          </div>
+          <div id="tbCardGrid"></div>
+        </div>
+      </div>
+      <!-- [2026-09-29 자리 확정] 도구 설명은 화면 본문 맨 아래 — 로그인 · 비로그인 모두 보인다(숨김 없음 · 깜빡임 없음). 무JS 크롤러도 그대로 읽는다 --><p data-lz-tooldesc="todayboss">잡은 보스와 잡은 시각을 적어 두면 다음 젠 시각을 계산해 디스코드 DM으로 알려 주는 보스 기록장입니다. 기록은 로그인 없이 이 브라우저에 저장되고, 디스코드 알림은 로그인한 뒤에 받습니다. <a class="btn-link" href="/guide/horntail.html#boss-alarm">사용법 보기</a></p>
+    </div>
+
+    <!-- [20260826] 내 보스 PIP — 곁눈질용이라 남은 시간이 주인공(표와 반대, 의도된 차이).
+         #page-todayboss 밖에 두는 이유: 페이지를 떠나도 창이 남아야 게임 옆에 띄워두는 값을 한다. -->
+    <div id="tbPip">
+      <div class="pip-tb"><span class="leaf">🍁</span>로그지지 · 내 보스<span class="sp"></span><button class="icbtn" onclick="tbPipClose()" title="닫기"><span class="material-icons">close</span></button></div>
+      <div id="tbPipRows"></div>
+      <div class="pip-note">젠 시각 이른 순 · 곁눈질용이라 남은 시간이 주인공</div>
+    </div>
+
+    <!-- [20260826] 버프 PIP — 창 규격·클래스는 #tbPip 와 공유한다(css/styles.css 의 #tbPip,#bfPip).
+         버프는 남은 시간이 곧 전부라 표와 PIP 이 같은 것을 보여준다. -->
+    <!-- [20260830] 혼테일 PIP — 창 규격(#tbPip,#bfPip,#htPip)만 공유한다. 행은 .hrow 로 따로 간다
+         ([20260831] 카드형 [반복][아이콘][이름][LED][시작·정지] — 내 보스 .drow 와 구성이 다르다).
+         ★ 내 보스와 달리 【노드를 옮기지 않는다】. 혼테일 본 화면의 250ms 틱은 document.getElementById 로
+           #httime-{k} 를 직접 갱신하는 in-place 방식이라, 노드를 PiP 창으로 옮기면 그 조회가 전부 null 이 되어
+           본 화면 타이머가 멈춘다. 그래서 PIP 는 자체 마크업을 따로 그리고 전용 1초 틱으로만 돈다.
+         이 패널은 Document PiP 미지원 브라우저용 폴백이다. -->
+    <div id="htPip">
+      <div class="pip-tb"><span class="leaf">🍁</span>로그지지 · 혼테일<span class="sp"></span><button class="icbtn" onclick="htPipClose()" title="닫기"><span class="material-icons">close</span></button></div>
+      <!-- [20260831] 배율·개인 설정. htPipOpen 이 이 안쪽을 통째로 복제해 PiP 창에 넣는다 —
+           마크업이 한 벌이어야 두 곳이 어긋나지 않는다. -->
+      <div class="pip-bar">
+        <span id="htPipCnt"></span><span class="sp"></span>
+        <span class="pip-zoom"><button type="button" onclick="htPipZoom(-0.1)" title="작게">−</button><span id="htPipZoomT">100%</span><button type="button" onclick="htPipZoom(0.1)" title="크게">+</button></span>
+        <!-- [20260903] 알림음 — PiP 만 띄우고 본 창을 가리면 조절할 길이 없다(지시서 ③).
+             켬/끔만이다. 340px 창에 팝오버는 과하다 — 음량은 본 창에서 맞춘다.
+             ★ 규격은 옆의 톱니(.pip-gear)를 그대로 쓴다. 새 클래스를 만들지 않았다. -->
+        <span class="material-icons pip-gear on" id="htPipSnd" onclick="htPipToggleSound()" title="알림음 켜기/끄기">volume_up</span>
+        <span class="material-icons pip-gear" id="htPipGear" onclick="htPipTogglePref()" title="PIP 개인 설정">settings</span>
+      </div>
+      <div id="htPipRows"></div>
+      <div class="pip-pref pip-off" id="htPipPref">
+        <div class="ph">PIP 개인 설정<span class="material-icons" onclick="htPipTogglePref()" title="완료">check</span></div>
+        <div class="pd"><span>표시 여부를 설정하고 드래그하여 순서를 변경하세요. 이 브라우저에만 저장됩니다.</span><button type="button" class="reset" onclick="htPipResetPref()"><span class="material-icons">restart_alt</span>초기화</button></div>
+        <div id="htPipPrefList"></div>
+      </div>
+      <div class="pip-foot"><span id="htPipFoot"></span><span class="sp"></span><span id="htPipRoom">🍁 혼테일</span></div>
+    </div>
+
+    <div id="bfPip">
+      <div class="pip-tb"><span class="leaf">🍁</span>로그지지 · 버프<span class="sp"></span><button class="icbtn" onclick="bfPipClose()" title="닫기"><span class="material-icons">close</span></button></div>
+      <div id="bfPipRows"></div>
+      <div class="pip-note">남은 시간 짧은 순 · 게임 옆에 띄워 두세요</div>
+    </div>
+
+    <!-- 보스 추가 모달 -->
+    <!-- [4-A48 hotfix #1] 표준 마크업 정렬: 타이틀 아이콘 제거, .modal-field/.modal-label/.modal-input/.modal-actions 적용. 리셋 주기 칩 그룹 유지. -->
+    <div class="modal-overlay" id="addBossModal">
+      <div class="modal" style="width:460px;max-width:95vw;padding:24px 28px;">
+        <h3 class="modal-title">보스 추가 등록</h3>
+        <div class="modal-field">
+          <label class="modal-label">보스 이름 <span class="req">*</span></label>
+          <input type="text" id="abName" class="modal-input" placeholder="보스이름 입력">
+        </div>
+        <div class="modal-field">
+          <label class="modal-label">리셋 주기</label>
+          <div style="display:flex;gap:6px;margin-top:6px;margin-bottom:10px;">
+            <button type="button" class="reset-type-btn active" data-type="fixed" onclick="selectResetType('fixed')">정기 리셋</button>
+            <button type="button" class="reset-type-btn" data-type="random" onclick="selectResetType('random')">랜덤 젠</button>
+            <button type="button" class="reset-type-btn" data-type="custom" onclick="selectResetType('custom')">직접 입력</button>
+          </div>
+          <div id="resetTypeFixed" class="reset-type-panel">
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button type="button" class="reset-preset-btn active" data-hours="24" onclick="selectResetPreset(24)">24시간</button>
+              <button type="button" class="reset-preset-btn" data-hours="168" onclick="selectResetPreset(168)">7일</button>
+              <button type="button" class="reset-preset-btn" data-hours="12" onclick="selectResetPreset(12)">12시간</button>
+              <button type="button" class="reset-preset-btn" data-hours="6" onclick="selectResetPreset(6)">6시간</button>
+            </div>
+          </div>
+          <div id="resetTypeRandom" class="reset-type-panel" style="display:none;">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <span style="font-size:var(--text-sm);color:var(--text-sub);">최소</span>
+              <input type="number" id="abResetMin" min="1" max="168" placeholder="2" style="width:70px;height:38px;padding:0 10px;border:1.5px solid var(--border);border-radius:6px;background:var(--surface);color:var(--text);">
+              <span style="font-size:var(--text-sm);color:var(--text-sub);">시간 ~</span>
+              <span style="font-size:var(--text-sm);color:var(--text-sub);">최대</span>
+              <input type="number" id="abResetMax" min="1" max="168" placeholder="6" style="width:70px;height:38px;padding:0 10px;border:1.5px solid var(--border);border-radius:6px;background:var(--surface);color:var(--text);">
+              <span style="font-size:var(--text-sm);color:var(--text-sub);">시간</span>
+            </div>
+          </div>
+          <div id="resetTypeCustom" class="reset-type-panel" style="display:none;">
+            <div style="display:flex;align-items:center;gap:8px;">
+              <input type="number" id="abResetCustom" min="1" max="720" placeholder="24" style="width:100px;height:38px;padding:0 10px;border:1.5px solid var(--border);border-radius:6px;background:var(--surface);color:var(--text);">
+              <span style="font-size:var(--text-sm);color:var(--text-sub);">시간</span>
+            </div>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button class="btn btn-fill" onclick="closeAddBossModal()">취소</button>
+          <button class="btn-primary" onclick="saveCustomBoss()">추가</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- [4-A35] 보스 입장 시각 모달 -->
+    <div class="boss-time-modal-scrim" id="bossTimeModal">
+      <div class="boss-time-modal">
+        <div class="btm-head">
+          <div class="btm-icon" id="btmIcon">⚔️</div>
+          <div>
+            <p class="btm-title" id="btmTitle">입장 시각</p>
+            <p class="btm-sub" id="btmSub">24시간 보스</p>
+          </div>
+        </div>
+        <div class="btm-row">
+          <label class="btm-label">날짜</label>
+          <input type="date" class="btm-input" id="btmDate">
+        </div>
+        <div class="btm-row">
+          <label class="btm-label">시간</label>
+          <input type="time" class="btm-input" id="btmTime">
+        </div>
+        <div class="btm-actions">
+          <button class="btm-btn btm-btn-primary" onclick="saveBossTime()">저장</button>
+          <button class="btm-btn btm-btn-ghost" onclick="closeBossTimeModal()">취소</button>
+        </div>
+        <button class="btm-btn-reset" id="btmReset" onclick="resetBossEntryFromModal()" style="display:none">입장 기록 초기화</button>
+      </div>
+    </div>
+
+    <!-- 혼테일 타이머 -->
+    <div id="page-horntail-timer" class="page-section">
+      <!-- [20260903] 타이틀·소제목(#tmDesc)·탭 줄(#tmTabBar)을 걷었다 — 메뉴가 레이드·사냥·내 보스로 갈렸다.
+           방 이름이 설 자리는 헤더바 위치 글자(#breadcrumb)로 옮겼다 — _htSyncCrumb() 하나가 그린다.
+           ★ #htShell 은 레이드와 사냥이 【함께 쓰는 하나의 판】이다. 페이지에 들어갈 때
+             _htMount() 가 이 노드를 #htMount(레이드) ↔ #fdMount(사냥) 로 옮긴다.
+             복사본을 두지 않는 이유: 우하단 플로팅(#htFloat)과 모달 둘(#htCreateModal·#htKeyModal)까지
+             두 벌이 되면 getElementById 가 어느 쪽을 집을지 알 수 없고, 사냥 방에서는
+             감춰진 페이지 안의 것을 집어 입장 팝업과 PIP 버튼이 통째로 안 뜬다. -->
+      <div id="htMount">
+      <div id="htShell">
+      <!-- [20260903f] 소제목 · 서브탭 줄을 판(#htShell) 안으로 되돌렸다.
+           ★ 탭 줄은 【한 벌】이다 — 판이 #htMount ↔ #fdMount 를 오갈 때 함께 따라간다.
+             페이지마다 복사해 두면 두 벌이 되어 rdShowTab 이 걷어낸 active 를 되칠 곳이 갈린다.
+           ★ h1 은 두지 않는다 — 메뉴가 이미 「타이머」라고 말하고 있어 중복이다.
+           ★ 자쿰 탭은 없다. c1c62ec 에서 마크업째 없어졌고 되살리지 않는다. -->
+      <div class="top-bar">
+        <div><p class="page-desc" id="tmDesc">공대원과 같은 시계를 봅니다 — 사망·리저·공무·유혹</p></div>
+      </div>
+      <div class="rd-tabs" id="tmTabBar">
+        <!-- [20260910 · 지시서 18] 라벨만 바뀐다 — 위 #tmTabTb-ht 와 같은 이유·같은 값이다. -->
+        <button class="rd-tab active" id="tmTab-ht" onclick="tmGoTab('ht')">혼테일·카오스자쿰</button>
+        <button class="rd-tab" id="tmTab-field" onclick="tmGoTab('field')">사냥터</button>
+        <button class="rd-tab" id="tmTab-boss" onclick="tmGoTab('boss')">내 보스</button>
+      </div>
+      <!-- [20260825] 소제목이 상단 .top-bar(#tmDesc)로 올라가 이 행은 음성 버튼 전용이 됐다.
+           .top-bar 는 justify-content:space-between 이라 자식이 하나면 왼쪽에 붙는다 → 오른쪽 정렬 전용 클래스로 교체. -->
+      <div class="ht-panel-actions">
+        <div id="htHeaderBtns" style="display:none;gap:8px;align-items:center;">
+          <!-- [20260910 · 지시서 18] 보스 — 【맨 왼쪽】이다. 「이 방이 무슨 보스인가」는 방에 들어와
+               가장 먼저 읽는 값이라 오른쪽 끝에 두면 눈이 마지막에 닿는다.
+               ★ 읽기 전용 표시다. 바꾸는 문이 아니다 — 보스는 방을 만들 때 정하고 그 뒤로 안 바뀐다.
+                 혼테일과 카오스자쿰은 가는 사람이 달라(「옷이 두 벌」) 방이 곧 한 벌의 명단이기
+                 때문이다(js/app.js htSyncBossUI 주석).
+               ★ 비활성 select 가 아니라 칩(.tr-tag)이다 — select 처럼 생기면 사람이 눌러 본다.
+               ★ 새 CSS 클래스를 만들지 않는다. 옆의 「알림음」(.ht-snd-main: 13px/600, 상자 32px)과
+                 눈으로 같은 무게가 되게 인라인으로 크기만 맞췄다 — .tr-tag 기본은 11px 이라 너무 작다.
+               채우고 비추는 것은 htSyncBossUI 하나다 — 사냥터 방에서는 스스로 숨는다. -->
+          <!-- [20260914] 색 — 회색 글자로는 왼쪽 첫 자리를 지탱하지 못했다. 방 목록의 비공개 칩(.tr-tag.is-lock)과 같은
+               --accent 글자 + --accent-light 배경이다(새 토큰 없음, 두 토큰 모두 라이트·다크에 있다).
+               is-lock 클래스를 붙이지 않은 이유: 그 이름은 「잠김」이라는 뜻을 나른다 — 색만 인라인으로 같게 둔다.
+               [20260914d] 색을 나이트로드 직업 칩(.brd-job-purple)으로 바꿨다 — styles.css 에서 #htBossTag 로 셀렉터를 공유한다
+                 (인라인으로는 다크 값을 줄 수 없다). 크기·패딩·모서리는 아래 인라인 그대로. -->
+          <span id="htBossTag" class="tr-tag" title="이 방의 보스"
+                style="display:none;font-size:var(--text-xs);font-weight:700;line-height:18px;padding:5px 12px;border-radius:var(--radius);"></span>
+          <!-- [20260903] 알림음 — 한 버튼에 히트 영역이 둘이다(지시서_컨트롤배치 ①).
+               본체 = 켬/끔 한 번에 · 캐럿 = 음량 팝오버. 「버튼 하나 = 팝오버」는 채택하지 않았다 —
+               소리를 끄고 싶은 순간은 대개 급하다.
+               ★ 상태(소리)는 이 툴바, 행위(PIP·초기화·링크)는 우하단 플로팅(#htFloat)이다.
+               ★ 혼테일·사냥터가 같은 판(#htShell)을 쓰므로 이 한 벌이 두 화면을 함께 맡는다. -->
+          <!-- [20260914] 윈도우식 — 테두리 없는 아이콘 하나. 누르면 음량 팝오버가 열리고 0 이 곧 음소거다.
+               ★ 글자(#htSndTx)·캐럿(#htSndCar)·소리 확인·슬라이더 양옆 아이콘은 지우지 않고 hidden 으로 숨겼다.
+                 켬/끔 한 번에(htToggleMute)도 함수로 남아 있다 — 되돌리려면 본체 onclick 을 그것으로 바꾸고 hidden 을 뗀다.
+               ★ 이름·상태는 말풍선(data-tip → #rsTip)과 aria-label 이 말한다. htSndSync 가 채운다. -->
+          <div class="ht-snd is-ico" id="htSnd">
+            <button class="ht-snd-main ht-ico-btn" type="button" id="htSndMain" onclick="htSndTogglePop(event)" data-tip="알림음" aria-label="알림음">
+              <span class="material-icons" id="htSndIco">volume_up</span><span id="htSndTx" hidden>알림음</span></button>
+            <button class="ht-snd-car" type="button" id="htSndCar" hidden onclick="htSndTogglePop(event)" title="음량" aria-label="음량" aria-expanded="false">
+              <span class="material-icons">expand_more</span></button>
+            <div class="ht-snd-pop" id="htSndPop">
+              <div class="ht-snd-pop-hd"><span class="material-icons" id="htSndPopIco">volume_up</span>알림음<b id="htSndVolT">70</b></div>
+              <div class="ht-snd-row">
+                <span class="material-icons" hidden>volume_down</span>
+                <input class="ht-snd-rng" id="htSndRng" type="range" min="0" max="100" step="5" value="70" aria-label="음량" oninput="htSndSetVol(this.value)">
+                <span class="material-icons" hidden>volume_up</span>
+              </div>
+              <!-- 음량을 맞춰도 지금 소리가 안 나면 맞았는지 알 수 없다. 한 번 들려주면 그 자리에서 끝난다 -->
+              <button class="ht-snd-test" type="button" id="htSndTest" hidden onclick="htSndTest()"><span class="material-icons">play_arrow</span>소리 확인</button>
+              <p class="ht-snd-note" id="htSndNote">0으로 내리면 소리가 꺼집니다</p>
+            </div>
+          </div>
+          <!-- [20260914] 정산시트 만들기 — 혼테일 계열 방에서만 선다(htSyncBossUI, 보스 칩과 같은 조건).
+               명단 0명이면 .off 로 흐려질 뿐 사라지지 않는다(rsSyncStBtn) — 사라지면 줄 폭이 들썩인다.
+               ★ 명단 도구 줄의 「이 명단으로 정산 시작」(hidden)은 그 자리에 둔다 — 옮기면 #rsSection .b 규칙이 풀린다. -->
+          <button class="btn btn-primary ht-tb-pri off" type="button" id="htToStBtn" hidden onclick="rsToSettlement()">정산시트 만들기</button>
+          <select id="htVoiceSel" class="btn btn-outline" onchange="htSetVoice(this.value)" title="음성 선택" aria-label="음성 선택" style="cursor:pointer;"></select>
+          <!-- [20260831 2차] PIP 버튼은 여기 없다 — 우하단 플로팅(#htFloat)의 맨 위로 내려갔다.
+               [20260903] 툴바에 남는 것은 알림음 분할 버튼(.ht-snd) 하나다 —
+               #htVoiceSel 은 CSS 로 숨은 요소이고, 마크업과 코드는 그대로 둔다(나중에 쓸 수 있다). -->
+        </div>
+      </div>
+      <!-- [20260902] 검색 input(#htSearch)과 개수(#htCount)는 가운데 열 머리(.tr-col-hd)로 옮겨갔다.
+           두 껍데기는 지우지 않는다 — htCleanup·htOpenList·htJoinRoom·_htShowCreatePage 넷이
+           아직 display 를 뒤집는 대상이다. 대신 class 를 떼어 그 넷이 '' 로 되돌려도
+           테두리·여백 없는 빈 div 로 남게 했다(.rf-filters 에는 padding·border 가 있다). -->
+      <div id="htListSearch" style="display:none;"></div>
+      <div id="htResultBar" style="display:none;"></div>
+      <!-- [20260902] 3열 골격(.tr-grid)은 htRenderList 가 세운다 — 이 판은 방에 들어가면
+           htRender 가, 목록으로 돌아오면 htOpenList 가 통째로 갈아 끼우는 공용 판이라
+           정적 마크업을 둘 자리가 아니다. -->
+      <div id="htBoard" style="display:flex;flex-direction:column;gap:20px;"></div>
+      <!-- [20260902] 방 만들기 — 모달이 아니라 화면이다. #htBoard 의 형제로 두고
+           _htShowCreatePage 가 #htListSearch·#htResultBar·#htBoard 와 함께 토글한다
+           (되돌릴 때 하나를 빠뜨리기 쉬워 함수 하나에 묶었다).
+           ★ id 접두는 htCp* 다 — 모달(#htCreateModal)의 htNewName·htCmSubmit 과 겹치면
+             getElementById 가 모달 쪽을 먼저 잡는다. 모달은 링크 보기·갱신(htCmShowDone) 전용으로 남는다.
+           ★ h1 은 위 .top-bar 하나뿐이다(이 페이지 규약) — 제목은 .page-title 클래스만 빌려 쓴다.
+           틀은 _dev/mockups/dev_room_create_20260902.html ① 그대로다(.rc-hd / .rc-grid / .rc-foot). -->
+      <div id="htCreatePage" style="display:none;">
+        <div class="rc-hd">
+          <button class="rc-back" type="button" onclick="htCpCancel()" aria-label="목록으로"><span class="material-icons">arrow_back</span></button>
+          <div>
+            <div class="page-title" id="htCpTitle">혼테일 방 만들기</div>
+            <p class="tr-desc" id="htCpDesc">잠그려면 비밀번호를 정합니다 — 공대 방도 같습니다. 타이머 세트는 혼테일 고정이라 고를 것이 없습니다</p>
+          </div>
+        </div>
+
+        <div class="rc-grid">
+          <!-- 왼쪽 — 폼 -->
+          <div class="card">
+            <!-- [20260903] 「방 종류」 칸을 걷었다 — 어느 메뉴로 들어왔는지가 갈래를 정한다
+                 (레이드=ht · 사냥=field). 상태 _htCpKind 자체는 남는다 — htCpSync·htCreateRoom 이 읽는다. -->
+            <div class="rc-fld" id="htCpNameFld">
+              <label class="rc-lb" for="htCpName">방 이름 <span class="tr-sub" id="htCpCount">0 / 20</span></label>
+              <input id="htCpName" class="modal-input" type="text" maxlength="20" placeholder="예: 화요일 8시 원정"
+                     oninput="htCpSync()" onkeydown="if(event.key==='Enter')htCreateRoom()">
+              <p class="rc-hint">공대원이 목록에서 찾는 이름입니다. 1~20자</p>
+            </div>
+
+            <!-- [20260910 · 지시서 14] 보스 — 【방을 만들 때 정하고 그 뒤로 못 바꾼다】.
+                 혼테일 가는 사람과 카오스자쿰 가는 사람이 다르다(「옷이 두 벌」) —
+                 방이 곧 한 벌의 명단이라, 바꿀 수 있게 두면 명단이 안 맞는 채로 굴러간다.
+                 ★ 자리가 방 이름 바로 아래인 이유 — 이 값이 제목·부제·담기는 타이머·미리보기를
+                   전부 좌우한다. 폼 중간에 두면 위에서 이미 읽은 제목이 뒤늦게 바뀐다.
+                 ★ 부품은 공개 범위와 같은 .rc-opt 다 — 새 CSS 를 만들지 않는다.
+                 ★ 사냥터 방에서는 숨는다(htCpSync). 보스가 없는 갈래다. -->
+            <div class="rc-fld" id="htCpBossFld">
+              <label class="rc-lb">보스</label>
+              <div class="rc-opts">
+                <!-- [20260910 · 지시서 18 A-2] 라디오 글리프 · 보스 그림 · 글자 순이다.
+                     그림 자리(#htCpBossHtPic·#htCpBossCzPic)는 htCpSync 가 _htBossPicHTML 로 채운다 —
+                     마크업에 파일명을 박으면 보스 표(BOSSES)와 두 벌이 된다.
+                     ★ 부품은 방 목록 카드의 원(.tr-gi.is-item)이다. 오른쪽 미리보기와 같은 그림·같은 규격이라
+                       「고른 것이 목록에서 저렇게 보인다」가 눈으로 이어진다. -->
+                <!-- [20260910] 세로 가운데 정렬은 .rc-opt 기본값이다(styles.css) — 여기서 인라인으로 주지 마라.
+                     이 클래스를 쓰는 넷(보스 둘 · 공개 범위 둘)이 같은 줄에서 같게 보여야 한다. -->
+                <div class="rc-opt is-on" id="htCpBossHt" role="button" tabindex="0" onclick="htCpSetBoss('ht')">
+                  <span class="material-icons" id="htCpBossHtIc">radio_button_checked</span>
+                  <span class="tr-gi is-item" id="htCpBossHtPic"></span>
+                  <!-- [20260910] 프리셋 설명을 걷었다 — 아래 「담기는 타이머」가 고른 보스의 세트를
+                       그대로 그려서 같은 말이 두 번 나왔고, 두 곳이 달라 보여 오히려 헷갈렸다. -->
+                  <span class="tx"><b>혼테일</b></span>
+                </div>
+                <div class="rc-opt" id="htCpBossCz" role="button" tabindex="0" onclick="htCpSetBoss('cz')">
+                  <span class="material-icons" id="htCpBossCzIc">radio_button_unchecked</span>
+                  <span class="tr-gi is-item" id="htCpBossCzPic"></span>
+                  <span class="tx"><b>카오스자쿰</b></span>
+                </div>
+              </div>
+              <p class="rc-hint">만든 뒤에는 바꿀 수 없습니다 — 가는 사람이 달라 명단이 섞이기 때문입니다. 잘못 골랐으면 방을 지우고 새로 만드세요</p>
+            </div>
+
+            <!-- [20260903] 사냥터 — 사냥터 방일 때만 뜬다(htCpSync). 검색은 js/map-search.js 의
+                 MapSearch.attach 하나가 다 한다. 칸을 감싸는 .mapsearch-wrap 은 attach 가 만든다 —
+                 여기에 미리 두면 두 겹이 된다.
+                 ★ mapId 가 없는 맵(맵매칭 미해결 62건)도 고를 수 있다. 이름만 저장되고 mapId 는 null 로 나간다. -->
+            <div class="rc-fld" id="htCpMapFld" style="display:none;">
+              <label class="rc-lb" for="htCpMap">사냥터</label>
+              <input id="htCpMap" class="modal-input" type="text" placeholder="예: 망각의 길 2">
+              <p class="rc-hint">두 글자만 쳐도 찾습니다 — 망길2, 죽숲, 개미굴. 고른 맵 이름이 그대로 방 이름이 됩니다</p>
+            </div>
+
+            <div class="rc-fld" id="htCpVisFld">
+              <label class="rc-lb">공개 범위</label>
+              <div class="rc-opts">
+                <div class="rc-opt is-on" id="htCpVisPub" role="button" tabindex="0" onclick="htCpSetPriv(false)">
+                  <span class="material-icons" id="htCpVisPubIc">radio_button_checked</span>
+                  <span class="tx"><b>공개</b><em>누구나 들어와 타이머를 만집니다</em></span>
+                </div>
+                <div class="rc-opt" id="htCpVisPri" role="button" tabindex="0" onclick="htCpSetPriv(true)">
+                  <span class="material-icons" id="htCpVisPriIc">radio_button_unchecked</span>
+                  <span class="tx"><b>비공개</b><em>비밀번호를 아는 사람만 들어옵니다</em></span>
+                </div>
+              </div>
+              <p class="rc-hint">방을 잠그는 수단은 비밀번호 하나입니다. 초대 링크는 어느 쪽이든 만든 뒤에 나옵니다</p>
+            </div>
+
+            <!-- [20260903] 비밀번호 — 비공개를 골랐을 때만 뜬다(htCpSync). 서버는 받은 값이 있을 때만 keyHash 를 만든다. -->
+            <div class="rc-fld" id="htCpPwFld" style="display:none;">
+              <label class="rc-lb" for="htCpPw">비밀번호</label>
+              <input id="htCpPw" class="modal-input" type="text" maxlength="30" placeholder="예: 화요일8시"
+                     autocomplete="off" oninput="htCpSync()" onkeydown="if(event.key==='Enter')htCreateRoom()">
+              <p class="rc-hint">들어올 사람에게 알려 줄 값입니다. 1~30자. 만든 뒤에도 바꿀 수 있습니다</p>
+            </div>
+
+            <div class="rc-fld">
+              <label class="rc-lb" for="htCpRaidSel">공대 연결 <span class="tr-sub">선택</span></label>
+              <div class="rc-gline">
+                <span class="tr-gi is-empty"><span class="material-icons">groups</span></span>
+                <select id="htCpRaidSel" class="krds-select" onchange="htCpSync()"><option value="">연결 안 함</option></select>
+              </div>
+              <p class="rc-hint" id="htCpRaidHint">내가 공대장인 공대만 고를 수 있습니다. 목록과 정산에서 그 공대로 묶입니다</p>
+              <p class="rc-hint" id="htCpRaidNote" style="display:none;"></p>
+            </div>
+
+            <div class="rc-fld" id="htCpTsetFld">
+              <!-- [20260910 · 지시서 14] 라벨·힌트가 고른 보스를 따라간다(htCpSync). 문구를 여기 박지 마라. -->
+              <label class="rc-lb">담기는 타이머 <span class="tr-sub" id="htCpTsetSub">혼테일 고정 세트</span></label>
+              <!-- 내용은 보스의 섹션 표에서 그린다(htCpRenderTset) — 세트가 바뀌어도 여기가 어긋나지 않는다 -->
+              <div class="rc-tset" id="htCpTset"></div>
+              <p class="rc-hint" id="htCpTsetHint">혼테일은 세트가 정해져 있어 고르지 않습니다. 방 안에서 순서·표시만 바꿉니다</p>
+            </div>
+
+            <p class="rc-hint" id="htCpWarn" style="display:none;color:var(--color-warn);"></p>
+            <p class="rc-hint" id="htCpErr" style="display:none;color:var(--color-danger);"></p>
+          </div>
+
+          <!-- 오른쪽 — 미리보기 · 안내 -->
+          <div>
+            <div class="card">
+              <div class="rc-fld">
+                <label class="rc-lb">목록에서 이렇게 보입니다</label>
+                <div class="tr-room">
+                  <span class="tr-gi is-item" id="htCpPvIc"><img src="assets/icon/1122000.png" alt="" loading="lazy"></span>
+                  <div style="min-width:0;">
+                    <div class="tr-room-nm"><span id="htCpPvName">이름 없음</span><span class="tr-tag is-lock" id="htCpPvTag" style="display:none;"><span class="material-icons">lock</span>비공개</span></div>
+                    <!-- [20260910 · 지시서 14] 보스 칩이 이 줄 앞에 붙는다(htCpSync) —
+                         목록 화면은 보스를 모르지만(방 문서에 없다), 미리보기는 지금 고른 값을 안다.
+                         고른 것이 화면에 어떻게 남는지 그 자리에서 보여 준다. -->
+                    <div class="tr-room-meta"><span class="tr-tag" id="htCpPvBoss">혼테일</span> <span id="htCpPvMeta">개인 방</span></div>
+                  </div>
+                  <div class="tr-room-stat"><span class="tr-avs"><i id="htCpPvAv">방</i></span></div>
+                  <span class="tr-go is-primary"><span class="material-icons">login</span></span>
+                </div>
+                <p class="rc-hint" id="htCpPvHint">공개 방이라 목록에 그대로 뜹니다</p>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="rc-fld">
+                <label class="rc-lb">알아 두기</label>
+                <p class="rc-hint">
+                  공개 개인 방은 계정당 하나입니다. 이미 있으면 옛 방이 목록에서 내려갑니다 — 링크로는 계속 열립니다.<br>
+                  공대 방도 잠깁니다. 공대원이라고 그냥 들어오지 않습니다 — 비밀번호나 초대 링크가 필요합니다.<br>
+                  만든 뒤에는 방 우하단 링크 버튼으로 초대 링크를 복사합니다. 링크는 방장만 꺼내 볼 수 있습니다.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rc-foot">
+          <span class="rc-foot-note">만들면 바로 방으로 들어갑니다. 초대 링크는 방 안 우하단 링크 버튼에 있습니다</span>
+          <button class="btn btn-outline" type="button" onclick="htCpCancel()">취소</button>
+          <button class="btn btn-primary" type="button" id="htCpSubmit" onclick="htCreateRoom()" disabled>만들기</button>
+        </div>
+      </div>
+      <!-- [20260831 2차] 우하단 플로팅 — 원형 46px 아이콘 셋(PIP · 전체 초기화 · 링크 복사) + 접속 알약.
+           목업 mockup_ht_private_room_20260831 의 .floats 규격이다. 글자를 빼고 올렸을 때만 이름(.tip)이 뜬다.
+           ★ 이 컨테이너는 htJoinRoom·htStartPresence 에서 flex, htCleanup 에서 none 이 된다 —
+             PIP 버튼이 여기로 내려와도 「방 밖에서는 안 보인다」가 그대로 성립한다(별도 분기 없음).
+           ★ 모양은 .ht-fab(styles.css)에만 있다. 예전 인라인 box-shadow·padding 은 걷어냈다. -->
+      <div id="htFloat" style="position:fixed;right:20px;bottom:20px;z-index:60;display:none;flex-direction:column;gap:10px;">
+        <button id="htPipBtn" class="ht-fab pip" onclick="htPipOpen()" title="PIP 띄우기" aria-label="PIP 띄우기"><span class="material-icons">picture_in_picture_alt</span><span class="tip" id="htPipBtnTip">PIP 띄우기</span></button>
+        <button id="htResetBtn" class="ht-fab" onclick="htResetAll()" title="전체 초기화" aria-label="전체 초기화"><span class="material-icons">restart_alt</span><span class="tip">전체 초기화</span></button>
+        <button id="htCopyBtn" class="ht-fab" onclick="htCopyLink()" title="링크 복사" aria-label="링크 복사"><span class="material-icons">link</span><span class="tip">링크 복사</span></button>
+        <div id="htPresence" title="현재 접속 인원"><span class="material-icons" style="font-size:13px;">person</span><span id="htPresenceN">-</span></div>
+      </div>
+      <!-- [20260901] 방 만들기 — 목업 mockup_timer_room_create_v2 의 A/B/C.
+           C(만든 직후 초대 링크)는 새 팝업이 아니라 같은 카드 안에서 #htCmForm ↔ #htCmDone 을 갈아 끼운다. -->
+      <div id="htCreateModal" style="display:none;position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.45);align-items:center;justify-content:center;padding:16px;">
+        <div class="ht-md">
+          <div class="ht-md-h"><h3>방 만들기</h3><button class="ht-md-x" onclick="htCloseCreate()" aria-label="닫기">×</button></div>
+          <div id="htCmForm">
+            <div class="ht-md-b">
+              <div class="ht-md-f">
+                <div class="ht-md-seg">
+                  <button type="button" class="on">혼테일</button>
+                  <button type="button" disabled title="준비 중">버프<small>준비 중</small></button>
+                </div>
+              </div>
+              <div class="ht-md-f">
+                <label>방 이름<span class="ht-md-cnt" id="htCmCount">0 / 20</span></label>
+                <input id="htNewName" class="ht-md-in" type="text" maxlength="20" placeholder="예: 화요일 8시 원정" oninput="htCmSyncForm()" onkeydown="if(event.key==='Enter')htCreateRoom()">
+              </div>
+              <div class="ht-md-f">
+                <label>이 방은</label>
+                <div class="ht-md-opt">
+                  <label class="ht-md-o on" id="htCmOwnMe"><input type="radio" name="htCmOwner" value="me" checked onchange="htCmSyncForm()"><i></i><span class="nm">내 개인 방</span></label>
+                  <label class="ht-md-o" id="htCmOwnRaid"><input type="radio" name="htCmOwner" value="raid" onchange="htCmSyncForm()"><i></i><span class="nm">공대 방</span><select id="htCmRaidSel" onchange="htCmSyncForm()"></select></label>
+                </div>
+              </div>
+              <div class="ht-md-f" id="htCmPrivWrap">
+                <div class="ht-md-sw"><div>비공개 <span class="ht-chip lock">자물쇠</span></div><button type="button" class="ht-md-tg" id="htCmPrivTg" aria-pressed="false" aria-label="비공개" onclick="htCmTogglePriv()"></button></div>
+                <p class="ht-md-hint">켜면 초대 링크로만 들어올 수 있어요. 링크는 만든 뒤에 드려요.</p>
+              </div>
+              <div class="ht-md-f" id="htCmRaidNote" style="display:none;">
+                <div class="ht-md-note"><div><b id="htCmRaidNoteName"></b> 다른 사람을 들이려면 방을 만든 뒤 손님 링크를 만들면 돼요.</div></div>
+              </div>
+              <div class="ht-md-warn" id="htCmWarn" style="display:none;"></div>
+              <div class="ht-md-err" id="htCmErr"></div>
+            </div>
+            <div class="ht-md-f2">
+              <button class="btn btn-fill" onclick="htCloseCreate()">취소</button>
+              <button class="ht-md-pri" id="htCmSubmit" onclick="htCreateRoom()" disabled>만들기</button>
+            </div>
+          </div>
+          <div id="htCmDone" style="display:none;">
+            <div class="ht-md-b">
+              <div class="ht-md-done"><div class="ok">✓</div><div><b id="htCmDoneName"></b><span id="htCmDoneSub"></span></div></div>
+              <div class="ht-md-f" id="htCmLinkWrap">
+                <label>초대 링크</label>
+                <div class="ht-md-link"><input id="htCmLink" class="ht-md-in mono" readonly><button class="ht-md-pri" onclick="htCmCopyInvite()">복사</button></div>
+                <p class="ht-md-hint">디스코드나 카톡에 붙여 넣으면 누르는 사람이 바로 들어와요. 링크는 새로 발급하기 전까지 계속 써요.</p>
+              </div>
+              <div class="ht-md-note" id="htCmReplaced" style="display:none;"></div>
+            </div>
+            <div class="ht-md-f2">
+              <button class="btn btn-outline" onclick="htCloseCreate()">나중에</button>
+              <button class="ht-md-pri" onclick="htCmEnterCreated()">방으로 들어가기</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- [20260901] 입장 팝업 — 목업 v2 의 E(공대 방 비공대원) · F(개인 비공개 방).
+           틀은 하나고 htShowKey 가 제목·문구·왼쪽 버튼만 갈아 끼운다. -->
+      <div id="htKeyModal" style="display:none;position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.45);align-items:center;justify-content:center;padding:16px;">
+        <div class="ht-md" style="max-width:380px;">
+          <div class="ht-md-h"><h3 id="htKmTitle"></h3><button class="ht-md-x" onclick="htCloseKey()" aria-label="닫기">×</button></div>
+          <div class="ht-md-b">
+            <p id="htKmDesc" style="margin:0 0 12px;color:var(--text-sub);line-height:1.6;"></p>
+            <div class="ht-md-f" id="htKmInWrap"><input id="htKmInput" class="ht-md-in mono" placeholder="초대 링크 또는 키 붙여 넣기" oninput="htKmSync()" onkeydown="if(event.key==='Enter')htKmSubmit()"></div>
+            <div class="ht-md-err" id="htKmErr"></div>
+          </div>
+          <div class="ht-md-f2">
+            <button class="btn btn-fill" id="htKmAlt" onclick="htCloseKey()">취소</button>
+            <button class="ht-md-pri" id="htKmGo" onclick="htKmSubmit()">입장</button>
+          </div>
+        </div>
+      </div>
+      </div><!-- /#htShell -->
+      </div><!-- /#htMount -->
+      <!-- [2026-09-29 자리 확정] 도구 설명은 화면 본문 맨 아래 — 로그인 · 비로그인 모두 보인다(숨김 없음 · 깜빡임 없음). 무JS 크롤러도 그대로 읽는다 --><p data-lz-tooldesc="horntail-timer">혼테일 · 카오스자쿰 레이드의 쿨타임을 공대원 모두가 같은 시계로 보는 동기화 타이머입니다. 방에 들어가는 것은 로그인 없이 되고, 방을 새로 만들 때만 디스코드 로그인이 필요합니다. <a class="btn-link" href="/guide/horntail.html">사용법 보기</a></p>
+    </div>
+
+    <!-- 사냥 -->
+    <!-- [20260903] 레이드와 같은 3열 판을 쓴다. 다른 것은 목록 필터(kind==='field')와
+         왼쪽 열 맨 위 「혼자 쓰기」 한 줄뿐이다(htRenderList 가 그린다).
+         ★ #fdMount 는 빈 자리다 — 판(#htShell)이 레이드 페이지에서 통째로 옮겨 온다(_htMount). -->
+    <div id="page-hunt" class="page-section">
+      <div id="fdMount"></div>
+      <!-- 혼자 쓰기(버프) 머리줄 — 만들기 화면(.rc-hd)과 같은 규격이고 뒤로가기 규약도 같다(htCpCancel 참조).
+           ★ 아래 #tmPanel-buff 는 옛 버프 탭의 마크업 그대로다. bf* id·구조·CSS 는 한 줄도 고치지 않았다 —
+             #tmPanel-buff 스코프 CSS(styles.css:5186~)가 id 를 보고 붙으므로 옮겨도 그대로 산다. -->
+      <div class="rc-hd" id="fdSoloHd" style="display:none;">
+        <button class="rc-back" type="button" onclick="fdSoloCancel()" aria-label="목록으로"><span class="material-icons">arrow_back</span></button>
+        <div>
+          <div class="page-title">혼자 쓰기</div>
+          <p class="tr-desc">방 없이 이 기기에만 저장됩니다 · PIP 로 게임 옆에 띄울 수 있습니다</p>
+        </div>
+      </div>
+      <!-- [20260826] 버프 탭 — 목업 buff_pip_20260825_v3 이식. 저장은 localStorage(정찰 §5 2단계).
+           공유방은 후속 — firestore.rules:486 이 방 생성을 마스터로 제한한다(정찰 ③). -->
+      <div id="tmPanel-buff" style="display:none;">
+        <div class="bf-head">
+          <span class="bf-gt">버프</span>
+          <select class="bf-sort" id="bfSort" onchange="bfSetSort(this.value)" title="정렬">
+            <option value="left">남은 시간 짧은 순</option>
+            <option value="mine">내 순서 (드래그)</option>
+          </select>
+          <span class="bf-gs" id="bfCnt"></span>
+          <span class="sp"></span>
+          <span class="bf-tog-lb" id="bfSndLb">
+            <span class="material-icons">volume_up</span>소리 알림
+            <label class="toggle-switch"><input type="checkbox" id="bfSndTog" onchange="bfToggleSound(this.checked)"><span class="toggle-slider"></span></label>
+          </span>
+          <button class="btn btn-outline btn-sm" id="bfRoomBtn" disabled title="공유방은 아직 열려 있지 않습니다"><span class="material-icons">link</span>공유방</button>
+          <button class="btn btn-outline btn-sm" id="bfDelBtn" onclick="bfSetDel()"><span class="material-icons">delete_outline</span>삭제</button>
+          <button class="btn btn-outline btn-sm" id="bfPipBtn" onclick="bfPipOpen()" title="게임 옆에 작게 띄우기"><span class="material-icons">picture_in_picture_alt</span>PIP</button>
+        </div>
+
+        <div class="bf-delbar" id="bfDelbar">
+          <span class="material-icons">delete_outline</span>
+          <span>삭제할 항목을 고르세요 — <b id="bfDelCnt">0</b>개 선택</span>
+          <span class="sp"></span>
+          <button class="btn btn-danger btn-sm" id="bfDelGo" onclick="bfDelGo()" disabled>선택 삭제</button>
+          <button class="btn btn-outline btn-sm" onclick="bfSetDel(false)">취소</button>
+        </div>
+
+        <!-- 입력줄은 상시 노출 — 헤더에 「추가」를 또 두면 같은 일을 하는 버튼이 둘이 된다 -->
+        <div class="bf-addbox">
+          <div class="bf-addrow">
+            <span class="bf-ac">
+              <input class="modal-input" id="bfName" placeholder="스킬명 — 예) 홀리심볼 · 메이플 용사 · 없으면 아무 이름이나" autocomplete="off"
+                     oninput="bfAcInput()" onkeydown="bfAcKey(event)" onblur="bfAcBlur()">
+              <span class="bf-list" id="bfList"></span>
+            </span>
+            <span class="bf-dur">
+              <input id="bfMin" value="0" onkeydown="if(event.key==='Enter')bfAdd()"><span>분</span>
+              <input id="bfSec" value="0" onkeydown="if(event.key==='Enter')bfAdd()"><span>초</span>
+            </span>
+            <button class="btn btn-primary" onclick="bfAdd()"><span class="material-icons">add</span>추가</button>
+          </div>
+          <div class="bf-addnote">스킬을 고르면 시간이 자동으로 채워집니다 · 목록에 없으면 <kbd>Tab</kbd> 으로 분·초 칸에 직접 · <kbd>Enter</kbd> 로 추가</div>
+          <div class="bf-chips" id="bfChips"></div>
+        </div>
+
+        <div class="bf-tblwrap">
+          <table>
+            <thead><tr>
+              <th class="c-no">No.</th><th>스킬</th><th class="c-loop">반복</th>
+              <th class="c-time">남은 시간</th><th></th><th class="c-snd">소리</th>
+            </tr></thead>
+            <tbody id="bfBody"></tbody>
+          </table>
+          <div class="bf-empty" id="bfEmpty">위에서 스킬명을 입력하면 여기에 쌓입니다</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 손님 신청목록 (마스터/공대장 관리) -->
+    <div id="page-guestlist" class="page-section">
+      <div class="top-bar">
+        <div><h2 class="page-title">손님 신청목록</h2><p class="page-desc">손님 구매 신청을 확인하고 승인합니다</p></div>
+        <button class="btn btn-outline" onclick="renderGuestList()">🔄 새로고침</button>
+      </div>
+      <div id="guestListContainer" style="display:flex;flex-direction:column;gap:10px;">
+        <div class="empty-state"><h3>손님 신청 없음</h3><p>이 공대에 손님 신청 내역이 없습니다</p></div>
+      </div>
+    </div>
+
+    <!-- 공대원 목록 (Area C에서 사이드바 제거 예정) -->
+    <div id="page-members" class="page-section">
+      <div class="top-bar">
+        <div><h2 class="page-title">공대원 목록</h2><p class="page-desc">공대원 정보는 각 공대 페이지에서 확인하세요</p></div>
+      </div>
+      <div class="empty-state" style="margin-top:32px;">
+        <div class="icon">🛡️</div>
+        <h3>공대별로 관리됩니다</h3>
+        <p>공대원 목록은 각 공대 상세 페이지에서 확인할 수 있습니다</p>
+        <button class="btn btn-primary" onclick="showPage('myraids-v2',null)" style="margin-top:12px;">내 공대 →</button>
+      </div>
+    </div>
+
+    <!-- 보스 정산 -->
+    <div id="page-settlement" class="page-section">
+      <!-- [2026-09-18 정산1a] 정산시트 홈(목록) — js/sheet.js 가 채운다. 비어 있는 껍데기만 둔다.
+           ★ 아래 #settlementForm·하단 「정산 내역」 카드는 지우지 않는다 —
+             .st-* 규칙이 #settlementForm 조상을 요구해 작성 화면이 그 사슬을 그대로 쓴다(목업 §0-2 실측). -->
+      <div id="shHome" hidden></div>
+      <!-- [2026-09-18 정산1a 보정] 옛 .top-bar(「보스 정산」·부제·「+ 새 정산」)를 걷었다 — 목업 edit §1 ①.
+           홈은 #shHome 이 자기 머리(.sh-head)를 그리고, 시트는 탭 줄 맨 앞의 「← 정산시트」가 대신한다.
+           「+ 새 정산」이 부르던 openSettlementForm 은 stOpenStandaloneSheet 가 그대로 부른다 — 잃는 경로 없음. -->
+
+      <!-- 정산 입력 폼 (토글) -->
+      <div id="settlementForm" style="display:none;padding-bottom:16px;">
+
+        <!-- 상단 바 -->
+        <div class="st-topbar">
+          <span class="st-title">공대 일일 정산</span>
+          <input class="st-field" type="date" id="stDate">
+          <span class="st-title st-topbar-mlabel">보스</span>
+          <!-- 정산 보스는 SETTLEMENT_BOSSES 고정 목록 — data-boss-options(사용자 커스텀 보스) 대상이 아니다.
+               옵션은 _stBossOptionsHTML 이 부트에서 주입하고, '기타 (입력)' 선택 시 아래 입력칸으로 전환된다. -->
+          <select class="st-field" id="stBoss" onchange="_stBossChange('main')" style="width:160px"></select>
+          <span class="st-boss-cw" id="stBossWrap" style="display:none">
+            <input class="st-field st-boss-in" id="stBossCustom" placeholder="보스 이름 입력" autocomplete="off" onblur="_stBossBlur('main')">
+            <button type="button" class="st-boss-x" onclick="_stBossClear('main')" aria-label="보스 선택으로 돌아가기" title="보스 선택으로 돌아가기">×</button>
+          </span>
+          <!-- [2026-10-26 윗줄 공대] 목업 dev_st_raidsel_20261026(cd4f230) — 보스 select 와 같은 select.st-field · width:160px.
+               이끄는 공대가 있을 때만 보인다(_qsRenderRaidSel). 옛 공대 정산 폼(_qsOn 아님)에서는 늘 숨김. -->
+          <span class="st-title" id="stRaidLabel" style="margin-left:10px;display:none">공대</span>
+          <select class="st-field" id="stRaid" style="width:160px;display:none" aria-label="공대" onchange="_qsRaidPick(this)"></select>
+          <span class="st-title" style="margin-left:10px">비고</span>
+          <input class="st-field" id="stNote" maxlength="60" placeholder="예: 3파티 늦참 2명은 5갈부터 합류" style="flex:1;min-width:100px">
+        </div>
+
+        <!-- [2026-09-19 한 장] 임시저장 복원 배너(#stDraftBanner)는 걷었다 — 자동 저장이 대신한다.
+             _stDraftBanner 는 host 가 없으면 아무것도 안 한다(13590). 공대 정산 폼의 #rdStDraftBanner 는 그대로다. -->
+
+        <!-- 2열 그리드 -->
+        <div class="st-grid">
+
+          <!-- 왼쪽: 아이템 판매 -->
+          <div class="card">
+            <div class="st-card-hd">
+              <span class="st-card-ttl">정산</span>
+              <span class="st-card-sub" id="stItemCnt">0개</span>
+              <button type="button" class="st-fee-chip" aria-expanded="false"><span class="material-icons">check</span>수수료 5%<span class="st-fee-t-full"> 자동 반영</span><span class="material-icons st-fee-cv">chevron_right</span><span class="st-fee-pop"><span class="st-fee-pop-h">거래 수수료 안내</span><span class="st-fee-row st-fee-d"><span>유저거래 (교환 · 택배 · 거래소)</span><b>5%</b></span><span class="st-fee-row st-fee-m"><span>유저거래</span><b>5%</b></span><span class="st-fee-row"><span>상점판매 (NPC)</span><b>없음</b></span><span class="st-fee-hr"></span><span class="st-fee-tip st-fee-d"><b>수수료율이 금액과 무관하게 고정</b>이라, 금액을 나눠 거래해도 수수료가 줄지 않습니다. 예전 '수작(수수료작)'은 더 이상 이득이 없습니다.</span><span class="st-fee-tip st-fee-m">수수료율 고정이라 <b>금액을 나눠도 수수료가 줄지 않습니다.</b></span></span></button>
+            </div>
+            <div class="st-table-wrap">
+            <table class="st-table-items">
+              <!-- [수수료 정률화 2026-07-14] 거래단위 컬럼 제거 — 수작횟수→수량(지출 전용), craft 7→9% -->
+              <!-- 다섯째(판매방식) 150px 근거는 js/app.js 의 rdStFormWrap colgroup 주석 참조. 두 폼이 같은 .st- 클래스를 쓰므로 값이 어긋나면 화면이 갈라진다 -->
+              <!-- [2026-09-23] 첫 칸 120→146px — 끌기 손잡이(22)와 셀렉트가 한 줄에 서야 한다(늘린 26px 은 auto 인 품목명 칸이 흡수한다). -->
+              <!-- [2026-10-13 1b-B ①-1] 판매 콤보(목업 dev_st_unsold_20261013) — 판매 150 → 154px(「판매중 (거래소)」 여유 2px) · 수량 8 → 6%(「거래 글 보기」 아이콘 자리 · 품목명 잘림 0/10) -->
+              <colgroup><col style="width:146px"><col><col style="width:13%"><col style="width:6%"><col style="width:154px"><col style="width:9%"><col style="width:13%"><col style="width:50px"><col style="width:50px"></colgroup>
+              <thead><tr>
+                <th>분류</th><th>품목명</th><th class="st-nr">판매가</th><th class="st-nr">수량</th><th>판매</th><th class="st-nr">매출</th><th class="st-nr">순수익</th><th>비고</th><th>삭제</th>
+              </tr></thead>
+              <tbody id="stItemsBody"></tbody>
+            </table>
+            </div>
+            <button class="st-addbtn" onclick="stAddItem()">+ 아이템 추가</button>
+            <div class="tb-addnote">판매가 칸에서 <b>Enter</b> 로 다음 줄을 바로 추가합니다</div>
+            <!-- [2026-09-23 품목 끌기] 명단과 같은 문구·같은 조건(시트 화면의 내 시트에서만 · #stDndNote 와 같은 CSS 가 숨긴다). -->
+            <div class="tb-addnote st-dnd-note">줄을 끌어 순서를 바꿉니다 · 휴대폰은 길게 누르기</div>
+            <!-- [2026-10-13 1b-B ①-1] 합계 세 줄 — 확정 매출 / 순수익(확정만 · ⏳ 있으면 회색 + 「⏳ N줄 확정 전」) / 매출 합계(확정 + 예상 · 수수료 전). 값은 stRecalc -->
+            <div class="st-totrow st-unsold-done"><span class="st-totlbl">확정 매출</span><span class="st-totval" id="stTotalRev">0 <span class="st-unsold-unit">메소</span></span></div>
+            <div class="st-totrow st-unsold-net"><span class="st-totlbl">순수익<span class="sh-est-left" id="stTotalEstN"></span></span><span class="st-totval" id="stTotalNet">0 <span class="st-unsold-unit">메소</span></span></div>
+            <div class="st-totrow st-unsold-all"><span class="st-totlbl">매출 합계</span><span class="st-totval" id="stTotalAll">0 <span class="st-unsold-unit">메소</span></span></div>
+          </div>
+
+          <!-- 오른쪽: 참여 인원 -->
+          <!-- [2026-10-17 명단 접기] 머리 한 줄만 남기고 접는다(.st-mf-folded · 기본 접힘 · 펼침은 localStorage lz-st-mem-open · _stMemFoldApply) -->
+          <div class="card st-mf-card" id="stMemCard">
+            <div class="st-card-hd">
+              <span class="st-card-ttl">참여 인원 명단</span>
+              <span class="st-card-sub" id="stMemCnt">0명</span>
+              <span class="st-paid-chip" id="stPaidChip">분배 0/0</span>
+              <span class="st-paid-chip st-link-chip" id="stLinkChip">연결 0/0</span>
+              <span class="st-card-sub st-unsold-hint" id="stUnsoldHint" hidden>분배금은 확정분 기준 · 다 팔리면 바뀌어요</span>
+              <!-- [2026-10-16 화면 ②] 캡처 붙여넣기 — 누르면 바로 아래 #stMemCapZone 에 띠가 열린다(내 작성 중 시트에서만 · stmCapToggle) -->
+              <button type="button" class="btn btn-fill btn-sm" id="stMemCapBtn" onclick="stmCapToggle()" hidden>캡처 붙여넣기</button>
+              <button type="button" class="st-mf-tog" id="stMemFoldBtn" onclick="stMemFoldToggle()" aria-expanded="true" aria-controls="stMemCard" aria-label="명단 접기" title="명단 접기"><span class="material-icons" aria-hidden="true">expand_more</span></button>
+            </div>
+            <div id="stMemCapZone" class="pcap"></div>
+            <!-- [2026-11-24 판 bo] 단추 자리 정리(목업 dev_payout_done_20261124 · 사용자 11-24 · KRDS §3-3 「한 줄의 정렬」) — 왼쪽 = 정보 · 거르기 / 오른쪽 = 동작.
+                 정보 줄 = 미지급 금액 / 「문구 복사」(누르면 미리보기 창 · 청구 이름은 창 안) · 도구 줄 = 「미지급 n명」 거르기 칩 / 「전체 선택」.
+                 판 bh 띠(#stPaidBand · display:contents · _stPaidBandPlace)와 청구 글자 링크는 걷었다. data-stm-open = 확정 시트 잠금(_qsLockOpen)에서 열린 칸 -->
+            <div id="stPaidInfo" data-pc="info" role="group" aria-label="미지급" hidden>
+              <span class="st-card-sub" id="stPaidLeft" data-pc="left"></span>
+              <span data-pc="r"><button type="button" class="btn btn-fill btn-sm" id="stPaidCopyBtn" onclick="stPaidCopy()" title="디스코드에 붙일 글을 미리 보고 복사합니다" data-stm-open>문구 복사</button></span>
+            </div>
+            <div id="stPaidTools" data-pc="tools" role="group" aria-label="명단 거르기 · 선택">
+              <button type="button" class="sh-fchip" id="stPaidOnlyBtn" data-pc="only" onclick="stPaidOnlyToggle()" aria-pressed="false" data-stm-open hidden>미지급 0명</button>
+              <span class="st-card-sub" id="stPaidEmpty" hidden>미지급인 사람이 없습니다</span>
+              <span data-pc="r"><button type="button" class="btn btn-fill btn-sm st-paid-all-btn" id="stPaidAllBtn" onclick="stPaidAll()">전체 선택</button></span><!-- [2026-11-20 판 ba] 「전체 완료」 → 「전체 선택」 / 「전체 해제」 · 사다리 2단 -->
+            </div>
+            <div class="st-table-wrap">
+            <table class="st-table-members">
+              <!-- 4-A10 fix4: 6→8 cols, 모든 셀과 1:1 매칭. 별금/인센 flex / hidden(alloc/dist) width:0
+                   [5차] 이름 155→188px — 캐릭터명 6자(90) + 아바타측 패딩(38) + 디스코드 마크측 패딩(30) + 테두리·td패딩(18) = 178px 필요.
+                        늘린 33px 중 12px은 할당량(112→100, 실필요 100)에서, 나머지 21px은 auto 컬럼(인센/벌금)이 흡수. -->
+              <colgroup><col style="width:56px"><col style="width:220px"><col class="c-mem-dist" style="width:112px"><col><col class="c-mem-alloc" style="width:100px"><col style="width:56px"><col style="width:115px"><col style="width:50px"><col class="c-mem-paid" style="width:52px"><col style="width:50px"></colgroup>
+              <thead><tr>
+                <!-- [2026-09-23] 열 순서 — 「사람을 정하는 값(이름·파티·생존)」 → 「돈을 정하는 값(인센·벌금·할당량)」 → 「그 결과(인당 분배금)」 → 「손으로 찍는 것(비고·분배·삭제)」.
+                     전에는 비고가 할당량과 인당 분배금 사이에 끼어, 계산에 쓰는 값과 계산 결과 사이가 끊겼다. 셀 순서는 _stMemberRowHTML 이 같이 바뀐다(공대 정산 표도 같은 빌더다). -->
+                <!-- [2026-11-05 M③] 열 순서 — 이름 → 인당 분배금 → 인센/벌금 → 할당량 → 생존(모바일과 같은 앞 다섯) · 파티 콤보는 그 뒤(키보드로 파티를 바꾸는 길 · 유지). 고르기 dev_pick2_20261105 M.
+                     셀 순서는 _stMemberRowHTML 이 시트(ns 'mem')에서만 같이 바꾼다 — 공대 정산 표는 옛 순서 그대로. -->
+                <th>No.</th><th>이름</th><th class="c-mem-dist st-nr">인당 분배금</th><th>인센(+) / 벌금(−)</th><th class="c-mem-alloc">할당량(%)</th><th class="c-mem-alive">생존</th><th>파티</th><th>비고</th><th class="c-mem-paid">분배</th><th class="c-mem-del">삭제</th>
+              </tr></thead>
+              <tbody id="stMemBody"></tbody>
+            </table>
+            </div>
+            <!-- [2026-10-16 화면 ②] 「+ 파티 추가」 — 사람이 없는 다음 파티 머리 줄을 연다(6까지 · 목업 b ③) -->
+            <div class="st-addrow"><button class="st-addbtn" onclick="stAddMember()">+ 인원 추가</button><button class="st-addbtn" id="stAddPartyBtn" onclick="stAddParty()">+ 파티 추가</button></div>
+            <div class="tb-addnote">이름 칸에서 <b>Enter</b> 로 다음 줄을 바로 추가합니다</div>
+            <!-- [2026-09-23 명단 끌기] 타이머 원정대 명단과 같은 문구. 시트 화면(.qs-active)의 내 시트에서만 보인다(읽기 전용은 .st-readonly .tb-addnote 가 숨긴다). -->
+            <div class="tb-addnote" id="stDndNote">파티는 콤보로 고르거나 줄을 다른 파티로 끌어 옮깁니다 · 순번은 끌어서 · 휴대폰은 길게 누르기</div>
+            <div class="st-totrow">
+              <span class="st-totlbl">분배 합계 (할당 반영)</span>
+              <span class="st-totval" id="stPerPerson">0 메소</span>
+            </div>
+            <!-- [2026-11-24 판 bo] PC(≥1200) 결재 막대 — 카드 아래쪽에 붙어 따라온다(sticky) · 단추 하나 「분배 완료」 ↔ 「완료 취소」(같은 자리) · 내 확정 시트만(_stPaySync).
+                 ≤1199 는 화면 밑 고정 막대 #stmBar(전체 폭 큰 단추)가 같은 일을 한다 -->
+            <div id="stPayBar" data-pc="paybar" hidden><button type="button" class="btn btn-primary" id="stPayBtn" onclick="stPayClick()" data-stm-open>분배 완료</button></div>
+          </div>
+
+        </div>
+
+        <!-- 하단 요약 바 -->
+        <div class="st-sumbar">
+          <div class="st-sgroup">
+            <div class="st-sgroup-title">판매 요약</div>
+            <div class="st-srow"><span class="st-slbl">총 매출</span><span class="st-sval" id="stSumSales">0만</span></div>
+            <div class="st-srow"><span class="st-slbl">총 수수료</span><span class="st-sval st-fee-col" id="stSumFee">0만</span></div>
+            <div class="st-srow"><span class="st-slbl">총 순수익</span><span class="st-sval st-profit-col" id="stSumNet">0만</span></div>
+          </div>
+          <div class="st-sdivider"></div>
+          <div class="st-sgroup">
+            <div class="st-sgroup-title">분배 조정</div>
+            <div class="st-srow"><span class="st-slbl">인센 합계</span><span class="st-sval st-insen-col" id="stSumInsen">0만</span></div>
+            <div class="st-srow"><span class="st-slbl">벌금 합계</span><span class="st-sval st-penalty-col" id="stSumPenalty">0만</span></div>
+            <div class="st-srow"><span class="st-slbl">조정된 풀</span><span class="st-sval st-profit-col" id="stSumPool">0만</span></div>
+          </div>
+          <div class="st-sdivider"></div>
+          <div class="st-sgroup">
+            <div class="st-sgroup-title">분배 대상</div>
+            <div class="st-srow"><span class="st-slbl">참여 인원</span><span class="st-sval" id="stSumTotal">0명</span></div>
+            <div class="st-srow"><span class="st-slbl">할당 합계</span><span class="st-sval" id="stSumAlloc">0%</span></div>
+            <div class="st-srow"><span class="st-slbl">실제 분배</span><span class="st-sval" id="stSumDistrib">0명</span></div>
+          </div>
+          <div class="st-sdivider"></div>
+          <div class="st-sgroup st-sgroup-avg">
+            <div class="st-sgroup-title">1인당 평균</div>
+            <div class="st-avg-val" id="stSumAvg">0만</div>
+          </div>
+          <!-- [2026-09-19 한 장] 임시저장·저장·취소(.st-sbtns)는 걷었다 — 자동 저장 + 버튼 줄(#qsFixBar · 미리보기·확정하고 보내기). [2026-09-21] 고정 바가 아니라 이 요약 카드 바로 아래 in-flow 카드다(app.js _qsEnsureBar 가 여기 다음 형제로 끼운다).
+               퀵 모드에서는 원래 CSS 로 숨겨져 있었고(권한 정찰 D-1 「도달 불가」), 부르던 함수(stSaveDraft·saveSettlement·closeSettlementForm)는 남아 있다. -->
+        </div>
+
+      </div>
+
+      <!-- 정산 히스토리 -->
+      <div class="card">
+        <div style="font-size:var(--text-md);font-weight:700;margin-bottom:16px;">정산 내역</div>
+        <div class="table-wrap">
+          <table><thead><tr>
+            <th>날짜</th><th>보스</th><th>판매 아이템</th><th>총수익</th><th>참여인원</th><th>1인당</th><th>메모</th><th class="st-trash-cell"></th>
+          </tr></thead><tbody id="settlementTableBody"></tbody></table>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- ===== 공대 상세 페이지 (1단계) ===== -->
+    <div id="page-raid-detail" class="page-section">
+      <!-- [20260901h] 옛 제목 줄(#rdRaidName·#rdRaidMeta)과 그 줄에 붙어 있던 「공대 탈퇴」를 걷었다.
+           머리 카드(#ghHead)가 같은 내용을 이미 보여 주고, 브레드크럼(「공대명 > 탭」)이 어느 공대인지 말한다.
+           탈퇴 버튼은 설정 탭으로 옮겼다(rdRenderSettings) — 노출 조건은 옛 것을 그대로 옮겼다. -->
+      <!-- [20260901g] 허브 머리 — ghRenderHead(app.js:7944)가 채운다. 탭이 무엇이든 항상 보인다.
+           ★ 허브는 새 화면이 아니라 이 화면의 확장이다(인계 §19⑧·§20). 그래서 디스코드 DM 이
+             이미 뿌린 #raids/{id}/{tab} 링크가 손대지 않아도 그대로 산다. -->
+      <div id="ghHead"></div>
+      <!-- 탭 순서는 목업 v4 의 허브 순서다(개요·공대원·정산·손님·신청자·알림·설정).
+           라벨은 기존 것을 그대로 둔다 — 「시트」·「손님 신청자」·「디스코드 알림」은 옛 화면에서
+           쓰던 말이라 이름까지 바꾸면 이번 변경이 UI 개편으로 번진다. 휴지통은 목업에 없지만 남긴다.
+           타이머 탭은 timerRooms 에 raidId 가 없어 실물이 없다(§12⑦) — 이번엔 그리지 않는다. -->
+      <div class="rd-tabs" id="rdTabBar">
+        <button class="rd-tab active" id="rdTab-overview" onclick="rdShowTab('overview')">홈</button>
+        <button class="rd-tab" id="rdTab-schedule" style="display:none;" onclick="rdShowTab('schedule')">일정</button>
+        <button class="rd-tab" id="rdTab-members" onclick="rdShowTab('members')">공대원</button>
+        <button class="rd-tab" id="rdTab-settlements" onclick="rdShowTab('settlements')">정산</button>
+        <button class="rd-tab" id="rdTab-guests" onclick="rdShowTab('guests')">손님 신청자<span class="rd-badge" id="rdBadgeGuests"></span></button>
+        <button class="rd-tab" id="rdTab-applications" onclick="rdShowTab('applications')">신청자<span class="rd-badge" id="rdBadgeApps"></span></button>
+        <button class="rd-tab" id="rdTab-discord" onclick="rdShowTab('discord')">디스코드 알림</button>
+        <button class="rd-tab" id="rdTab-settings" onclick="rdShowTab('settings')">설정</button>
+        <button class="rd-tab" id="rdTab-trash" onclick="rdShowTab('trash')">휴지통<span class="rd-badge" id="rdBadgeTrash"></span></button>
+      </div>
+      <div id="rdPanel-overview" style="display:none;"></div>
+      <div id="rdPanel-schedule" style="display:none;"></div>
+      <div id="rdPanel-members"></div>
+      <div id="rdPanel-applications" style="display:none;"></div>
+      <div id="rdPanel-guests" style="display:none;"></div>
+      <div id="rdPanel-settlements" style="display:none;"></div>
+      <div id="rdPanel-settings" style="display:none;"></div>
+      <div id="rdPanel-discord" style="display:none;"></div>
+      <div id="rdPanel-trash" style="display:none;"></div>
+    </div>
+
+    <!-- 손님정산 제거됨 -->
+    <div id="page-guestsettlement" class="page-section" style="display:none!important;">
+      <div class="top-bar">
+
+      <!-- 수수료 안내 -->
+      <div class="alert alert-info" style="margin-bottom:16px;">
+        <span>ℹ️</span>
+        <span><strong>메이플랜드 거래 수수료:</strong> &nbsp;
+          유저거래(교환 · 거래소) <strong>5%</strong>(금액 무관 고정) &nbsp;|&nbsp;
+          상점판매 <strong>0%</strong>
+        </span>
+      </div>
+
+      <!-- 입력 폼 (토글) -->
+      <div id="guestForm" style="display:none;">
+
+        <!-- 기본 정보 입력 -->
+        <div class="card" style="margin-bottom:16px;">
+          <div style="font-size:var(--text-md);font-weight:700;margin-bottom:16px;display:flex;align-items:center;gap:8px;">
+            <span style="width:28px;height:28px;background:var(--accent-light);color:var(--accent);border-radius:8px;display:flex;align-items:center;justify-content:center;">🧾</span>
+            거래 정보 입력
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>날짜 *</label><input type="date" id="gsDate"></div>
+            <div class="form-group"><label>거래 내용 *</label><input type="text" id="gsItem" placeholder="예) 혼테일 알목, 자쿰 심장" oninput="calcGuestFee()"></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>손님 거래 금액 (만메소) *</label>
+              <input type="number" id="gsAmount" placeholder="예) 7000" min="0" oninput="calcGuestFee()">
+            </div>
+            <div class="form-group"><label>메모</label><input type="text" id="gsNote" placeholder="선택사항"></div>
+          </div>
+        </div>
+
+        <!-- 수수료 자동계산 결과 -->
+        <div class="card" style="margin-bottom:16px;">
+          <div style="font-size:var(--text-md);font-weight:700;margin-bottom:16px;display:flex;align-items:center;gap:8px;">
+            <span style="width:28px;height:28px;background:#fffbeb;color:var(--color-warn);border-radius:8px;display:flex;align-items:center;justify-content:center;">💸</span>
+            수수료 계산
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;">
+            <div style="background:var(--bg);border-radius:10px;padding:16px;text-align:center;">
+              <div style="font-size:var(--text-xs);color:var(--text-sub);margin-bottom:6px;">손님 금액</div>
+              <div id="gsAmountResult" style="font-size:var(--text-xl);font-weight:700;color:var(--text);">0만</div>
+            </div>
+            <div style="background:#fffbeb;border-radius:10px;padding:16px;text-align:center;">
+              <div style="font-size:var(--text-xs);color:var(--color-warn);margin-bottom:6px;font-weight:600;">수수료율</div>
+              <div id="gsFeeRate" style="font-size:var(--text-xl);font-weight:700;color:var(--color-warn);">0%</div>
+            </div>
+            <div style="background:#fef2f2;border-radius:10px;padding:16px;text-align:center;">
+              <div style="font-size:var(--text-xs);color:var(--color-danger);margin-bottom:6px;font-weight:600;">수수료 금액</div>
+              <div id="gsFeeAmount" style="font-size:var(--text-xl);font-weight:700;color:var(--color-danger);">0만</div>
+            </div>
+            <div style="background:var(--accent-light);border-radius:10px;padding:16px;text-align:center;">
+              <div style="font-size:var(--text-xs);color:var(--accent);margin-bottom:6px;font-weight:600;">실수령 금액</div>
+              <div id="gsNetAmount" style="font-size:var(--text-xl);font-weight:700;color:var(--accent);">0만</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 공대원 분배 -->
+        <div class="card" style="margin-bottom:16px;">
+          <div style="font-size:var(--text-md);font-weight:700;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;">
+            <span style="display:flex;align-items:center;gap:8px;">
+              <span style="width:28px;height:28px;background:var(--accent-light);color:var(--accent);border-radius:8px;display:flex;align-items:center;justify-content:center;">👥</span>
+              분배 공대원 선택
+            </span>
+            <div style="display:flex;gap:8px;">
+              <button type="button" class="btn btn-outline" style="font-size:var(--text-sm);padding:6px 12px;" onclick="gsSelectAll(true)">전체 참여</button>
+              <button type="button" class="btn btn-outline" style="font-size:var(--text-sm);padding:6px 12px;" onclick="gsSelectAll(false)">전체 해제</button>
+            </div>
+          </div>
+          <div id="gsMemberList" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin-bottom:16px;"></div>
+          <!-- 분배 결과 -->
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;border-top:1px solid var(--border);padding-top:16px;">
+            <div style="background:var(--bg);border-radius:10px;padding:14px;text-align:center;">
+              <div style="font-size:var(--text-xs);color:var(--text-sub);margin-bottom:6px;">분배 인원</div>
+              <div id="gsCountResult" style="font-size:var(--text-xl);font-weight:700;color:var(--text);">0명</div>
+            </div>
+            <div style="background:var(--bg);border-radius:10px;padding:14px;text-align:center;">
+              <div style="font-size:var(--text-xs);color:var(--text-sub);margin-bottom:6px;">분배 총액 (실수령)</div>
+              <div id="gsTotalResult" style="font-size:var(--text-xl);font-weight:700;color:var(--text);">0만</div>
+            </div>
+            <div style="background:var(--accent-light);border-radius:10px;padding:14px;text-align:center;">
+              <div style="font-size:var(--text-xs);color:var(--accent);margin-bottom:6px;font-weight:600;">1인당 수령</div>
+              <div id="gsPerResult" style="font-size:var(--text-xl);font-weight:700;color:var(--accent);">0만</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex;justify-content:flex-end;gap:8px;margin-bottom:16px;">
+          <button class="btn btn-outline" onclick="closeGuestForm()">취소</button>
+          <button class="btn btn-primary" onclick="saveGuestSettlement()">정산 저장</button>
+        </div>
+      </div>
+
+      <!-- 정산 히스토리 -->
+      <div class="card">
+        <div style="font-size:var(--text-md);font-weight:700;margin-bottom:16px;">손님정산 내역</div>
+        <div class="table-wrap">
+          <table><thead><tr>
+            <th>날짜</th><th>거래내용</th><th>손님금액</th><th>수수료율</th><th>수수료</th><th>실수령</th><th>분배인원</th><th>1인당</th><th>메모</th><th>관리</th>
+          </tr></thead><tbody id="guestSettlementTableBody"></tbody></table>
+        </div>
+      </div>
+    </div>
+    </div><!-- /page-guestsettlement -->
+
+    <!-- 분배내역 -->
+    <div id="page-gold" class="page-section">
+      <div class="top-bar"><div><h2 class="page-title">분배내역</h2><p class="page-desc">레이드 골드 분배를 관리합니다</p></div></div>
+      <div class="card">
+        <div class="table-wrap">
+          <table><thead><tr><th>#</th><th>캐릭터명</th><th>역할</th><th>기본 골드</th><th>보너스</th><th>총 수령</th></tr></thead>
+          <tbody id="goldTableBody"></tbody></table>
+        </div>
+      </div>
+    </div>
+
+    <!-- 판매내역 -->
+    <div id="page-purchase" class="page-section">
+      <div class="top-bar">
+        <div><h2 class="page-title">판매내역</h2><p class="page-desc">판매 내역을 기록하고 확인합니다</p></div>
+        <button class="btn btn-primary" onclick="openPurchaseModal()">+ 판매 기록</button>
+      </div>
+      <div class="card">
+        <div class="table-wrap">
+          <table><thead><tr><th>#</th><th>등록자</th><th>아이템명</th><th>가격</th><th>날짜</th><th>메모</th><th>관리</th></tr></thead>
+          <tbody id="purchaseTableBody"></tbody></table>
+        </div>
+      </div>
+    </div>
+
+    <!-- 권한 관리 (시스템 관리로 통합 - 빈 쉘 유지) -->
+    <div id="page-users" class="page-section"></div>
+
+    <!-- 시스템 관리 -->
+    <!-- 시스템 관리 — 마크업은 app.js _saPanelsHTML() 이 진입 시 주입한다(크롤러 노출 제거). -->
+    <div id="page-sysadmin" class="page-section"></div>
+
+    <!-- [2026-09-18 거래1a] 거래 — 마크업은 js/trade.js 진입 훅(LZTrade)이 주입한다(시스템 관리와 같은 방식). 빈 껍데기만 둔다 -->
+    <div id="page-profile" class="page-section"><div data-pf-root></div></div><!-- [2026-11-08 판 B2] 프로필 페이지 #profile · #profile/{uid} — js/app.js _pfRender 가 그린다 -->
+    <div id="page-me" class="page-section"><div data-ml-root></div></div>
+    <div id="page-charset" class="page-section"><div data-cs-root></div></div><!-- [2026-12-08] 세팅 시뮬레이터 #charset — js/charset.js 가 그린다(KRDS §3-62 · 메뉴 노출 전 · 주소로만) -->
+    <div id="page-gohwak" class="page-section"><div data-ghr-root></div></div><!-- [2026-12-06 고확 중심 A+] 고확 다시보기 #gohwak — js/gohwak_live.js 가 그린다(KRDS §3-61) · GOHWAK_DORMANT = true 면 메뉴 없음 · 주소는 메인으로 --><!-- [2026-12-01 마이로그 M0] #me · #me/{탭} — js/mylog.js 가 그린다(메뉴 노출 전 · 주소로만) -->
+    <div id="page-trade" class="page-section"><!-- [2026-09-29 자리 확정] 도구 설명은 화면 본문 맨 아래 — 로그인 · 비로그인 모두 보인다(숨김 없음 · 깜빡임 없음). 무JS 크롤러도 그대로 읽는다 --><!-- [2026-11-12 거래소 열기 판 A] 설명 문단 둘 — 아이템 거래소 · 자리 거래. trade.js view() 가 그 페이지 것만 보인다(다른 하나는 hidden). 무JS 크롤러는 둘 다 읽는다. 끝 문장(책임)은 두 문단이 같은 글자 --><p data-lz-tooldesc="trade">메이플랜드 아이템을 팝니다 · 삽니다 글로 올리고 서로 찾아보는 유저 사이의 거래 목록입니다. 글은 로그인 없이 누구나 볼 수 있고, 글을 쓰려면 디스코드로 로그인합니다. 거래는 글을 올린 사람과 연락한 사람이 직접 해요. 로그지지는 글과 연락할 길만 보여 줘요.</p><p data-lz-tooldesc="trade-seat">보스 손님 자리와 사냥터 자리를 팝니다 · 삽니다 글로 올리고 서로 찾아보는 목록입니다. 사냥터 자리 글은 하루 동안 보여요. 글은 로그인 없이 누구나 볼 수 있고, 글을 쓰려면 디스코드로 로그인합니다. 거래는 글을 올린 사람과 연락한 사람이 직접 해요. 로그지지는 글과 연락할 길만 보여 줘요.</p></div>
+
+    <!-- [⑤-B] 온보딩 풀스크린 페이지 -->
+    <div id="page-onboarding" class="page-section ob-page">
+      <div class="ob-header">
+        <div class="ob-header-logo">로그지지</div>
+        <div class="ob-header-avatar"></div>
+      </div>
+      <div class="ob-content">
+        <div class="ob-content-inner">
+
+          <div class="ob-view" data-step="mychar" style="display:none;">
+            <div class="ob-progress">
+              <span class="ob-progress-bar is-active"></span>
+              <span class="ob-progress-bar"></span>
+              <span class="ob-progress-bar"></span>
+            </div>
+            <div class="ob-step-num">1 / 3</div>
+            <h2 class="ob-step-title">대표 캐릭터 등록</h2>
+            <p class="ob-step-desc">정산과 공대 가입에 사용할 메인 캐릭터를<br>먼저 등록해주세요</p>
+            <button class="btn btn-primary ob-cta-btn" onclick="obStep1OpenChar()">
+              <span class="material-icons" style="font-size:18px;vertical-align:-4px;margin-right:6px;">person_add</span>캐릭터 등록하기
+            </button>
+          </div>
+
+          <div class="ob-view" data-step="raids" style="display:none;">
+            <div class="ob-progress">
+              <span class="ob-progress-bar is-active"></span>
+              <span class="ob-progress-bar is-active"></span>
+              <span class="ob-progress-bar is-active"></span>
+            </div>
+            <div class="ob-step-num">3 / 3</div>
+            <h2 class="ob-step-title">공대 생성 및 참여</h2>
+            <p class="ob-step-desc">공대를 만들거나 기존 공대에 신청하세요<br>나중에 해도 괜찮습니다</p>
+            <div class="ob-card-grid">
+              <div class="ob-card" onclick="obStep2CreateRaid()">
+                <div class="ob-card-icon"><span class="material-icons">add_circle</span></div>
+                <div class="ob-card-title">공대 만들기</div>
+                <div class="ob-card-desc">직접 공대를 생성</div>
+              </div>
+              <div class="ob-card" onclick="obStep2JoinRaid()">
+                <div class="ob-card-icon"><span class="material-icons">group</span></div>
+                <div class="ob-card-title">공대 참여</div>
+                <div class="ob-card-desc">기존 공대에 참여</div>
+              </div>
+            </div>
+            <button class="btn btn-outline" style="margin-top:8px;" onclick="obStep2Skip()">다음에 할게요 →</button>
+          </div>
+
+          <div class="ob-view" data-step="discord" style="display:none;">
+            <div class="ob-progress">
+              <span class="ob-progress-bar is-active"></span>
+              <span class="ob-progress-bar is-active"></span>
+              <span class="ob-progress-bar"></span>
+            </div>
+            <div class="ob-step-num">2 / 3</div>
+            <div style="margin-bottom:8px;"><span class="material-icons" style="font-size:44px;color:#5865f2;">notifications_active</span></div>
+            <h2 class="ob-step-title">디스코드 봇 서버 가입</h2>
+            <p class="ob-step-desc">정산 알림 DM을 받으려면<br>봇과 같은 서버에 가입해야 합니다</p>
+            <div style="background:var(--accent-light);border:var(--border-thin) solid var(--border);border-radius:var(--radius-md);padding:12px 14px;margin-bottom:24px;text-align:left;display:flex;gap:10px;font-size:var(--text-xs);color:var(--text-sub);line-height:1.5;">
+              <span class="material-icons" style="font-size:16px;color:var(--accent);flex-shrink:0;margin-top:1px;">info</span>
+              <div>서버 가입은 일회성입니다. 한 번 가입하면 모든 공대의 정산 알림을 받을 수 있어요.</div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <button class="btn btn-primary ob-cta-btn" style="background:#5865f2;border-color:#5865f2;" onclick="obStep3OpenDiscord()">
+                <span class="material-icons" style="font-size:16px;vertical-align:-3px;margin-right:6px;">open_in_new</span>봇 서버 들어가기
+              </button>
+              <button class="btn btn-outline ob-cta-btn" onclick="_obGoToRaidsStep()">나중에 할게요 →</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+<!-- [4-A26 step3] 모바일 bottom tab bar 제거 — 햄버거 사이드바 단일 navigation -->
+
+<!-- 공대장 신청 Modal -->
+<div class="modal-overlay" id="leaderAppModal">
+  <div class="modal" style="width:520px;">
+    <h2 style="display:flex;align-items:center;gap:10px;margin-bottom:4px;">
+      <span style="width:36px;height:36px;background:var(--role-master-bg);color:var(--role-master);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:var(--text-lg);">
+        <span class="material-icons" style="font-size:var(--icon-md);">military_tech</span>
+      </span>
+      공대장 신청
+    </h2>
+    <p style="font-size:var(--text-sm);color:var(--text-sub);margin-bottom:20px;">신청 후 사이트마스터 검토를 거쳐 승인됩니다.</p>
+    <div id="leaderAppFormWrap">
+      <div id="leaderAppWarnArea"></div>
+      <div class="la-form-group">
+        <label>희망 공대명 <span style="font-weight:400;color:var(--text-sub);">(선택)</span></label>
+        <input type="text" id="laRaidName" placeholder="예: 혼테일 공대 A팀" maxlength="30">
+      </div>
+      <div class="la-form-group">
+        <label>주력 보스 *</label>
+        <!-- [4-A41] 정산 보스 4종 (SETTLEMENT_BOSSES) -->
+        <select id="laMainBoss" class="krds-select" style="width:100%;">
+          <option value="">선택...</option>
+          <option value="자쿰">자쿰</option>
+          <option value="혼테일">혼테일</option>
+          <option value="크우파">크우파</option>
+          <option value="기타">기타</option>
+        </select>
+      </div>
+      <div class="la-form-group">
+        <label>신청 사유 / 자기소개 <span style="font-weight:400;color:var(--text-sub);">(선택, 200자 이내)</span></label>
+        <textarea id="laReason" placeholder="간단한 자기소개나 공대 운영 계획을 적어주세요." maxlength="200" oninput="document.getElementById('laReasonCount').textContent=this.value.length+'/200'"></textarea>
+        <div class="la-char-count"><span id="laReasonCount">0/200</span></div>
+      </div>
+      <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:20px;">
+        <button class="btn btn-fill" onclick="closeLeaderAppModal()">취소</button>
+        <button class="btn btn-primary" onclick="submitLeaderApplication()" id="laSubmitBtn">신청하기</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 공대 탈퇴 확인 Modal -->
+<div class="modal-overlay" id="leaveRaidModal">
+  <div class="modal" style="max-width:400px;">
+    <h2 style="font-size:var(--text-lg);margin-bottom:8px;">공대 탈퇴</h2>
+    <p style="font-size:var(--text-base);font-weight:600;margin-bottom:8px;">공대 <strong id="leaveRaidNameText"></strong>에서 탈퇴하시겠습니까?</p>
+    <p style="font-size:var(--text-sm);color:var(--text-sub);line-height:1.7;margin-bottom:20px;">탈퇴 후 재가입은 다시 신청해야 합니다.<br>정산 내역은 유지됩니다.</p>
+    <div style="display:flex;gap:10px;justify-content:flex-end;">
+      <button class="btn btn-fill" onclick="closeLeaveRaidModal()">취소</button>
+      <button class="btn btn-danger" onclick="executeLeaveRaid()">탈퇴</button>
+    </div>
+  </div>
+</div>
+
+<!-- [2026-11-08 판 B2] 디스코드 프로필 창(#discordProfileModal)을 걷었다 — 프로필은 페이지다(#page-profile · js/app.js 「프로필 페이지」) -->
+
+<!-- [4-A20] 공대 가입 승인 검증 Modal -->
+<div class="modal-overlay" id="approveAppModal">
+  <div class="modal" style="max-width:420px;position:relative;">
+    <button onclick="closeApproveAppModal()" aria-label="닫기"
+      style="position:absolute;top:12px;right:12px;width:28px;height:28px;border:none;background:transparent;color:var(--text-sub);cursor:pointer;font-size:20px;line-height:1;border-radius:50%;display:flex;align-items:center;justify-content:center;">×</button>
+
+    <h2 style="font-size:var(--text-md);font-weight:700;margin:0 0 14px;">공대 가입 승인 검토</h2>
+
+    <!-- 디스코드 정보 박스 -->
+    <div style="display:flex;gap:12px;padding:10px;background:var(--surface-alt);border-radius:8px;margin-bottom:12px;">
+      <div id="apvAvatar"></div>
+      <div style="flex:1;min-width:0;">
+        <div id="apvName" style="font-size:var(--text-sm);font-weight:700;"></div>
+        <div id="apvHandle" style="font-size:var(--text-2xs);color:var(--text-sub);font-family:monospace;margin-top:1px;"></div>
+        <button id="apvProfileBtn" type="button" style="background:none;border:none;padding:0;margin-top:4px;font-size:var(--text-2xs);color:var(--accent);cursor:pointer;">디스코드 프로필 보기 →</button>
+      </div>
+    </div>
+
+    <!-- 캐릭터 정보 -->
+    <div style="font-size:var(--text-2xs);color:var(--text-sub);margin-bottom:6px;">신청 캐릭터</div>
+    <div style="font-size:var(--text-xs);padding:10px 12px;border:0.5px solid var(--border);border-radius:8px;margin-bottom:12px;">
+      <div style="display:flex;align-items:center;gap:6px;">
+        <strong id="apvCharName" style="font-size:var(--text-sm);"></strong>
+        <span id="apvCharRole" class="badge" style="font-size:var(--text-2xs);"></span>
+      </div>
+      <div id="apvCharMeta" style="font-size:var(--text-2xs);color:var(--text-sub);margin-top:3px;"></div>
+      <div id="apvCharMemo" style="font-size:var(--text-2xs);color:var(--text-sub);margin-top:4px;display:none;"></div>
+    </div>
+
+    <!-- 결과 박스 A: 자동 매칭 -->
+    <div id="apvMatchBox" style="display:none;background:var(--color-info-bg);border-left:3px solid var(--accent);border-radius:0 8px 8px 0;padding:10px 12px;margin-bottom:14px;">
+      <div style="font-size:var(--text-xs);font-weight:700;color:var(--accent);margin-bottom:3px;">자동 매칭됨</div>
+      <div style="font-size:var(--text-2xs);color:var(--accent);line-height:1.5;">기존 빈 슬롯 <strong id="apvMatchName"></strong>(공대장 등록)와 합쳐집니다. 신청자의 디스코드 계정과 연결됨.</div>
+    </div>
+
+    <!-- 결과 박스 B: 새 등록 -->
+    <div id="apvNewBox" style="display:none;background:var(--color-success-bg);border-left:3px solid var(--color-success);border-radius:0 8px 8px 0;padding:10px 12px;margin-bottom:14px;">
+      <div style="font-size:var(--text-xs);font-weight:700;color:var(--color-success);margin-bottom:3px;">새 공대원으로 등록</div>
+      <div style="font-size:var(--text-2xs);color:var(--color-success);line-height:1.5;">정원: <strong id="apvNewCount"></strong>. 동일 캐릭터명 없음, 신규 등록됩니다.</div>
+    </div>
+
+    <!-- 액션 -->
+    <div style="display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap;">
+      <button id="apvBtnApprove" type="button" class="btn btn-primary" style="font-size:var(--text-xs);padding:7px 16px;display:flex;justify-content:center;align-items:center;">승인</button>
+      <button id="apvBtnReject" type="button" class="btn btn-danger" style="font-size:var(--text-xs);padding:7px 16px;display:flex;justify-content:center;align-items:center;">거절</button>
+    </div>
+  </div>
+</div>
+
+<!-- 공대장 탈퇴 불가 Modal -->
+<div class="modal-overlay" id="leaderCantLeaveModal">
+  <div class="modal" style="max-width:400px;">
+    <h2 style="font-size:var(--text-lg);margin-bottom:12px;">탈퇴 불가</h2>
+    <p style="font-size:var(--text-base);line-height:1.7;margin-bottom:12px;">공대장은 직접 탈퇴할 수 없습니다.<br>공대를 해체하려면 <strong>공대 삭제</strong>를 진행해주세요.</p>
+    <div style="display:flex;gap:10px;justify-content:flex-end;">
+      <button class="btn btn-outline" onclick="closeLeaderCantLeaveModal()">닫기</button>
+      <button class="btn btn-danger" onclick="closeLeaderCantLeaveModal();openDeleteRaidModal(currentRaidId)">공대 삭제</button>
+    </div>
+  </div>
+</div>
+
+<!-- 공대 삭제 확인 Modal -->
+    <!-- deleteRaidConfirmModal — app.js _LZ_MODALS 가 열 때 주입한다(크롤러 노출 제거). -->
+
+<!-- 회원 탈퇴 확인 Modal -->
+    <!-- deleteAccountConfirmModal — app.js _LZ_MODALS 가 열 때 주입한다(크롤러 노출 제거). -->
+
+<!-- 정산 삭제 확인 Modal -->
+    <!-- deleteSettleConfirmModal — app.js _LZ_MODALS 가 열 때 주입한다(크롤러 노출 제거). -->
+
+<!-- 거절 사유 입력 Modal -->
+<div class="modal-overlay" id="laRejectModal">
+  <div class="modal" style="width:420px;">
+    <h2 style="font-size:var(--text-lg);margin-bottom:16px;">거절 사유 입력</h2>
+    <input type="hidden" id="laRejectTargetId">
+    <div class="la-form-group">
+      <label>거절 사유 <span style="font-weight:400;color:var(--text-sub);">(선택, 신청자에게 표시됩니다)</span></label>
+      <textarea id="laRejectReason" placeholder="예: 동일 보스 공대가 이미 운영 중입니다." style="min-height:70px;" maxlength="200"></textarea>
+    </div>
+    <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:16px;">
+      <button class="btn btn-fill" onclick="document.getElementById('laRejectModal').classList.remove('show')">취소</button>
+      <button class="btn btn-danger-solid" onclick="confirmRejectApp()">거절 확정</button>
+    </div>
+  </div>
+</div>
+
+<!-- Member Modal -->
+<div class="modal-overlay" id="memberModal">
+  <div class="modal" style="width:420px;max-width:95vw;">
+    <h2 id="memberModalTitle" style="margin-bottom:18px;">공대원 등록</h2>
+
+    <!-- [4-A30] 캐릭터 등록 모달 — 3행 2열 grid: 캐릭터명/직업, 차수/세부직업, 레벨/공격력 -->
+    <!-- 직업(전직 카테고리) → 차수 → 세부직업 cascade. 역할은 선택 시 자동 매핑(hidden fRole) -->
+    <div class="rd-form-grid">
+      <div>
+        <label class="rd-form-label">캐릭터명 *</label>
+        <input class="rd-form-input" type="text" id="fName" placeholder="캐릭터명 입력">
+      </div>
+      <div>
+        <label class="rd-form-label">직업 *</label>
+        <select id="fJobCategory" class="rd-form-input" onchange="onJobCascadeChange()" style="cursor:pointer;">
+          <option value="">직업 선택</option>
+          <option value="전사">전사</option>
+          <option value="마법사">마법사</option>
+          <option value="궁수">궁수</option>
+          <option value="도적">도적</option>
+          <option value="해적">해적</option>
+        </select>
+      </div>
+      <div>
+        <label class="rd-form-label">전직 차수</label>
+        <select id="fJobTier" class="rd-form-input" onchange="onJobCascadeChange()" style="cursor:pointer;">
+          <option value="">차수 선택</option>
+          <option value="1차">1차</option>
+          <option value="2차">2차</option>
+          <option value="3차">3차</option>
+          <option value="4차">4차</option>
+        </select>
+      </div>
+      <div>
+        <label class="rd-form-label">세부 직업</label>
+        <select id="fClass" class="rd-form-input" onchange="onClassSelectChange()" style="cursor:pointer;">
+          <option value="">직업 선택</option>
+        </select>
+      </div>
+      <div>
+        <label class="rd-form-label">레벨</label>
+        <input class="rd-form-input" type="number" id="fLevel" placeholder="200">
+      </div>
+      <div>
+        <label class="rd-form-label" id="fSkillAtkLabel">스킬공격력</label>
+        <input class="rd-form-input" type="number" id="fSkillAtk" placeholder="5000" min="0" max="30000" oninput="if(parseInt(this.value)>30000)this.value=30000;">
+      </div>
+    </div>
+    <input type="hidden" id="fRole" value="">
+
+    <!-- [4-A30 step3] memberModal 파티 select 제거 — 공대장이 공대원 테이블에서 직접 변경 (인라인 select) -->
+
+    <!-- saveMember 호환: 신규는 디폴트 '미정' (UI에선 제거).
+         실제 기본값은 app.js openMemberModal 의 신규 분기가 쥔다 -->
+    <input type="hidden" id="fStatus" value="미정">
+    <input type="hidden" id="fNote" value="">
+    <input type="hidden" id="fEditId" value="">
+
+    <div class="modal-actions">
+      <button class="btn btn-fill" onclick="closeMemberModal()">취소</button>
+      <button class="btn btn-primary" onclick="saveMember()" style="padding:10px 28px;">저장</button>
+    </div>
+  </div>
+</div>
+
+<!-- Guild Promo Modal -->
+<div class="modal-overlay" id="guildPromoModal">
+  <div class="modal">
+    <h2>길드 홍보 등록</h2>
+    <div class="form-group"><label>길드 이름 *</label><input type="text" id="gName" placeholder="길드명"></div>
+    <div class="form-row">
+      <div class="form-group"><label>서버</label><select id="gServer" class="krds-select" style="width:100%;"><option>스카니아</option><option>베라</option><option>루나</option><option>제니스</option><option>크로아</option><option>유니온</option><option>엘리시움</option><option>이노시스</option><option>레드</option><option>오로라</option></select></div>
+      <div class="form-group"><label>가입 조건</label><input type="text" id="gReq" placeholder="예: Lv200+"></div>그리드에서 권
+    </div>
+    <div class="form-group"><label>길드 소개 *</label><input type="text" id="gDesc" placeholder="길드를 소개해 주세요"></div>
+    <div class="form-group"><label>연락처</label><input type="text" id="gContact" placeholder="예: discord.gg/xxxx"></div>
+    <div class="modal-actions">
+      <button class="btn btn-fill" onclick="closeGuildPromoModal()">취소</button>
+      <button class="btn btn-primary" onclick="saveGuildPromo()">등록</button>
+    </div>
+  </div>
+</div>
+
+<!-- Raid Applicants Modal -->
+<div class="modal-overlay" id="raidApplicantsModal">
+  <div class="modal" style="width:580px;">
+    <h2 style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
+      <span style="width:36px;height:36px;background:var(--accent-light);color:var(--accent);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:var(--text-lg);">📋</span>
+      신청자 관리
+    </h2>
+    <div id="raidApplicantsRaidName" style="font-size:var(--text-base);color:var(--text-sub);margin-bottom:20px;"></div>
+    <div id="raidApplicantsList"></div>
+    <div class="modal-actions">
+      <button class="btn btn-outline" onclick="document.getElementById('raidApplicantsModal').classList.remove('show')">닫기</button>
+    </div>
+  </div>
+</div>
+
+<!-- Purchase Modal -->
+<div class="modal-overlay" id="purchaseModal">
+  <div class="modal">
+    <h2>판매 기록</h2>
+    <div class="form-group"><label>아이템명 *</label>
+      <div class="autocomplete-wrap">
+        <input type="text" id="pItem" placeholder="아이템 이름 검색..." autocomplete="off" oninput="acSearch(this,'pItemList')" onkeydown="acKeydown(event,'pItemList')">
+        <div class="autocomplete-list" id="pItemList" style="display:none;"></div>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>가격 (골드) *</label><input type="number" id="pPrice" placeholder="10000"></div>
+      <div class="form-group"><label>날짜</label><input type="date" id="pDate"></div>
+    </div>
+    <div class="form-group"><label>메모</label><input type="text" id="pMemo" placeholder="메모"></div>
+    <input type="hidden" id="pEditId" value="">
+    <div class="modal-actions">
+      <button class="btn btn-fill" onclick="closePurchaseModal()">취소</button>
+      <button class="btn btn-primary" onclick="savePurchase()">저장</button>
+    </div>
+  </div>
+</div>
+
+<!-- 제재 모달 -->
+    <!-- suspendModal — app.js _LZ_MODALS 가 열 때 주입한다(크롤러 노출 제거). -->
+
+<!-- 제재/차단 화면 오버레이 -->
+<div id="suspendedScreen" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.88);z-index:9999;align-items:center;justify-content:center;">
+  <div style="background:#fff;border-radius:16px;padding:40px 48px;max-width:420px;width:90%;text-align:center;">
+    <div style="font-size:52px;margin-bottom:16px;" id="suspendedIcon">🚫</div>
+    <h2 id="suspendedTitle" style="font-size:var(--text-xl);font-weight:700;color:var(--color-danger);margin-bottom:14px;">이용 정지</h2>
+    <p style="font-size:var(--text-base);color:var(--text);margin-bottom:8px;"><strong>사유:</strong> <span id="suspendedReason" style="font-weight:400;">-</span></p>
+    <p style="font-size:var(--text-sm);color:var(--text-sub);" id="suspendedUntilWrap"><span id="suspendedUntil">-</span></p>
+    <p style="font-size:var(--text-xs);color:var(--text-sub);margin-top:20px;">문의사항은 사이트 관리자에게 연락하세요.</p>
+  </div>
+</div>
+</template>
+<script>(function(){var t=document.getElementById('lzAppScreens1');if(!t)return;t.parentNode.insertBefore(t.content,t);t.parentNode.removeChild(t);})();</script>
+  </div><!-- .main -->
+</div><!-- .layout -->
+
+<!-- [2026-09-28 메인 판] 여기로 옮겼다 — body.topnav 에서 늘 display:none. 본문(.layout) 앞에 있으면 무JS 텍스트의 첫 문장이 이 블록이 된다 -->
+<!-- ===== LEFT: Sidebar (공통) ===== -->
+<aside class="sidebar">
+  <!-- 접기 버튼 (최상단 독립 영역) -->
+  <div class="sidebar-top-bar">
+    <div style="flex:1"></div>
+    <div style="display:flex;gap:4px;align-items:center;">
+      <!-- 모바일 전용 닫기 버튼 -->
+      <button class="drawer-close-btn" onclick="toggleSidebar()" title="닫기">
+        <span class="material-icons">close</span>
+      </button>
+      <!-- 데스크탑 전용 접기 버튼 -->
+      <button class="sidebar-collapse-btn" onclick="toggleSidebarCollapse()" id="sidebarCollapseBtn" title="메뉴 접기">
+        <span class="material-icons">chevron_left</span>
+      </button>
+    </div>
+  </div>
+  <!-- 돋보기 버튼 (접기 버튼 한 칸 아래) -->
+  <div style="display:none;justify-content:flex-end;padding:2px 8px 4px;" id="sidebarSearchBtnRow">
+    <button class="sidebar-collapse-btn" onclick="toggleSidebarSearch()" id="sidebarSearchToggleBtn" title="메뉴 검색">
+      <span class="material-icons">search</span>
+    </button>
+  </div>
+
+  <div class="sidebar-logo" onclick="showPage('dashboard',null)" style="cursor:pointer;" title="메인으로">
+    <div class="logo-icon">
+      <img src="assets/favicon-48-v2.png?v=20260829a" alt="로그지지">
+    </div>
+    <div>
+      <div class="logo-text">로그지지</div>
+      <div class="logo-ver">v2.1</div>
+    </div>
+  </div>
+  <!-- 사이드바 검색 -->
+  <div class="sidebar-search-wrap" id="sidebarSearchWrap" style="display:none">
+    <div class="sidebar-search-box">
+      <span class="material-icons">search</span>
+      <input class="sidebar-search-input" id="sidebarSearchInput" type="text" placeholder="메뉴 검색..." autocomplete="off" oninput="sidebarSearch(this.value)">
+      <button class="sidebar-search-clear" id="sidebarSearchClear" style="display:none" onclick="sidebarSearchReset()" title="초기화">
+        <span class="material-icons">close</span>
+      </button>
+    </div>
+  </div>
+
+  <nav id="sidebarNavLegacy" style="display:none"></nav>
+
+  <!-- [4-A24 step1] 자리 ① 사이드바 하단 프로모션 슬롯 — 후원 안내 placeholder -->
+  <!-- [4-A42] id 부여 — 사이트마스터 토글에서 표시/숨김 제어 -->
+  <div id="sidebarDonationSlot" class="promo-slot promo-slot-1" role="button" tabindex="0" aria-label="후원 안내">
+    <div class="promo-slot-plus">+</div>
+    <div class="promo-slot-label">후원 안내</div>
+    <div class="promo-slot-hint">운영비 도움 환영</div>
+  </div>
+
+  <!-- 사이드바 하단 역할 선택 -->
+  <div class="sidebar-profile-area">
+    <div class="sidebar-role-switcher" style="display:none;">
+      <button class="role-switch-btn" id="rpBtnMember" onclick="switchSidebarView('member')" type="button">
+        <span class="material-icons" style="font-size:var(--icon-sm);">groups</span>
+        공대원 뷰
+      </button>
+      <button class="role-switch-btn" id="rpBtnLeader" onclick="switchSidebarView('leader')" type="button">
+        <span class="material-icons" style="font-size:var(--icon-sm);">military_tech</span>
+        공대장 뷰
+      </button>
+    </div>
+  </div>
+
+</aside>
+
+
+<!-- 아이템 DB -->
+<!-- [20260916] item_db.js · item_db_ext.js 는 js/app.js ITEM_DB_SRC 가 첫 사용 시 주입한다. 버스터도 그쪽에 있다. custom 은 로컬 아이콘 조회 때문에 정적으로 둔다. -->
+<script src="js/item_db_custom.js?v=20261210a"></script>
+
+<script src="utils/forbiddenWordsLoader.js"></script>
+
+<!-- Firebase SDK -->
+
+
+
+<!-- [2026-10-29] storage · analytics · functions compat 은 쓸 때 받는다(app.js _lzLoadFb · 버전은 LZ_FB_VER — 위 셋과 같게 올린다) -->
+
+<script src="js/map-search.js?v=20261108d"></script>
+<script src="js/home_trend.js?v=20261207b" defer></script><!-- [2026-12-03 메인 1단계] 메인 「아이템 트렌드」 부품(window.HomeTrend) — 첫 화면 블록이라 늦게 받기 대신 defer(문서 읽기 뒤 · app.js _hmTrend 가 기다린다) -->
+<script src="js/app.min.js?v=20261210e"></script>
+<script src="js/att_detail.js?v=20261209b" defer></script><!-- [2026-12-08] 고확 첨부 장비 작 상세(#attDetail) -->
+<!-- [2026-10-29] 거래 · 정산시트 파일(js/trade.min.js · js/sheet.min.js)은 그 화면에 들어올 때 app.js 가 받는다(_lzLoadPage · 버스터는 app.js LZ_PAGE_SRC) -->
+
+<!-- ===== 시스템 관리: 공대 생성 모달 ===== -->
+<!-- [20260907] 비활성 모달 2/2. 1/2 와 같은 처리 -->
+<template id="lzAppScreens2">
+<div id="saCreateRaidModal" class="modal-overlay">
+  <div class="modal" style="width:480px;max-width:95vw;">
+    <div class="modal-header">
+      <h3 class="modal-title">공대 생성</h3>
+      <button class="modal-close" onclick="document.getElementById('saCreateRaidModal').classList.remove('show')">×</button>
+    </div>
+    <div class="modal-body" style="display:flex;flex-direction:column;gap:14px;">
+      <div>
+        <label style="font-size:var(--text-sm);font-weight:600;display:block;margin-bottom:4px;">공대명 <span style="color:var(--color-danger);">*</span></label>
+        <input type="text" id="saCreateRaidName" class="search-input" style="width:100%;" placeholder="예: 카링 레이드 A팀">
+      </div>
+      <div>
+        <label style="font-size:var(--text-sm);font-weight:600;display:block;margin-bottom:4px;">보스</label>
+        <input type="text" id="saCreateRaidBoss" class="search-input" style="width:100%;" placeholder="예: 카링">
+      </div>
+      <div>
+        <label style="font-size:var(--text-sm);font-weight:600;display:block;margin-bottom:4px;">설명</label>
+        <textarea id="saCreateRaidDesc" style="width:100%;border:1px solid var(--border);border-radius:8px;padding:8px 12px;background:var(--surface);color:var(--text);resize:vertical;min-height:60px;" placeholder="공대 소개 (선택)"></textarea>
+      </div>
+      <div>
+        <label style="font-size:var(--text-sm);font-weight:600;display:block;margin-bottom:4px;">최대 인원</label>
+        <input type="number" id="saCreateRaidMax" class="search-input" style="width:120px;" value="30" min="1" max="999">
+      </div>
+      <div>
+        <label style="font-size:var(--text-sm);font-weight:600;display:block;margin-bottom:4px;">공대장 <span style="color:var(--color-danger);">*</span></label>
+        <div class="sa-owner-search">
+          <input type="text" id="saCreateOwnerSearch" class="search-input" style="width:100%;" placeholder="이름으로 검색..." oninput="_saOwnerSearch(this,'saCreateOwnerResults','saCreateOwnerId','saCreateOwnerName')">
+          <input type="hidden" id="saCreateOwnerId">
+          <input type="hidden" id="saCreateOwnerName">
+          <div class="sa-owner-results" id="saCreateOwnerResults" style="display:none;"></div>
+        </div>
+        <div id="saCreateOwnerSelected" style="font-size:var(--text-sm);color:var(--accent);margin-top:4px;display:none;"></div>
+      </div>
+    </div>
+    <div class="modal-footer" style="display:flex;justify-content:flex-end;gap:8px;">
+      <button class="btn" onclick="document.getElementById('saCreateRaidModal').classList.remove('show')">취소</button>
+      <button class="btn btn-primary" onclick="_saCreateRaidConfirm()">생성</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== [4-A43] 내 공대 — 공대 생성 모달 (일반 사용자, 본인이 공대장) ===== -->
+<!-- [4-A43 hotfix #4] .modal-box → .modal 표준 패턴 정렬 (.modal-box는 CSS 정의 없는 미연결 클래스였음) -->
+<!-- [4-A48 hotfix #1] 표준 마크업 정렬: ❌ 닫기 제거, .modal-title/.modal-field/.modal-label/.modal-input/.modal-select/.modal-actions 적용, placeholder 단순화. -->
+<div id="mrCreateRaidModal" class="modal-overlay">
+  <div class="modal" style="width:460px;max-width:95vw;padding:24px 28px;">
+    <h3 class="modal-title">공대 만들기</h3>
+    <div class="modal-field">
+      <label class="modal-label">공대명 <span class="req">*</span></label>
+      <input type="text" id="mrCreateName" class="modal-input" placeholder="공대명 입력" maxlength="20" oninput="mrCreateValidate()">
+      <div id="mrCreateNameErr" style="font-size:var(--text-2xs);color:var(--color-danger);margin-top:4px;display:none;"></div>
+    </div>
+    <div class="modal-field">
+      <label class="modal-label">보스 <span class="req">*</span></label>
+      <select id="mrCreateBoss" class="modal-select">
+        <option value="">보스 선택</option>
+      </select>
+    </div>
+    <div class="modal-field">
+      <label class="modal-label">최대 인원</label>
+      <input type="number" id="mrCreateMax" class="modal-select" style="width:120px;" value="30" min="1" max="200" placeholder="30">
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-fill" onclick="mrCloseCreateModal()">취소</button>
+      <button class="btn-primary" id="mrCreateSubmitBtn" onclick="mrCreateConfirm()">만들기</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 시스템 관리: 공대 수정 모달 ===== -->
+<div id="saEditRaidModal" class="modal-overlay">
+  <div class="modal" style="width:480px;max-width:95vw;">
+    <div class="modal-header">
+      <h3 class="modal-title">공대 수정</h3>
+      <button class="modal-close" onclick="document.getElementById('saEditRaidModal').classList.remove('show')">×</button>
+    </div>
+    <div class="modal-body" style="display:flex;flex-direction:column;gap:14px;">
+      <input type="hidden" id="saEditRaidId">
+      <div>
+        <label style="font-size:var(--text-sm);font-weight:600;display:block;margin-bottom:4px;">공대명 <span style="color:var(--color-danger);">*</span></label>
+        <input type="text" id="saEditRaidName" class="search-input" style="width:100%;">
+      </div>
+      <div>
+        <label style="font-size:var(--text-sm);font-weight:600;display:block;margin-bottom:4px;">보스</label>
+        <input type="text" id="saEditRaidBoss" class="search-input" style="width:100%;">
+      </div>
+      <div>
+        <label style="font-size:var(--text-sm);font-weight:600;display:block;margin-bottom:4px;">설명</label>
+        <textarea id="saEditRaidDesc" style="width:100%;border:1px solid var(--border);border-radius:8px;padding:8px 12px;background:var(--surface);color:var(--text);resize:vertical;min-height:60px;"></textarea>
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;">
+        <div>
+          <label style="font-size:var(--text-sm);font-weight:600;display:block;margin-bottom:4px;">최대 인원</label>
+          <input type="number" id="saEditRaidMax" class="search-input" style="width:120px;" min="1" max="999">
+        </div>
+        <div>
+          <label style="font-size:var(--text-sm);font-weight:600;display:block;margin-bottom:4px;">상태</label>
+          <select class="form-select" id="saEditRaidStatus">
+            <option value="모집중">모집중</option>
+            <option value="마감">마감</option>
+            <option value="종료">종료</option>
+          </select>
+        </div>
+      </div>
+      <div>
+        <label style="font-size:var(--text-sm);font-weight:600;display:block;margin-bottom:4px;">공대장</label>
+        <div class="sa-owner-search">
+          <input type="text" id="saEditOwnerSearch" class="search-input" style="width:100%;" placeholder="이름으로 검색..." oninput="_saOwnerSearch(this,'saEditOwnerResults','saEditOwnerId','saEditOwnerName')">
+          <input type="hidden" id="saEditOwnerId">
+          <input type="hidden" id="saEditOwnerName">
+          <div class="sa-owner-results" id="saEditOwnerResults" style="display:none;"></div>
+        </div>
+        <div id="saEditOwnerSelected" style="font-size:var(--text-sm);color:var(--accent);margin-top:4px;display:none;"></div>
+      </div>
+    </div>
+    <div class="modal-footer" style="display:flex;justify-content:flex-end;gap:8px;">
+      <button class="btn" onclick="document.getElementById('saEditRaidModal').classList.remove('show')">취소</button>
+      <button class="btn btn-primary" onclick="_saEditRaidConfirm()">저장</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 시스템 관리: 공대 삭제 모달 ===== -->
+<!-- saDeleteRaidModal — app.js _LZ_MODALS 가 열 때 주입한다(사이트마스터 전용). -->
+
+<!-- ===== 시스템 관리: 권한 기본값 복원 확인 모달 ===== -->
+<div id="saRestorePermModal" class="modal-overlay">
+  <div class="modal-box" style="max-width:380px;">
+    <div class="modal-header">
+      <h3 class="modal-title">기본값 복원</h3>
+      <button class="modal-close" onclick="document.getElementById('saRestorePermModal').classList.remove('show')">×</button>
+    </div>
+    <div class="modal-body">
+      <p style="margin:0;font-size:var(--text-sm);">모든 권한 설정을 기본값으로 복원합니다.<br>현재 저장된 커스텀 설정이 초기화됩니다.</p>
+    </div>
+    <div class="modal-footer" style="display:flex;justify-content:flex-end;gap:8px;">
+      <button class="btn" onclick="document.getElementById('saRestorePermModal').classList.remove('show')">취소</button>
+      <button class="btn btn-primary" onclick="_saPermRestoreConfirm()">복원</button>
+    </div>
+  </div>
+</div>
+</template>
+<script>(function(){var t=document.getElementById('lzAppScreens2');if(!t)return;t.parentNode.insertBefore(t.content,t);t.parentNode.removeChild(t);})();</script>
+
+<!-- [2026-10-13] F1 — 푸터 바로 위 광고 띠(홈에서는 styles.css 가 숨김 · 처음 보일 때 한 번만 채움) -->
+<div class="lz-ad" data-lz-ad="F1"></div>
+<!-- 사이트 푸터 — 정책 페이지 링크(AdSense 심사: 접근 가능 위치 필요) -->
+<!-- [2026-10-20 홈 c2b] 홈 본문의 크롤러용 글자 링크 줄(도구 6 · 가이드 5)을 이 푸터와 합쳤다 — 같은 주소는 하나(완작 · 무기는 푸터 짧은 이름).
+     ★ 정적 HTML 이다(무JS 크롤러용). 같은 줄이 js/shell.js footerHTML(정적 페이지 · 가이드 · updates.html) · scripts/build-item-pages.js(item/) 에도 있다 — 셋을 함께 고친다. -->
+<footer class="lz-site-footer">
+  <nav class="lz-footer-links" aria-label="도구">
+    <a href="#items" onclick="return lzHubGo(event,'items')">강화 시뮬</a>
+    <a href="#todayboss" onclick="return lzHubGo(event,'todayboss')">내 보스</a>
+    <a href="#horntail-timer" onclick="return lzHubGo(event,'horntail-timer')">타이머</a>
+    <a href="#settlement" onclick="return lzHubGo(event,'settlement')">정산시트</a>
+    <a href="#mysettlement" onclick="return lzHubGo(event,'mysettlement')">내 정산내역</a>
+    <a href="#mychar" onclick="return lzHubGo(event,'mychar')">내 캐릭터</a>
+  </nav>
+  <nav class="lz-footer-links" aria-label="가이드">
+    <a href="/guide/">가이드 전체보기</a>
+    <a href="/guide/odds.html">완작의 수학</a>
+    <a href="/guide/scroll.html">주문서 강화 기대비용</a>
+    <a href="/guide/weapon.html">무기 로드맵</a>
+    <a href="/guide/craft.html">리버스·타임리스 제작 총정리</a>
+    <a href="/guide/piece.html">시간 조각 45개 모으기</a>
+    <a href="/guide/enhance.html">강화 시뮬 사용법</a>
+    <a href="/guide/settlement.html">정산시트 사용법</a>
+  </nav>
+  <nav class="lz-footer-links" aria-label="사이트 안내">
+    <a href="/about.html">소개</a>
+    <a href="/privacy.html">개인정보처리방침</a>
+    <a href="/terms.html">이용약관</a>
+    <a href="/contact.html">문의</a>
+    <a href="/" aria-current="page">메인으로</a>
+  </nav>
+  <div class="lz-footer-copy">© 2026 로그지지 · maplelog.gg · 개인이 만들어 운영하는 팬 도구<br>게임 이미지 · 데이터 © NEXON Korea · 메이플스토리 월드 「메이플랜드」. 로그지지는 넥슨과 관계없는 팬 도구입니다.</div>
+</footer>
+
+<!-- [2026-10-13 홈 다이어트] 고확 패널(.gh-wrap) 마크업을 홈에서 걷어 로드를 끈다. 모듈은 별도 보존(2026-09-22 결정) —
+     되살릴 때는 패널 마크업을 #page-dashboard 에 다시 넣고 이 줄을 푼다.
+<script src="js/gohwak.js?v=20261204a"></script>
+-->
+<!-- [2026-10-11] 광고 자리 채우기 — push 는 js/lz-ads.js 가 상자마다 한 번 부른다(옛 손 push 블록을 대신한다) -->
+
+</body>
+</html>

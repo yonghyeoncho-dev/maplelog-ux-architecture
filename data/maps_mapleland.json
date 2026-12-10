@@ -1,0 +1,4498 @@
+{
+  "_meta": {
+    "source": "namu.wiki Mapleland/사냥터 (2026-08-24 판) 기준 수기 정리 · 2026-09-01",
+    "note": "name 은 위키 표기. KMS 정식 이름과 다를 수 있으므로 mapId 매칭 스크립트에서 불일치를 보고한다. mini=true 는 미니던전(개인 인스턴스). mapId 는 전부 null 로 두고 스크립트가 채운다.",
+    "regions": [
+      "빅토리아 아일랜드",
+      "엘나스 산맥",
+      "루더스 호수",
+      "아쿠아로드",
+      "미나르숲",
+      "무릉도원",
+      "니할 사막",
+      "세계여행",
+      "마스테리아",
+      "시간의 신전"
+    ],
+    "mapIdSource": "https://maplestory.io/api/kms/389/map · 13973건 · 매칭 2026-09-21"
+  },
+  "maps": [
+    {
+      "name": "헤네시스 사냥터 1",
+      "region": "빅토리아 아일랜드",
+      "area": "헤네시스",
+      "aliases": [],
+      "mapId": 104040000,
+      "streetName": "빅토리아로드",
+      "image": "assets/map/map_104040000.png",
+      "mobId": 100101,
+      "mobName": "Blue Snail",
+      "mobCandidates": [
+        {
+          "id": 100101,
+          "name": "Blue Snail",
+          "count": 9
+        },
+        {
+          "id": 130101,
+          "name": "Red Snail",
+          "count": 8
+        },
+        {
+          "id": 210100,
+          "name": "Slime",
+          "count": 6
+        }
+      ],
+      "mobImage": "assets/mob/mob_104040000.png",
+      "mobVer": 62,
+      "mobTotal": 40,
+      "mobKinds": 7
+    },
+    {
+      "name": "남쪽숲 나무던전 1",
+      "region": "빅토리아 아일랜드",
+      "area": "헤네시스",
+      "aliases": [
+        "슬라임굴"
+      ],
+      "mapId": 100040001,
+      "streetName": "빅토리아로드",
+      "image": "assets/map/map_100040001.png",
+      "mobId": 210100,
+      "mobName": "Slime",
+      "mobCandidates": [
+        {
+          "id": 210100,
+          "name": "Slime",
+          "count": 21
+        }
+      ],
+      "mobImage": "assets/mob/mob_100040001.png",
+      "mobVer": 62,
+      "mobTotal": 21,
+      "mobKinds": 1
+    },
+    {
+      "name": "엘리니아 북쪽필드",
+      "region": "빅토리아 아일랜드",
+      "area": "엘리니아",
+      "aliases": [],
+      "mapId": null,
+      "streetName": null,
+      "image": null
+    },
+    {
+      "name": "헤네시스 동쪽풀숲",
+      "region": "빅토리아 아일랜드",
+      "area": "헤네시스",
+      "aliases": [],
+      "mapId": null,
+      "streetName": null,
+      "image": null
+    },
+    {
+      "name": "헤네시스 돼지농장",
+      "region": "빅토리아 아일랜드",
+      "area": "헤네시스",
+      "aliases": [],
+      "mini": true,
+      "mapId": null,
+      "streetName": null,
+      "image": null
+    },
+    {
+      "name": "추락주의",
+      "region": "빅토리아 아일랜드",
+      "area": "커닝시티",
+      "aliases": [],
+      "mapId": null,
+      "streetName": null,
+      "image": null
+    },
+    {
+      "name": "북쪽공사장꼭대기",
+      "region": "빅토리아 아일랜드",
+      "area": "커닝시티",
+      "aliases": [],
+      "mapId": 102040001,
+      "streetName": "히든스트리트",
+      "image": "assets/map/map_102040001.png",
+      "mobId": 1120100,
+      "mobName": "Octopus",
+      "mobCandidates": [
+        {
+          "id": 1120100,
+          "name": "Octopus",
+          "count": 8
+        },
+        {
+          "id": 2220100,
+          "name": "Blue Mushroom",
+          "count": 2
+        }
+      ],
+      "mobImage": "assets/mob/mob_102040001.png",
+      "mobVer": 62,
+      "mobTotal": 10,
+      "mobKinds": 2
+    },
+    {
+      "name": "개미굴 1",
+      "region": "빅토리아 아일랜드",
+      "area": "슬리피우드",
+      "aliases": [
+        "개미굴1"
+      ],
+      "mapId": null,
+      "streetName": null,
+      "image": null
+    },
+    {
+      "name": "개미굴 2",
+      "region": "빅토리아 아일랜드",
+      "area": "슬리피우드",
+      "aliases": [
+        "개미굴2"
+      ],
+      "mapId": null,
+      "streetName": null,
+      "image": null
+    },
+    {
+      "name": "개미굴 3",
+      "region": "빅토리아 아일랜드",
+      "area": "슬리피우드",
+      "aliases": [
+        "개미굴3"
+      ],
+      "mapId": 105050200,
+      "streetName": "던전",
+      "image": "assets/map/map_105050200.png",
+      "mobId": 2230101,
+      "mobName": "Zombie Mushroom",
+      "mobCandidates": [
+        {
+          "id": 2230101,
+          "name": "Zombie Mushroom",
+          "count": 62
+        },
+        {
+          "id": 2110200,
+          "name": "Horny Mushroom",
+          "count": 38
+        }
+      ],
+      "mobImage": "assets/mob/mob_105050200.png",
+      "mobVer": 62,
+      "mobTotal": 100,
+      "mobKinds": 2
+    },
+    {
+      "name": "개미굴 4",
+      "region": "빅토리아 아일랜드",
+      "area": "슬리피우드",
+      "aliases": [
+        "개미굴4"
+      ],
+      "mapId": 105050300,
+      "streetName": "던전",
+      "image": "assets/map/map_105050300.png",
+      "mobId": 2110200,
+      "mobName": "Horny Mushroom",
+      "mobCandidates": [
+        {
+          "id": 2110200,
+          "name": "Horny Mushroom",
+          "count": 42
+        },
+        {
+          "id": 2230101,
+          "name": "Zombie Mushroom",
+          "count": 23
+        }
+      ],
+      "mobImage": "assets/mob/mob_105050300.png",
+      "mobVer": 62,
+      "mobTotal": 65,
+      "mobKinds": 2
+    },
+    {
+      "name": "버섯이 자라는 굴",
+      "region": "빅토리아 아일랜드",
+      "area": "슬리피우드",
+      "aliases": [
+        "개미굴 미던"
+      ],
+      "mini": true,
+      "mapId": 105050101,
+      "streetName": "미니던전",
+      "image": null,
+      "mobId": 9400245,
+      "mobName": "Zombie Mushroom",
+      "mobCandidates": [
+        {
+          "id": 9400245,
+          "name": "Zombie Mushroom",
+          "count": 13
+        },
+        {
+          "id": 9400246,
+          "name": "Horny Mushroom",
+          "count": 12
+        }
+      ],
+      "mobImage": "assets/mob/mob_105050101.png",
+      "mobVer": 62,
+      "mobTotal": 25,
+      "mobKinds": 2
+    },
+    {
+      "name": "이블아이의 굴 1",
+      "region": "빅토리아 아일랜드",
+      "area": "슬리피우드",
+      "aliases": [],
+      "mapId": 105070100,
+      "streetName": "던전",
+      "image": "assets/map/map_105070100.png",
+      "mobId": 2230100,
+      "mobName": "Evil Eye",
+      "mobCandidates": [
+        {
+          "id": 2230100,
+          "name": "Evil Eye",
+          "count": 19
+        },
+        {
+          "id": 3230301,
+          "name": "Jr. Boogie 2",
+          "count": 2
+        }
+      ],
+      "mobImage": "assets/mob/mob_105070100.png",
+      "mobVer": 62,
+      "mobTotal": 21,
+      "mobKinds": 2
+    },
+    {
+      "name": "이블아이의 굴 2",
+      "region": "빅토리아 아일랜드",
+      "area": "슬리피우드",
+      "aliases": [],
+      "mapId": 105070200,
+      "streetName": "던전",
+      "image": "assets/map/map_105070200.png",
+      "mobId": 2230100,
+      "mobName": "Evil Eye",
+      "mobCandidates": [
+        {
+          "id": 2230100,
+          "name": "Evil Eye",
+          "count": 41
+        },
+        {
+          "id": 3230301,
+          "name": "Jr. Boogie 2",
+          "count": 2
+        }
+      ],
+      "mobImage": "assets/mob/mob_105070200.png",
+      "mobVer": 62,
+      "mobTotal": 43,
+      "mobKinds": 2
+    },
+    {
+      "name": "이블아이의 굴 3",
+      "region": "빅토리아 아일랜드",
+      "area": "슬리피우드",
+      "aliases": [],
+      "mapId": 105070300,
+      "streetName": "던전",
+      "image": "assets/map/map_105070300.png",
+      "mobId": 2230100,
+      "mobName": "Evil Eye",
+      "mobCandidates": [
+        {
+          "id": 2230100,
+          "name": "Evil Eye",
+          "count": 42
+        },
+        {
+          "id": 3230301,
+          "name": "Jr. Boogie 2",
+          "count": 2
+        }
+      ],
+      "mobImage": "assets/mob/mob_105070300.png",
+      "mobVer": 62,
+      "mobTotal": 44,
+      "mobKinds": 2
+    },
+    {
+      "name": "이블아이의 굴 4",
+      "region": "빅토리아 아일랜드",
+      "area": "슬리피우드",
+      "aliases": [],
+      "mapId": 105070400,
+      "streetName": "던전",
+      "image": "assets/map/map_105070400.png",
+      "mobId": 2230100,
+      "mobName": "Evil Eye",
+      "mobCandidates": [
+        {
+          "id": 2230100,
+          "name": "Evil Eye",
+          "count": 16
+        },
+        {
+          "id": 3230301,
+          "name": "Jr. Boogie 2",
+          "count": 2
+        }
+      ],
+      "mobImage": "assets/mob/mob_105070400.png",
+      "mobVer": 62,
+      "mobTotal": 18,
+      "mobKinds": 2
+    },
+    {
+      "name": "와일드보어의 땅 2",
+      "region": "빅토리아 아일랜드",
+      "area": "페리온",
+      "aliases": [
+        "와보땅",
+        "와보땅2"
+      ],
+      "mapId": 101030001,
+      "streetName": "히든스트리트",
+      "image": "assets/map/map_101030001.png",
+      "mobId": 2230102,
+      "mobName": "Wild Boar",
+      "mobCandidates": [
+        {
+          "id": 2230102,
+          "name": "Wild Boar",
+          "count": 30
+        },
+        {
+          "id": 1130100,
+          "name": "Axe Stump",
+          "count": 6
+        },
+        {
+          "id": 2130100,
+          "name": "Dark Axe Stump",
+          "count": 3
+        }
+      ],
+      "mobImage": "assets/mob/mob_101030001.png",
+      "mobVer": 62,
+      "mobTotal": 40,
+      "mobKinds": 4
+    },
+    {
+      "name": "동쪽바위산 6",
+      "region": "빅토리아 아일랜드",
+      "area": "페리온",
+      "aliases": [
+        "동바산",
+        "동바산6"
+      ],
+      "mapId": 101030405,
+      "streetName": "이스트마운틴",
+      "image": "assets/map/map_101030405.png",
+      "mobId": 2130100,
+      "mobName": "Dark Axe Stump",
+      "mobCandidates": [
+        {
+          "id": 2130100,
+          "name": "Dark Axe Stump",
+          "count": 15
+        },
+        {
+          "id": 3210100,
+          "name": "Fire Boar",
+          "count": 10
+        }
+      ],
+      "mobImage": "assets/mob/mob_101030405.png",
+      "mobVer": 62,
+      "mobTotal": 25,
+      "mobKinds": 2
+    },
+    {
+      "name": "동쪽바위산 5",
+      "region": "빅토리아 아일랜드",
+      "area": "페리온",
+      "aliases": [
+        "동바산5"
+      ],
+      "mapId": 101030404,
+      "streetName": "이스트마운틴",
+      "image": "assets/map/map_101030404.png",
+      "mobId": 2130100,
+      "mobName": "Dark Axe Stump",
+      "mobCandidates": [
+        {
+          "id": 2130100,
+          "name": "Dark Axe Stump",
+          "count": 21
+        },
+        {
+          "id": 1130100,
+          "name": "Axe Stump",
+          "count": 12
+        }
+      ],
+      "mobImage": "assets/mob/mob_101030404.png",
+      "mobVer": 62,
+      "mobTotal": 33,
+      "mobKinds": 2
+    },
+    {
+      "name": "원숭이의숲나무던전",
+      "region": "빅토리아 아일랜드",
+      "area": "엘리니아",
+      "aliases": [
+        "남던"
+      ],
+      "mapId": null,
+      "streetName": null,
+      "image": null
+    },
+    {
+      "name": "원숭이의 숲 2",
+      "region": "빅토리아 아일랜드",
+      "area": "엘리니아",
+      "aliases": [
+        "원숲",
+        "원숲2"
+      ],
+      "mapId": 100040103,
+      "streetName": "히든스트리트",
+      "image": "assets/map/map_100040103.png",
+      "mobId": 4230101,
+      "mobName": "Zombie Lupin",
+      "mobCandidates": [
+        {
+          "id": 4230101,
+          "name": "Zombie Lupin",
+          "count": 24
+        },
+        {
+          "id": 3210800,
+          "name": "Lupin",
+          "count": 6
+        }
+      ],
+      "mobImage": "assets/mob/mob_100040103.png",
+      "mobVer": 62,
+      "mobTotal": 30,
+      "mobKinds": 2
+    },
+    {
+      "name": "사악한 기운의 숲",
+      "region": "빅토리아 아일랜드",
+      "area": "엘리니아",
+      "aliases": [
+        "사기숲"
+      ],
+      "mapId": null,
+      "streetName": null,
+      "image": null
+    },
+    {
+      "name": "또다른길",
+      "region": "빅토리아 아일랜드",
+      "area": "슬리피우드",
+      "aliases": [
+        "콜팟"
+      ],
+      "mapId": 105090400,
+      "streetName": "던전",
+      "image": "assets/map/map_105090400.png",
+      "mobId": 4230100,
+      "mobName": "Cold Eye",
+      "mobCandidates": [
+        {
+          "id": 4230100,
+          "name": "Cold Eye",
+          "count": 23
+        }
+      ],
+      "mobImage": "assets/mob/mob_105090400.png",
+      "mobVer": 62,
+      "mobTotal": 23,
+      "mobKinds": 1
+    },
+    {
+      "name": "드레이크사냥터",
+      "region": "빅토리아 아일랜드",
+      "area": "슬리피우드",
+      "aliases": [],
+      "mapId": 105080000,
+      "streetName": "던전",
+      "image": "assets/map/map_105080000.png",
+      "mobId": 5130100,
+      "mobName": "Drake",
+      "mobCandidates": [
+        {
+          "id": 5130100,
+          "name": "Drake",
+          "count": 13
+        },
+        {
+          "id": 2110200,
+          "name": "Horny Mushroom",
+          "count": 2
+        },
+        {
+          "id": 3230301,
+          "name": "Jr. Boogie 2",
+          "count": 2
+        }
+      ],
+      "mobImage": "assets/mob/mob_105080000.png",
+      "mobVer": 62,
+      "mobTotal": 17,
+      "mobKinds": 3
+    },
+    {
+      "name": "드레이크의 영역",
+      "region": "빅토리아 아일랜드",
+      "area": "슬리피우드",
+      "aliases": [],
+      "mapId": 105090310,
+      "streetName": "던전",
+      "image": "assets/map/map_105090310.png",
+      "mobId": 6230600,
+      "mobName": "Ice Drake",
+      "mobCandidates": [
+        {
+          "id": 6230600,
+          "name": "Ice Drake",
+          "count": 21
+        },
+        {
+          "id": 5130100,
+          "name": "Drake",
+          "count": 17
+        },
+        {
+          "id": 4230100,
+          "name": "Cold Eye",
+          "count": 5
+        }
+      ],
+      "mobImage": "assets/mob/mob_105090310.png",
+      "mobVer": 62,
+      "mobTotal": 43,
+      "mobKinds": 3
+    },
+    {
+      "name": "위험한크로코 2",
+      "region": "빅토리아 아일랜드",
+      "area": "",
+      "aliases": [
+        "크로코2"
+      ],
+      "mapId": 107000400,
+      "streetName": "워닝스트리트",
+      "image": "assets/map/map_107000400.png",
+      "mobId": 5130103,
+      "mobName": "Croco",
+      "mobCandidates": [
+        {
+          "id": 5130103,
+          "name": "Croco",
+          "count": 27
+        },
+        {
+          "id": 2130103,
+          "name": "Jr. Necki",
+          "count": 3
+        }
+      ],
+      "mobImage": "assets/mob/mob_107000400.png",
+      "mobVer": 62,
+      "mobTotal": 30,
+      "mobKinds": 2
+    },
+    {
+      "name": "위험한 골짜기 1",
+      "region": "빅토리아 아일랜드",
+      "area": "슬리피우드",
+      "aliases": [],
+      "mapId": null,
+      "streetName": null,
+      "image": null
+    },
+    {
+      "name": "위험한 골짜기 2",
+      "region": "빅토리아 아일랜드",
+      "area": "슬리피우드",
+      "aliases": [],
+      "mapId": 106000002,
+      "streetName": "히든스트리트",
+      "image": "assets/map/map_106000002.png",
+      "mobId": 6130100,
+      "mobName": "Red Drake",
+      "mobCandidates": [
+        {
+          "id": 6130100,
+          "name": "Red Drake",
+          "count": 17
+        },
+        {
+          "id": 3210100,
+          "name": "Fire Boar",
+          "count": 8
+        },
+        {
+          "id": 4130100,
+          "name": "Copper Drake",
+          "count": 5
+        }
+      ],
+      "mobImage": "assets/mob/mob_106000002.png",
+      "mobVer": 62,
+      "mobTotal": 30,
+      "mobKinds": 3
+    },
+    {
+      "name": "차가운 요람",
+      "region": "빅토리아 아일랜드",
+      "area": "슬리피우드",
+      "aliases": [
+        "요람"
+      ],
+      "mapId": 105090311,
+      "streetName": "던전",
+      "image": "assets/map/map_105090311.png",
+      "mobId": 6230600,
+      "mobName": "Ice Drake",
+      "mobCandidates": [
+        {
+          "id": 6230600,
+          "name": "Ice Drake",
+          "count": 21
+        },
+        {
+          "id": 6230601,
+          "name": "Dark Drake",
+          "count": 21
+        }
+      ],
+      "mobImage": "assets/mob/mob_105090311.png",
+      "mobVer": 62,
+      "mobTotal": 42,
+      "mobKinds": 2
+    },
+    {
+      "name": "드레이크의 푸른 동굴",
+      "region": "빅토리아 아일랜드",
+      "area": "슬리피우드",
+      "aliases": [],
+      "mini": true,
+      "mapId": 105090320,
+      "streetName": "미니던전",
+      "image": null,
+      "mobId": null,
+      "mobName": null,
+      "mobCandidates": null,
+      "mobImage": null,
+      "mobVer": null
+    },
+    {
+      "name": "따뜻한 모래밭",
+      "region": "빅토리아 아일랜드",
+      "area": "플로리나비치",
+      "aliases": [
+        "따모"
+      ],
+      "mapId": 120030500,
+      "streetName": "플로리나비치",
+      "image": null,
+      "mobId": 4130101,
+      "mobName": "Tortie",
+      "mobCandidates": [
+        {
+          "id": 4130101,
+          "name": "Tortie",
+          "count": 17
+        }
+      ],
+      "mobImage": "assets/mob/mob_120030500.png",
+      "mobVer": 188,
+      "mobTotal": 17,
+      "mobKinds": 1
+    },
+    {
+      "name": "무너진 골렘의 성터",
+      "region": "빅토리아 아일랜드",
+      "area": "슬리피우드",
+      "aliases": [],
+      "mini": true,
+      "mapId": 105040320,
+      "streetName": "미니던전",
+      "image": "assets/map/map_105040320.png",
+      "mobId": 9400243,
+      "mobName": "Stone Golem",
+      "mobCandidates": [
+        {
+          "id": 9400243,
+          "name": "Stone Golem",
+          "count": 10
+        },
+        {
+          "id": 9400244,
+          "name": "Mixed Golem",
+          "count": 4
+        }
+      ],
+      "mobImage": "assets/mob/mob_105040320.png",
+      "mobVer": 62,
+      "mobTotal": 14,
+      "mobKinds": 2
+    },
+    {
+      "name": "골렘의 숲",
+      "region": "빅토리아 아일랜드",
+      "area": "슬리피우드",
+      "aliases": [
+        "골숲"
+      ],
+      "mapId": 105040306,
+      "streetName": "히든스트리트",
+      "image": "assets/map/map_105040306.png",
+      "mobId": 5150000,
+      "mobName": "Mixed Golem",
+      "mobCandidates": [
+        {
+          "id": 5150000,
+          "name": "Mixed Golem",
+          "count": 21
+        },
+        {
+          "id": 3230100,
+          "name": "Curse Eye",
+          "count": 10
+        },
+        {
+          "id": 5130102,
+          "name": "Dark Stone Golem",
+          "count": 9
+        }
+      ],
+      "mobImage": "assets/mob/mob_105040306.png",
+      "mobVer": 62,
+      "mobTotal": 48,
+      "mobKinds": 4
+    },
+    {
+      "name": "군영 1",
+      "region": "빅토리아 아일랜드",
+      "area": "페리온",
+      "aliases": [
+        "군영1"
+      ],
+      "mapId": null,
+      "streetName": null,
+      "image": null
+    },
+    {
+      "name": "군영 2",
+      "region": "빅토리아 아일랜드",
+      "area": "페리온",
+      "aliases": [
+        "군영2"
+      ],
+      "mapId": null,
+      "streetName": null,
+      "image": null
+    },
+    {
+      "name": "군영 3",
+      "region": "빅토리아 아일랜드",
+      "area": "페리온",
+      "aliases": [
+        "군영3"
+      ],
+      "mapId": null,
+      "streetName": null,
+      "image": null
+    },
+    {
+      "name": "유적의 무덤 1",
+      "region": "빅토리아 아일랜드",
+      "area": "페리온",
+      "aliases": [
+        "유무1"
+      ],
+      "mapId": 101030105,
+      "streetName": "빅토리아로드",
+      "image": "assets/map/map_101030105.png",
+      "mobId": 4230125,
+      "mobName": "Skeledog",
+      "mobCandidates": [
+        {
+          "id": 4230125,
+          "name": "Skeledog",
+          "count": 16
+        },
+        {
+          "id": 4230126,
+          "name": "Mummydog",
+          "count": 7
+        }
+      ],
+      "mobImage": "assets/mob/mob_101030105.png",
+      "mobVer": 62,
+      "mobTotal": 23,
+      "mobKinds": 2
+    },
+    {
+      "name": "유적의 무덤 4",
+      "region": "빅토리아 아일랜드",
+      "area": "페리온",
+      "aliases": [
+        "유무4"
+      ],
+      "mapId": 101030108,
+      "streetName": "빅토리아로드",
+      "image": "assets/map/map_101030108.png",
+      "mobId": 6230602,
+      "mobName": "Officer Skeleton",
+      "mobCandidates": [
+        {
+          "id": 6230602,
+          "name": "Officer Skeleton",
+          "count": 9
+        },
+        {
+          "id": 7130103,
+          "name": "Commander Skeleton",
+          "count": 5
+        }
+      ],
+      "mobImage": "assets/mob/mob_101030108.png",
+      "mobVer": 62,
+      "mobTotal": 14,
+      "mobKinds": 2
+    },
+    {
+      "name": "붉은 빛의 정원 1",
+      "region": "엘나스 산맥",
+      "area": "오르비스",
+      "aliases": [
+        "붉정1"
+      ],
+      "mapId": 200010110,
+      "streetName": "스카이로드",
+      "image": "assets/map/map_200010110.png",
+      "mobId": 3210200,
+      "mobName": "Jr. Cellion",
+      "mobCandidates": [
+        {
+          "id": 3210200,
+          "name": "Jr. Cellion",
+          "count": 22
+        }
+      ],
+      "mobImage": "assets/mob/mob_200010110.png",
+      "mobVer": 62,
+      "mobTotal": 22,
+      "mobKinds": 1
+    },
+    {
+      "name": "붉은 빛의 정원 2",
+      "region": "엘나스 산맥",
+      "area": "오르비스",
+      "aliases": [
+        "붉정2"
+      ],
+      "mapId": 200010111,
+      "streetName": "스카이로드",
+      "image": "assets/map/map_200010111.png",
+      "mobId": 5120001,
+      "mobName": "Cellion",
+      "mobCandidates": [
+        {
+          "id": 5120001,
+          "name": "Cellion",
+          "count": 29
+        }
+      ],
+      "mobImage": "assets/mob/mob_200010111.png",
+      "mobVer": 62,
+      "mobTotal": 29,
+      "mobKinds": 1
+    },
+    {
+      "name": "하늘계단 2",
+      "region": "엘나스 산맥",
+      "area": "오르비스",
+      "aliases": [],
+      "mapId": 200010300,
+      "streetName": "스카이로드",
+      "image": "assets/map/map_200010300.png",
+      "mobId": 7130000,
+      "mobName": "Lucida",
+      "mobCandidates": [
+        {
+          "id": 7130000,
+          "name": "Lucida",
+          "count": 9
+        }
+      ],
+      "mobImage": "assets/mob/mob_200010300.png",
+      "mobVer": 62,
+      "mobTotal": 9,
+      "mobKinds": 1
+    },
+    {
+      "name": "산책로",
+      "region": "엘나스 산맥",
+      "area": "오르비스",
+      "aliases": [],
+      "mapId": null,
+      "streetName": null,
+      "image": null
+    },
+    {
+      "name": "구름공원 4",
+      "region": "엘나스 산맥",
+      "area": "오르비스",
+      "aliases": [
+        "904"
+      ],
+      "mapId": 200050000,
+      "streetName": "스카이로드",
+      "image": "assets/map/map_200050000.png",
+      "mobId": 4230106,
+      "mobName": "Lunar Pixie",
+      "mobCandidates": [
+        {
+          "id": 4230106,
+          "name": "Lunar Pixie",
+          "count": 26
+        },
+        {
+          "id": 3230200,
+          "name": "Star Pixie",
+          "count": 6
+        },
+        {
+          "id": 3000001,
+          "name": "Fairy 1",
+          "count": 1
+        }
+      ],
+      "mobImage": "assets/mob/mob_200050000.png",
+      "mobVer": 62,
+      "mobTotal": 33,
+      "mobKinds": 3
+    },
+    {
+      "name": "구름공원 6",
+      "region": "엘나스 산맥",
+      "area": "오르비스",
+      "aliases": [
+        "906"
+      ],
+      "mapId": 200080000,
+      "streetName": "스카이로드",
+      "image": "assets/map/map_200080000.png",
+      "mobId": 5120000,
+      "mobName": "Luster Pixie",
+      "mobCandidates": [
+        {
+          "id": 5120000,
+          "name": "Luster Pixie",
+          "count": 31
+        },
+        {
+          "id": 4230106,
+          "name": "Lunar Pixie",
+          "count": 3
+        },
+        {
+          "id": 3000001,
+          "name": "Fairy 1",
+          "count": 1
+        }
+      ],
+      "mobImage": "assets/mob/mob_200080000.png",
+      "mobVer": 62,
+      "mobTotal": 35,
+      "mobKinds": 3
+    },
+    {
+      "name": "오르비스탑 1층",
+      "region": "엘나스 산맥",
+      "area": "오르비스",
+      "aliases": [],
+      "mapId": 200082100,
+      "streetName": "오르비스탑",
+      "image": "assets/map/map_200082100.png",
+      "mobId": 5400000,
+      "mobName": "Jr. Pepe",
+      "mobCandidates": [
+        {
+          "id": 5400000,
+          "name": "Jr. Pepe",
+          "count": 21
+        }
+      ],
+      "mobImage": "assets/mob/mob_200082100.png",
+      "mobVer": 62,
+      "mobTotal": 21,
+      "mobKinds": 1
+    },
+    {
+      "name": "차디찬 벌판",
+      "region": "엘나스 산맥",
+      "area": "엘나스",
+      "aliases": [
+        "차벌"
+      ],
+      "mapId": 211050000,
+      "streetName": "엘나스산맥",
+      "image": "assets/map/map_211050000.png",
+      "mobId": 5140000,
+      "mobName": "White Fang",
+      "mobCandidates": [
+        {
+          "id": 5140000,
+          "name": "White Fang",
+          "count": 20
+        },
+        {
+          "id": 5130104,
+          "name": "Hector",
+          "count": 6
+        }
+      ],
+      "mobImage": "assets/mob/mob_211050000.png",
+      "mobVer": 62,
+      "mobTotal": 26,
+      "mobKinds": 2
+    },
+    {
+      "name": "죽은 나무의 숲 1",
+      "region": "엘나스 산맥",
+      "area": "엘나스",
+      "aliases": [
+        "죽숲",
+        "죽숲1"
+      ],
+      "mapId": 211041100,
+      "streetName": "폐광",
+      "image": "assets/map/map_211041100.png",
+      "mobId": 5130107,
+      "mobName": "Coolie Zombie",
+      "mobCandidates": [
+        {
+          "id": 5130107,
+          "name": "Coolie Zombie",
+          "count": 26
+        }
+      ],
+      "mobImage": "assets/mob/mob_211041100.png",
+      "mobVer": 62,
+      "mobTotal": 26,
+      "mobKinds": 1
+    },
+    {
+      "name": "죽은 나무의 숲 2",
+      "region": "엘나스 산맥",
+      "area": "엘나스",
+      "aliases": [
+        "죽숲2"
+      ],
+      "mapId": 211041200,
+      "streetName": "폐광",
+      "image": "assets/map/map_211041200.png",
+      "mobId": 5130107,
+      "mobName": "Coolie Zombie",
+      "mobCandidates": [
+        {
+          "id": 5130107,
+          "name": "Coolie Zombie",
+          "count": 19
+        }
+      ],
+      "mobImage": "assets/mob/mob_211041200.png",
+      "mobVer": 62,
+      "mobTotal": 19,
+      "mobKinds": 1
+    },
+    {
+      "name": "폐광 2",
+      "region": "엘나스 산맥",
+      "area": "엘나스",
+      "aliases": [],
+      "mapId": 211041600,
+      "streetName": "폐광",
+      "image": "assets/map/map_211041600.png",
+      "mobId": 5130108,
+      "mobName": "Minor Zombie",
+      "mobCandidates": [
+        {
+          "id": 5130108,
+          "name": "Minor Zombie",
+          "count": 25
+        },
+        {
+          "id": 4230107,
+          "name": "Flyeye",
+          "count": 10
+        }
+      ],
+      "mobImage": "assets/mob/mob_211041600.png",
+      "mobVer": 62,
+      "mobTotal": 35,
+      "mobKinds": 2
+    },
+    {
+      "name": "폐광 3",
+      "region": "엘나스 산맥",
+      "area": "엘나스",
+      "aliases": [],
+      "mapId": 211041700,
+      "streetName": "폐광",
+      "image": "assets/map/map_211041700.png",
+      "mobId": 5130108,
+      "mobName": "Minor Zombie",
+      "mobCandidates": [
+        {
+          "id": 5130108,
+          "name": "Minor Zombie",
+          "count": 20
+        },
+        {
+          "id": 4230107,
+          "name": "Flyeye",
+          "count": 9
+        }
+      ],
+      "mobImage": "assets/mob/mob_211041700.png",
+      "mobVer": 62,
+      "mobTotal": 29,
+      "mobKinds": 2
+    },
+    {
+      "name": "얼음골짜기 1",
+      "region": "엘나스 산맥",
+      "area": "엘나스",
+      "aliases": [
+        "얼골",
+        "얼골1"
+      ],
+      "mapId": null,
+      "streetName": null,
+      "image": null
+    },
+    {
+      "name": "얼음골짜기 2",
+      "region": "엘나스 산맥",
+      "area": "엘나스",
+      "aliases": [
+        "얼골2"
+      ],
+      "mapId": null,
+      "streetName": null,
+      "image": null
+    },
+    {
+      "name": "늑대의 영역 3",
+      "region": "엘나스 산맥",
+      "area": "엘나스",
+      "aliases": [
+        "늑영",
+        "늑영3"
+      ],
+      "mapId": 211041000,
+      "streetName": "폐광",
+      "image": "assets/map/map_211041000.png",
+      "mobId": 5140000,
+      "mobName": "White Fang",
+      "mobCandidates": [
+        {
+          "id": 5140000,
+          "name": "White Fang",
+          "count": 15
+        },
+        {
+          "id": 8140000,
+          "name": "Lycanthrope",
+          "count": 3
+        }
+      ],
+      "mobImage": "assets/mob/mob_211041000.png",
+      "mobVer": 62,
+      "mobTotal": 18,
+      "mobKinds": 2
+    },
+    {
+      "name": "늑대의 영역 4",
+      "region": "엘나스 산맥",
+      "area": "엘나스",
+      "aliases": [
+        "늑영4"
+      ],
+      "mapId": null,
+      "streetName": null,
+      "image": null
+    },
+    {
+      "name": "시련의 동굴 1",
+      "region": "엘나스 산맥",
+      "area": "엘나스",
+      "aliases": [
+        "시동",
+        "시동1"
+      ],
+      "mapId": 211042000,
+      "streetName": "폐광",
+      "image": "assets/map/map_211042000.png",
+      "mobId": 4230108,
+      "mobName": "Jr. Cerebes",
+      "mobCandidates": [
+        {
+          "id": 4230108,
+          "name": "Jr. Cerebes",
+          "count": 14
+        },
+        {
+          "id": 7130001,
+          "name": "Cerebes",
+          "count": 11
+        },
+        {
+          "id": 5100002,
+          "name": "Firebomb",
+          "count": 5
+        }
+      ],
+      "mobImage": "assets/mob/mob_211042000.png",
+      "mobVer": 62,
+      "mobTotal": 30,
+      "mobKinds": 3
+    },
+    {
+      "name": "에오스탑 94층",
+      "region": "루더스 호수",
+      "area": "루디브리엄",
+      "aliases": [],
+      "mapId": 221022600,
+      "streetName": "에오스 탑",
+      "image": "assets/map/map_221022600.png",
+      "mobId": 3230303,
+      "mobName": "Propelly",
+      "mobCandidates": [
+        {
+          "id": 3230303,
+          "name": "Propelly",
+          "count": 21
+        },
+        {
+          "id": 3230400,
+          "name": "Drumming Bunny",
+          "count": 4
+        },
+        {
+          "id": 3210206,
+          "name": "Helly",
+          "count": 3
+        }
+      ],
+      "mobImage": "assets/mob/mob_221022600.png",
+      "mobVer": 62,
+      "mobTotal": 28,
+      "mobKinds": 3
+    },
+    {
+      "name": "에오스탑 22층",
+      "region": "루더스 호수",
+      "area": "루디브리엄",
+      "aliases": [],
+      "mapId": null,
+      "streetName": null,
+      "image": null
+    },
+    {
+      "name": "에오스탑 10층",
+      "region": "루더스 호수",
+      "area": "루디브리엄",
+      "aliases": [],
+      "mapId": 221020900,
+      "streetName": "에오스 탑",
+      "image": "assets/map/map_221020900.png",
+      "mobId": 3230302,
+      "mobName": "Bloctopus",
+      "mobCandidates": [
+        {
+          "id": 3230302,
+          "name": "Bloctopus",
+          "count": 8
+        },
+        {
+          "id": 4230109,
+          "name": "Block Golem",
+          "count": 4
+        }
+      ],
+      "mobImage": "assets/mob/mob_221020900.png",
+      "mobVer": 62,
+      "mobTotal": 12,
+      "mobKinds": 2
+    },
+    {
+      "name": "에오스탑 8층",
+      "region": "루더스 호수",
+      "area": "루디브리엄",
+      "aliases": [],
+      "mapId": 221020700,
+      "streetName": "에오스 탑",
+      "image": "assets/map/map_221020700.png",
+      "mobId": 4230109,
+      "mobName": "Block Golem",
+      "mobCandidates": [
+        {
+          "id": 4230109,
+          "name": "Block Golem",
+          "count": 5
+        },
+        {
+          "id": 4230110,
+          "name": "King Block Golem",
+          "count": 4
+        }
+      ],
+      "mobImage": "assets/mob/mob_221020700.png",
+      "mobVer": 62,
+      "mobTotal": 9,
+      "mobKinds": 2
+    },
+    {
+      "name": "북치는 토끼의 은신처",
+      "region": "루더스 호수",
+      "area": "루디브리엄",
+      "aliases": [
+        "북토끼"
+      ],
+      "mini": true,
+      "mapId": 221023401,
+      "streetName": "미니던전",
+      "image": "assets/map/map_221023401.png",
+      "mobId": 9400238,
+      "mobName": "Drumming Bunny",
+      "mobCandidates": [
+        {
+          "id": 9400238,
+          "name": "Drumming Bunny",
+          "count": 12
+        },
+        {
+          "id": 9400247,
+          "name": "Drumming Bunny",
+          "count": 12
+        }
+      ],
+      "mobImage": "assets/mob/mob_221023401.png",
+      "mobVer": 62,
+      "mobTotal": 24,
+      "mobKinds": 2
+    },
+    {
+      "name": "하늘테라스 1",
+      "region": "루더스 호수",
+      "area": "루디브리엄",
+      "aliases": [],
+      "mapId": 220010600,
+      "streetName": "루디브리엄성",
+      "image": "assets/map/map_220010600.png",
+      "mobId": 3000005,
+      "mobName": "Brown Teddy",
+      "mobCandidates": [
+        {
+          "id": 3000005,
+          "name": "Brown Teddy",
+          "count": 23
+        },
+        {
+          "id": 3110101,
+          "name": "Pink Teddy",
+          "count": 13
+        }
+      ],
+      "mobImage": "assets/mob/mob_220010600.png",
+      "mobVer": 62,
+      "mobTotal": 36,
+      "mobKinds": 2
+    },
+    {
+      "name": "하늘테라스 2",
+      "region": "루더스 호수",
+      "area": "루디브리엄",
+      "aliases": [],
+      "mapId": 220010700,
+      "streetName": "루디브리엄성",
+      "image": "assets/map/map_220010700.png",
+      "mobId": 3000005,
+      "mobName": "Brown Teddy",
+      "mobCandidates": [
+        {
+          "id": 3000005,
+          "name": "Brown Teddy",
+          "count": 16
+        },
+        {
+          "id": 3110101,
+          "name": "Pink Teddy",
+          "count": 12
+        },
+        {
+          "id": 3230305,
+          "name": "Toy Trojan",
+          "count": 4
+        }
+      ],
+      "mobImage": "assets/mob/mob_220010700.png",
+      "mobVer": 62,
+      "mobTotal": 32,
+      "mobKinds": 3
+    },
+    {
+      "name": "하늘테라스 5",
+      "region": "루더스 호수",
+      "area": "루디브리엄",
+      "aliases": [],
+      "mapId": 220011000,
+      "streetName": "루디브리엄성",
+      "image": "assets/map/map_220011000.png",
+      "mobId": 3210204,
+      "mobName": "Roloduck",
+      "mobCandidates": [
+        {
+          "id": 3210204,
+          "name": "Roloduck",
+          "count": 22
+        },
+        {
+          "id": 3210203,
+          "name": "Panda Teddy",
+          "count": 19
+        }
+      ],
+      "mobImage": "assets/mob/mob_220011000.png",
+      "mobVer": 62,
+      "mobTotal": 41,
+      "mobKinds": 2
+    },
+    {
+      "name": "헬리오스탑 99층",
+      "region": "루더스 호수",
+      "area": "루디브리엄",
+      "aliases": [],
+      "mapId": null,
+      "streetName": null,
+      "image": null
+    },
+    {
+      "name": "시간의 소용돌이",
+      "region": "루더스 호수",
+      "area": "루디브리엄",
+      "aliases": [],
+      "mapId": 220050100,
+      "streetName": "루디브리엄성",
+      "image": "assets/map/map_220050100.png",
+      "mobId": 4230113,
+      "mobName": "Tick-Tock",
+      "mobCandidates": [
+        {
+          "id": 4230113,
+          "name": "Tick-Tock",
+          "count": 33
+        }
+      ],
+      "mobImage": "assets/mob/mob_220050100.png",
+      "mobVer": 62,
+      "mobTotal": 33,
+      "mobKinds": 1
+    },
+    {
+      "name": "시간의길 1",
+      "region": "루더스 호수",
+      "area": "루디브리엄",
+      "aliases": [
+        "시길1"
+      ],
+      "mapId": 220040000,
+      "streetName": "루디브리엄성",
+      "image": "assets/map/map_220040000.png",
+      "mobId": 4230114,
+      "mobName": "Platoon Chronos",
+      "mobCandidates": [
+        {
+          "id": 4230114,
+          "name": "Platoon Chronos",
+          "count": 34
+        }
+      ],
+      "mobImage": "assets/mob/mob_220040000.png",
+      "mobVer": 62,
+      "mobTotal": 34,
+      "mobKinds": 1
+    },
+    {
+      "name": "잃어버린 시간 1",
+      "region": "루더스 호수",
+      "area": "루디브리엄",
+      "aliases": [
+        "잃시1"
+      ],
+      "mapId": 220050000,
+      "streetName": "루디브리엄성",
+      "image": "assets/map/map_220050000.png",
+      "mobId": 4230114,
+      "mobName": "Platoon Chronos",
+      "mobCandidates": [
+        {
+          "id": 4230114,
+          "name": "Platoon Chronos",
+          "count": 36
+        }
+      ],
+      "mobImage": "assets/mob/mob_220050000.png",
+      "mobVer": 62,
+      "mobTotal": 36,
+      "mobKinds": 1
+    },
+    {
+      "name": "시간의길 4",
+      "region": "루더스 호수",
+      "area": "루디브리엄",
+      "aliases": [
+        "시길4"
+      ],
+      "mapId": 220040400,
+      "streetName": "루디브리엄성",
+      "image": "assets/map/map_220040400.png",
+      "mobId": 4230115,
+      "mobName": "Master Chronos",
+      "mobCandidates": [
+        {
+          "id": 4230115,
+          "name": "Master Chronos",
+          "count": 34
+        }
+      ],
+      "mobImage": "assets/mob/mob_220040400.png",
+      "mobVer": 62,
+      "mobTotal": 34,
+      "mobKinds": 1
+    },
+    {
+      "name": "잃어버린 시간 2",
+      "region": "루더스 호수",
+      "area": "루디브리엄",
+      "aliases": [
+        "잃시2"
+      ],
+      "mapId": 220050200,
+      "streetName": "루디브리엄성",
+      "image": "assets/map/map_220050200.png",
+      "mobId": 4230115,
+      "mobName": "Master Chronos",
+      "mobCandidates": [
+        {
+          "id": 4230115,
+          "name": "Master Chronos",
+          "count": 38
+        }
+      ],
+      "mobImage": "assets/mob/mob_220050200.png",
+      "mobVer": 62,
+      "mobTotal": 38,
+      "mobKinds": 1
+    },
+    {
+      "name": "삐뚤어진 시간",
+      "region": "루더스 호수",
+      "area": "루디브리엄",
+      "aliases": [
+        "듀파"
+      ],
+      "mapId": 220060201,
+      "streetName": "히든스트리트",
+      "image": "assets/map/map_220060201.png",
+      "mobId": 7160000,
+      "mobName": "Dual Ghost Pirate",
+      "mobCandidates": [
+        {
+          "id": 7160000,
+          "name": "Dual Ghost Pirate",
+          "count": 21
+        }
+      ],
+      "mobImage": "assets/mob/mob_220060201.png",
+      "mobVer": 62,
+      "mobTotal": 21,
+      "mobKinds": 1
+    },
+    {
+      "name": "뒤틀린 시간의 길 4",
+      "region": "루더스 호수",
+      "area": "루디브리엄",
+      "aliases": [
+        "바이킹",
+        "뒤시길4"
+      ],
+      "mapId": 220060300,
+      "streetName": "시계탑최하층",
+      "image": "assets/map/map_220060300.png",
+      "mobId": 8141000,
+      "mobName": "Spirit Viking",
+      "mobCandidates": [
+        {
+          "id": 8141000,
+          "name": "Spirit Viking",
+          "count": 14
+        }
+      ],
+      "mobImage": "assets/mob/mob_220060300.png",
+      "mobVer": 62,
+      "mobTotal": 14,
+      "mobKinds": 1
+    },
+    {
+      "name": "꼬여버린 시간",
+      "region": "루더스 호수",
+      "area": "루디브리엄",
+      "aliases": [
+        "기바"
+      ],
+      "mapId": 220060301,
+      "streetName": "히든스트리트",
+      "image": "assets/map/map_220060301.png",
+      "mobId": 8141100,
+      "mobName": "Gigantic Spirit Viking",
+      "mobCandidates": [
+        {
+          "id": 8141100,
+          "name": "Gigantic Spirit Viking",
+          "count": 26
+        }
+      ],
+      "mobImage": "assets/mob/mob_220060301.png",
+      "mobVer": 62,
+      "mobTotal": 26,
+      "mobKinds": 1
+    },
+    {
+      "name": "잊혀진 시간의 길 1",
+      "region": "루더스 호수",
+      "area": "루디브리엄",
+      "aliases": [
+        "잊시길1"
+      ],
+      "mapId": 220070000,
+      "streetName": "시계탑최하층",
+      "image": "assets/map/map_220070000.png",
+      "mobId": 6230400,
+      "mobName": "Soul Teddy",
+      "mobCandidates": [
+        {
+          "id": 6230400,
+          "name": "Soul Teddy",
+          "count": 26
+        },
+        {
+          "id": 6230500,
+          "name": "Master Soul Teddy",
+          "count": 14
+        }
+      ],
+      "mobImage": "assets/mob/mob_220070000.png",
+      "mobVer": 62,
+      "mobTotal": 40,
+      "mobKinds": 2
+    },
+    {
+      "name": "잊혀진 시간의 길 2",
+      "region": "루더스 호수",
+      "area": "루디브리엄",
+      "aliases": [
+        "잊시길2"
+      ],
+      "mapId": 220070100,
+      "streetName": "시계탑최하층",
+      "image": "assets/map/map_220070100.png",
+      "mobId": 8140200,
+      "mobName": "Klock",
+      "mobCandidates": [
+        {
+          "id": 8140200,
+          "name": "Klock",
+          "count": 21
+        },
+        {
+          "id": 8140300,
+          "name": "Dark Klock",
+          "count": 11
+        }
+      ],
+      "mobImage": "assets/mob/mob_220070100.png",
+      "mobVer": 62,
+      "mobTotal": 32,
+      "mobKinds": 2
+    },
+    {
+      "name": "잊혀진 시간의 길 3",
+      "region": "루더스 호수",
+      "area": "루디브리엄",
+      "aliases": [
+        "데테",
+        "잊시길3"
+      ],
+      "mapId": 220070200,
+      "streetName": "시계탑최하층",
+      "image": "assets/map/map_220070200.png",
+      "mobId": 7130010,
+      "mobName": "Death Teddy",
+      "mobCandidates": [
+        {
+          "id": 7130010,
+          "name": "Death Teddy",
+          "count": 29
+        }
+      ],
+      "mobImage": "assets/mob/mob_220070200.png",
+      "mobVer": 62,
+      "mobTotal": 29,
+      "mobKinds": 1
+    },
+    {
+      "name": "사라진 시간",
+      "region": "루더스 호수",
+      "area": "루디브리엄",
+      "aliases": [
+        "마데테",
+        "마데"
+      ],
+      "mapId": 220070201,
+      "streetName": "히든스트리트",
+      "image": "assets/map/map_220070201.png",
+      "mobId": 7130300,
+      "mobName": "Master Death Teddy",
+      "mobCandidates": [
+        {
+          "id": 7130300,
+          "name": "Master Death Teddy",
+          "count": 15
+        }
+      ],
+      "mobImage": "assets/mob/mob_220070201.png",
+      "mobVer": 62,
+      "mobTotal": 15,
+      "mobKinds": 1
+    },
+    {
+      "name": "금지된 시간",
+      "region": "루더스 호수",
+      "area": "루디브리엄",
+      "aliases": [
+        "금시",
+        "지팬"
+      ],
+      "mapId": null,
+      "streetName": null,
+      "image": null
+    },
+    {
+      "name": "까막산 입구",
+      "region": "루더스 호수",
+      "area": "코리안 포크 타운",
+      "aliases": [
+        "월묘"
+      ],
+      "mapId": null,
+      "streetName": null,
+      "image": null
+    },
+    {
+      "name": "까막산 기슭",
+      "region": "루더스 호수",
+      "area": "코리안 포크 타운",
+      "aliases": [
+        "기슭"
+      ],
+      "mapId": null,
+      "streetName": null,
+      "image": null
+    },
+    {
+      "name": "옹달샘",
+      "region": "루더스 호수",
+      "area": "코리안 포크 타운",
+      "aliases": [],
+      "mapId": null,
+      "streetName": null,
+      "image": null
+    },
+    {
+      "name": "쿨란초원 4",
+      "region": "루더스 호수",
+      "area": "지구방위본부",
+      "aliases": [],
+      "mapId": 221040300,
+      "streetName": "루더스호수",
+      "image": "assets/map/map_221040300.png",
+      "mobId": 4230118,
+      "mobName": "Ultra Gray",
+      "mobCandidates": [
+        {
+          "id": 4230118,
+          "name": "Ultra Gray",
+          "count": 22
+        },
+        {
+          "id": 4230117,
+          "name": "Zeta Gray",
+          "count": 8
+        },
+        {
+          "id": 4240000,
+          "name": "Chief Gray",
+          "count": 2
+        }
+      ],
+      "mobImage": "assets/mob/mob_221040300.png",
+      "mobVer": 62,
+      "mobTotal": 32,
+      "mobKinds": 3
+    },
+    {
+      "name": "쿨란초원 5",
+      "region": "루더스 호수",
+      "area": "지구방위본부",
+      "aliases": [],
+      "mapId": 221040400,
+      "streetName": "루더스호수",
+      "image": "assets/map/map_221040400.png",
+      "mobId": 4230118,
+      "mobName": "Ultra Gray",
+      "mobCandidates": [
+        {
+          "id": 4230118,
+          "name": "Ultra Gray",
+          "count": 17
+        },
+        {
+          "id": 4240000,
+          "name": "Chief Gray",
+          "count": 2
+        }
+      ],
+      "mobImage": "assets/mob/mob_221040400.png",
+      "mobVer": 62,
+      "mobTotal": 19,
+      "mobKinds": 2
+    },
+    {
+      "name": "수정 협곡",
+      "region": "아쿠아로드",
+      "area": "아쿠아리움",
+      "aliases": [],
+      "mapId": 230010100,
+      "streetName": "아쿠아로드",
+      "image": "assets/map/map_230010100.png",
+      "mobId": 3230405,
+      "mobName": "Jr. Seal",
+      "mobCandidates": [
+        {
+          "id": 3230405,
+          "name": "Jr. Seal",
+          "count": 14
+        },
+        {
+          "id": 4230201,
+          "name": "Poison Poopa",
+          "count": 7
+        }
+      ],
+      "mobImage": "assets/mob/mob_230010100.png",
+      "mobVer": 62,
+      "mobTotal": 21,
+      "mobKinds": 2
+    },
+    {
+      "name": "붉은 산호 숲",
+      "region": "아쿠아로드",
+      "area": "아쿠아리움",
+      "aliases": [],
+      "mapId": 230010200,
+      "streetName": "아쿠아로드",
+      "image": "assets/map/map_230010200.png",
+      "mobId": 4230124,
+      "mobName": "Freezer",
+      "mobCandidates": [
+        {
+          "id": 4230124,
+          "name": "Freezer",
+          "count": 18
+        },
+        {
+          "id": 4230201,
+          "name": "Poison Poopa",
+          "count": 4
+        }
+      ],
+      "mobImage": "assets/mob/mob_230010200.png",
+      "mobVer": 62,
+      "mobTotal": 22,
+      "mobKinds": 2
+    },
+    {
+      "name": "바다 해초 탑",
+      "region": "아쿠아로드",
+      "area": "아쿠아리움",
+      "aliases": [],
+      "mapId": 230020100,
+      "streetName": "아쿠아로드",
+      "image": "assets/map/map_230020100.png",
+      "mobId": 3000006,
+      "mobName": "Krip",
+      "mobCandidates": [
+        {
+          "id": 3000006,
+          "name": "Krip",
+          "count": 28
+        },
+        {
+          "id": 3230104,
+          "name": "Mask Fish",
+          "count": 12
+        }
+      ],
+      "mobImage": "assets/mob/mob_230020100.png",
+      "mobVer": 62,
+      "mobTotal": 40,
+      "mobKinds": 2
+    },
+    {
+      "name": "깊은 바다 협곡 1",
+      "region": "아쿠아로드",
+      "area": "아쿠아리움",
+      "aliases": [
+        "깊바협1"
+      ],
+      "mapId": 230040000,
+      "streetName": "아쿠아로드",
+      "image": "assets/map/map_230040000.png",
+      "mobId": 8140600,
+      "mobName": "Bone Fish",
+      "mobCandidates": [
+        {
+          "id": 8140600,
+          "name": "Bone Fish",
+          "count": 16
+        },
+        {
+          "id": 8140555,
+          "name": "Bombing Fish House ",
+          "count": 4
+        }
+      ],
+      "mobImage": "assets/mob/mob_230040000.png",
+      "mobVer": 62,
+      "mobTotal": 20,
+      "mobKinds": 2
+    },
+    {
+      "name": "깊은 바다 협곡 2",
+      "region": "아쿠아로드",
+      "area": "아쿠아리움",
+      "aliases": [
+        "망둥",
+        "망둥이",
+        "물망둥",
+        "깊바협2"
+      ],
+      "mapId": 230040100,
+      "streetName": "아쿠아로드",
+      "image": "assets/map/map_230040100.png",
+      "mobId": 8140555,
+      "mobName": "Bombing Fish House ",
+      "mobCandidates": [
+        {
+          "id": 8140555,
+          "name": "Bombing Fish House ",
+          "count": 11
+        },
+        {
+          "id": 8140600,
+          "name": "Bone Fish",
+          "count": 10
+        }
+      ],
+      "mobImage": "assets/mob/mob_230040100.png",
+      "mobVer": 62,
+      "mobTotal": 21,
+      "mobKinds": 2
+    },
+    {
+      "name": "위험한 바다 협곡 1",
+      "region": "아쿠아로드",
+      "area": "아쿠아리움",
+      "aliases": [
+        "위바협1"
+      ],
+      "mapId": 230040200,
+      "streetName": "아쿠아로드",
+      "image": "assets/map/map_230040200.png",
+      "mobId": 8141300,
+      "mobName": "Squid",
+      "mobCandidates": [
+        {
+          "id": 8141300,
+          "name": "Squid",
+          "count": 21
+        },
+        {
+          "id": 8142100,
+          "name": "Risell Squid",
+          "count": 5
+        },
+        {
+          "id": 8140555,
+          "name": "Bombing Fish House ",
+          "count": 3
+        }
+      ],
+      "mobImage": "assets/mob/mob_230040200.png",
+      "mobVer": 62,
+      "mobTotal": 29,
+      "mobKinds": 3
+    },
+    {
+      "name": "위험한 바다 협곡 2",
+      "region": "아쿠아로드",
+      "area": "아쿠아리움",
+      "aliases": [
+        "오징어",
+        "위바협2"
+      ],
+      "mapId": 230040300,
+      "streetName": "아쿠아로드",
+      "image": "assets/map/map_230040300.png",
+      "mobId": 8142100,
+      "mobName": "Risell Squid",
+      "mobCandidates": [
+        {
+          "id": 8142100,
+          "name": "Risell Squid",
+          "count": 28
+        },
+        {
+          "id": 8141300,
+          "name": "Squid",
+          "count": 6
+        }
+      ],
+      "mobImage": "assets/mob/mob_230040300.png",
+      "mobVer": 62,
+      "mobTotal": 34,
+      "mobKinds": 2
+    },
+    {
+      "name": "난파선의 무덤",
+      "region": "아쿠아로드",
+      "area": "아쿠아리움",
+      "aliases": [
+        "난파선"
+      ],
+      "mapId": null,
+      "streetName": null,
+      "image": null
+    },
+    {
+      "name": "위험한 동굴",
+      "region": "아쿠아로드",
+      "area": "아쿠아리움",
+      "aliases": [],
+      "mapId": 230040410,
+      "streetName": "아쿠아로드",
+      "image": "assets/map/map_230040410.png",
+      "mobId": 4230107,
+      "mobName": "Flyeye",
+      "mobCandidates": [
+        {
+          "id": 4230107,
+          "name": "Flyeye",
+          "count": 7
+        }
+      ],
+      "mobImage": "assets/mob/mob_230040410.png",
+      "mobVer": 62,
+      "mobTotal": 7,
+      "mobKinds": 1
+    },
+    {
+      "name": "리프레 서쪽 숲",
+      "region": "미나르숲",
+      "area": "리프레",
+      "aliases": [],
+      "mapId": 240010000,
+      "streetName": "미나르숲",
+      "image": "assets/map/map_240010000.png",
+      "mobId": 7130500,
+      "mobName": "Rash",
+      "mobCandidates": [
+        {
+          "id": 7130500,
+          "name": "Rash",
+          "count": 11
+        },
+        {
+          "id": 7130501,
+          "name": "Dark Rash",
+          "count": 2
+        }
+      ],
+      "mobImage": "assets/mob/mob_240010000.png",
+      "mobVer": 62,
+      "mobTotal": 13,
+      "mobKinds": 2
+    },
+    {
+      "name": "털복숭이의 숲",
+      "region": "미나르숲",
+      "area": "리프레",
+      "aliases": [],
+      "mapId": null,
+      "streetName": null,
+      "image": null
+    },
+    {
+      "name": "투구벌레의 숲",
+      "region": "미나르숲",
+      "area": "리프레",
+      "aliases": [],
+      "mapId": 240010901,
+      "streetName": "히든스트리트",
+      "image": "assets/map/map_240010901.png",
+      "mobId": 7130003,
+      "mobName": "Dual Beetle",
+      "mobCandidates": [
+        {
+          "id": 7130003,
+          "name": "Dual Beetle",
+          "count": 17
+        },
+        {
+          "id": 7130002,
+          "name": "Beetle",
+          "count": 4
+        }
+      ],
+      "mobImage": "assets/mob/mob_240010901.png",
+      "mobVer": 62,
+      "mobTotal": 21,
+      "mobKinds": 2
+    },
+    {
+      "name": "가파른 언덕",
+      "region": "미나르숲",
+      "area": "리프레",
+      "aliases": [],
+      "mapId": 240010300,
+      "streetName": "미나르숲",
+      "image": "assets/map/map_240010300.png",
+      "mobId": 7130004,
+      "mobName": "Hankie",
+      "mobCandidates": [
+        {
+          "id": 7130004,
+          "name": "Hankie",
+          "count": 9
+        },
+        {
+          "id": 7130601,
+          "name": "Green Hobi",
+          "count": 9
+        }
+      ],
+      "mobImage": "assets/mob/mob_240010300.png",
+      "mobVer": 62,
+      "mobTotal": 18,
+      "mobKinds": 2
+    },
+    {
+      "name": "산양의 골짜기",
+      "region": "미나르숲",
+      "area": "리프레",
+      "aliases": [
+        "산양",
+        "산골"
+      ],
+      "mapId": null,
+      "streetName": null,
+      "image": null
+    },
+    {
+      "name": "숲의 갈림길",
+      "region": "미나르숲",
+      "area": "리프레",
+      "aliases": [
+        "숲갈",
+        "갈림길",
+        "숲길"
+      ],
+      "mapId": 240010400,
+      "streetName": "미나르숲",
+      "image": "assets/map/map_240010400.png",
+      "mobId": 8140110,
+      "mobName": "Birk",
+      "mobCandidates": [
+        {
+          "id": 8140110,
+          "name": "Birk",
+          "count": 12
+        },
+        {
+          "id": 8140111,
+          "name": "Dual Birk",
+          "count": 4
+        }
+      ],
+      "mobImage": "assets/mob/mob_240010400.png",
+      "mobVer": 62,
+      "mobTotal": 16,
+      "mobKinds": 2
+    },
+    {
+      "name": "불과 어둠의 전장",
+      "region": "미나르숲",
+      "area": "리프레",
+      "aliases": [
+        "불어전",
+        "어불전"
+      ],
+      "mapId": 240020100,
+      "streetName": "미나르숲",
+      "image": "assets/map/map_240020100.png",
+      "mobId": 8140102,
+      "mobName": "Red Kentaurus",
+      "mobPicked": true,
+      "mobCandidates": [
+        {
+          "id": 8140101,
+          "name": "Black Kentaurus",
+          "count": 12
+        },
+        {
+          "id": 8140102,
+          "name": "Red Kentaurus",
+          "count": 12
+        }
+      ],
+      "mobImage": "assets/mob/mob_240020100.png",
+      "mobVer": 62,
+      "mobTotal": 24,
+      "mobKinds": 2
+    },
+    {
+      "name": "물과 어둠의 전장",
+      "region": "미나르숲",
+      "area": "리프레",
+      "aliases": [
+        "물어전",
+        "어물전"
+      ],
+      "mapId": 240020300,
+      "streetName": "미나르숲",
+      "image": "assets/map/map_240020300.png",
+      "mobId": 8140101,
+      "mobName": "Black Kentaurus",
+      "mobCandidates": [
+        {
+          "id": 8140101,
+          "name": "Black Kentaurus",
+          "count": 9
+        },
+        {
+          "id": 8140103,
+          "name": "Blue Kentaurus",
+          "count": 9
+        }
+      ],
+      "mobImage": "assets/mob/mob_240020300.png",
+      "mobVer": 62,
+      "mobTotal": 18,
+      "mobKinds": 2
+    },
+    {
+      "name": "켄타우로스의 원탁",
+      "region": "미나르숲",
+      "area": "리프레",
+      "aliases": [
+        "원탁"
+      ],
+      "mini": true,
+      "mapId": 240020501,
+      "streetName": "미니던전",
+      "image": "assets/map/map_240020501.png",
+      "mobId": 8140101,
+      "mobName": "Black Kentaurus",
+      "mobCandidates": [
+        {
+          "id": 8140101,
+          "name": "Black Kentaurus",
+          "count": 8
+        },
+        {
+          "id": 8140103,
+          "name": "Blue Kentaurus",
+          "count": 8
+        },
+        {
+          "id": 8140102,
+          "name": "Red Kentaurus",
+          "count": 6
+        }
+      ],
+      "mobImage": "assets/mob/mob_240020501.png",
+      "mobVer": 188,
+      "mobTotal": 22,
+      "mobKinds": 3
+    },
+    {
+      "name": "검은 켄타우로스의 영역",
+      "region": "미나르숲",
+      "area": "리프레",
+      "aliases": [
+        "검켄"
+      ],
+      "mapId": 240020200,
+      "streetName": "미나르숲",
+      "image": "assets/map/map_240020200.png",
+      "mobId": 8140101,
+      "mobName": "Black Kentaurus",
+      "mobCandidates": [
+        {
+          "id": 8140101,
+          "name": "Black Kentaurus",
+          "count": 14
+        }
+      ],
+      "mobImage": "assets/mob/mob_240020200.png",
+      "mobVer": 62,
+      "mobTotal": 14,
+      "mobKinds": 1
+    },
+    {
+      "name": "붉은 켄타우로스의 영역",
+      "region": "미나르숲",
+      "area": "리프레",
+      "aliases": [
+        "붉켄"
+      ],
+      "mapId": 240020000,
+      "streetName": "미나르숲",
+      "image": "assets/map/map_240020000.png",
+      "mobId": 8140102,
+      "mobName": "Red Kentaurus",
+      "mobCandidates": [
+        {
+          "id": 8140102,
+          "name": "Red Kentaurus",
+          "count": 11
+        }
+      ],
+      "mobImage": "assets/mob/mob_240020000.png",
+      "mobVer": 62,
+      "mobTotal": 11,
+      "mobKinds": 1
+    },
+    {
+      "name": "푸른 켄타우로스의 영역",
+      "region": "미나르숲",
+      "area": "리프레",
+      "aliases": [
+        "푸켄"
+      ],
+      "mapId": 240020400,
+      "streetName": "미나르숲",
+      "image": "assets/map/map_240020400.png",
+      "mobId": 8140103,
+      "mobName": "Blue Kentaurus",
+      "mobCandidates": [
+        {
+          "id": 8140103,
+          "name": "Blue Kentaurus",
+          "count": 22
+        }
+      ],
+      "mobImage": "assets/mob/mob_240020400.png",
+      "mobVer": 62,
+      "mobTotal": 22,
+      "mobKinds": 1
+    },
+    {
+      "name": "마뇽의 숲",
+      "region": "미나르숲",
+      "area": "리프레",
+      "aliases": [],
+      "mapId": null,
+      "streetName": null,
+      "image": null
+    },
+    {
+      "name": "하늘 둥지 입구",
+      "region": "미나르숲",
+      "area": "리프레",
+      "aliases": [
+        "하입",
+        "하둥입구"
+      ],
+      "mapId": 240010800,
+      "streetName": "미나르숲",
+      "image": "assets/map/map_240010800.png",
+      "mobId": 8140001,
+      "mobName": "Harp",
+      "mobCandidates": [
+        {
+          "id": 8140001,
+          "name": "Harp",
+          "count": 8
+        },
+        {
+          "id": 8140110,
+          "name": "Birk",
+          "count": 5
+        }
+      ],
+      "mobImage": "assets/mob/mob_240010800.png",
+      "mobVer": 62,
+      "mobTotal": 13,
+      "mobKinds": 2
+    },
+    {
+      "name": "하늘 둥지 2",
+      "region": "미나르숲",
+      "area": "리프레",
+      "aliases": [
+        "하둥2"
+      ],
+      "mapId": 240010600,
+      "streetName": "미나르숲",
+      "image": "assets/map/map_240010600.png",
+      "mobId": 8140002,
+      "mobName": "Blood Harp",
+      "mobCandidates": [
+        {
+          "id": 8140002,
+          "name": "Blood Harp",
+          "count": 8
+        },
+        {
+          "id": 8140001,
+          "name": "Harp",
+          "count": 5
+        }
+      ],
+      "mobImage": "assets/mob/mob_240010600.png",
+      "mobVer": 62,
+      "mobTotal": 13,
+      "mobKinds": 2
+    },
+    {
+      "name": "용의 숲 입구",
+      "region": "미나르숲",
+      "area": "리프레",
+      "aliases": [
+        "용숲입"
+      ],
+      "mapId": 240030000,
+      "streetName": "미나르숲",
+      "image": "assets/map/map_240030000.png",
+      "mobId": 8140700,
+      "mobName": "Blue Dragon Turtle",
+      "mobCandidates": [
+        {
+          "id": 8140700,
+          "name": "Blue Dragon Turtle",
+          "count": 12
+        },
+        {
+          "id": 8140701,
+          "name": "Red Dragon Turtle",
+          "count": 5
+        }
+      ],
+      "mobImage": "assets/mob/mob_240030000.png",
+      "mobVer": 62,
+      "mobTotal": 17,
+      "mobKinds": 2
+    },
+    {
+      "name": "용의 숲 1",
+      "region": "미나르숲",
+      "area": "리프레",
+      "aliases": [
+        "용숲1"
+      ],
+      "mapId": 240030100,
+      "streetName": "미나르숲",
+      "image": "assets/map/map_240030100.png",
+      "mobId": 8140701,
+      "mobName": "Red Dragon Turtle",
+      "mobCandidates": [
+        {
+          "id": 8140701,
+          "name": "Red Dragon Turtle",
+          "count": 13
+        },
+        {
+          "id": 8140700,
+          "name": "Blue Dragon Turtle",
+          "count": 8
+        },
+        {
+          "id": 8150200,
+          "name": "Green Cornian",
+          "count": 2
+        }
+      ],
+      "mobImage": "assets/mob/mob_240030100.png",
+      "mobVer": 62,
+      "mobTotal": 25,
+      "mobKinds": 4
+    },
+    {
+      "name": "용의 숲 2",
+      "region": "미나르숲",
+      "area": "리프레",
+      "aliases": [
+        "용숲2"
+      ],
+      "mapId": 240030200,
+      "streetName": "미나르숲",
+      "image": "assets/map/map_240030200.png",
+      "mobId": 8140702,
+      "mobName": "Rexton",
+      "mobCandidates": [
+        {
+          "id": 8140702,
+          "name": "Rexton",
+          "count": 10
+        },
+        {
+          "id": 8150200,
+          "name": "Green Cornian",
+          "count": 6
+        }
+      ],
+      "mobImage": "assets/mob/mob_240030200.png",
+      "mobVer": 62,
+      "mobTotal": 16,
+      "mobKinds": 2
+    },
+    {
+      "name": "용의 숲 3",
+      "region": "미나르숲",
+      "area": "리프레",
+      "aliases": [
+        "용숲3"
+      ],
+      "mapId": 240030300,
+      "streetName": "미나르숲",
+      "image": "assets/map/map_240030300.png",
+      "mobId": 8140703,
+      "mobName": "Brexton",
+      "mobCandidates": [
+        {
+          "id": 8140703,
+          "name": "Brexton",
+          "count": 10
+        },
+        {
+          "id": 8150201,
+          "name": "Dark Cornian",
+          "count": 1
+        }
+      ],
+      "mobImage": "assets/mob/mob_240030300.png",
+      "mobVer": 62,
+      "mobTotal": 11,
+      "mobKinds": 2
+    },
+    {
+      "name": "숨겨진 용의 무덤 2",
+      "region": "미나르숲",
+      "area": "리프레",
+      "aliases": [],
+      "mapId": 240030104,
+      "streetName": "히든스트리트",
+      "image": "assets/map/map_240030104.png",
+      "mobId": 8150201,
+      "mobName": "Dark Cornian",
+      "mobCandidates": [
+        {
+          "id": 8150201,
+          "name": "Dark Cornian",
+          "count": 13
+        },
+        {
+          "id": 8150200,
+          "name": "Green Cornian",
+          "count": 9
+        }
+      ],
+      "mobImage": "assets/mob/mob_240030104.png",
+      "mobVer": 62,
+      "mobTotal": 22,
+      "mobKinds": 2
+    },
+    {
+      "name": "불타는 숲",
+      "region": "미나르숲",
+      "area": "리프레",
+      "aliases": [
+        "불숲"
+      ],
+      "mapId": null,
+      "streetName": null,
+      "image": null
+    },
+    {
+      "name": "레드 와이번의 둥지",
+      "region": "미나르숲",
+      "area": "리프레",
+      "aliases": [
+        "레와",
+        "레와둥"
+      ],
+      "mapId": 240040310,
+      "streetName": "히든스트리트",
+      "image": "assets/map/map_240040310.png",
+      "mobId": 8150300,
+      "mobName": "Red Wyvern",
+      "mobCandidates": [
+        {
+          "id": 8150300,
+          "name": "Red Wyvern",
+          "count": 9
+        }
+      ],
+      "mobImage": "assets/mob/mob_240040310.png",
+      "mobVer": 62,
+      "mobTotal": 9,
+      "mobKinds": 1
+    },
+    {
+      "name": "협곡의 동쪽길",
+      "region": "미나르숲",
+      "area": "리프레",
+      "aliases": [
+        "협동"
+      ],
+      "mapId": 240040200,
+      "streetName": "미나르숲",
+      "image": "assets/map/map_240040200.png",
+      "mobId": 8150302,
+      "mobName": "Dark Wyvern",
+      "mobCandidates": [
+        {
+          "id": 8150302,
+          "name": "Dark Wyvern",
+          "count": 13
+        }
+      ],
+      "mobImage": "assets/mob/mob_240040200.png",
+      "mobVer": 62,
+      "mobTotal": 13,
+      "mobKinds": 1
+    },
+    {
+      "name": "블루 와이번의 둥지",
+      "region": "미나르숲",
+      "area": "리프레",
+      "aliases": [
+        "블와",
+        "블와둥"
+      ],
+      "mapId": 240040210,
+      "streetName": "히든스트리트",
+      "image": "assets/map/map_240040210.png",
+      "mobId": 8150301,
+      "mobName": "Blue Wyvern",
+      "mobCandidates": [
+        {
+          "id": 8150301,
+          "name": "Blue Wyvern",
+          "count": 12
+        }
+      ],
+      "mobImage": "assets/mob/mob_240040210.png",
+      "mobVer": 62,
+      "mobTotal": 12,
+      "mobKinds": 1
+    },
+    {
+      "name": "레비아탄의 협곡",
+      "region": "미나르숲",
+      "area": "리프레",
+      "aliases": [
+        "레협"
+      ],
+      "mapId": 240040401,
+      "streetName": "히든스트리트",
+      "image": "assets/map/map_240040401.png",
+      "mobId": 8150302,
+      "mobName": "Dark Wyvern",
+      "mobCandidates": [
+        {
+          "id": 8150302,
+          "name": "Dark Wyvern",
+          "count": 8
+        },
+        {
+          "id": 8150301,
+          "name": "Blue Wyvern",
+          "count": 6
+        },
+        {
+          "id": 8150300,
+          "name": "Red Wyvern",
+          "count": 3
+        }
+      ],
+      "mobImage": "assets/mob/mob_240040401.png",
+      "mobVer": 62,
+      "mobTotal": 17,
+      "mobKinds": 3
+    },
+    {
+      "name": "망가진 용의 둥지",
+      "region": "미나르숲",
+      "area": "리프레",
+      "aliases": [
+        "망용둥"
+      ],
+      "mapId": 240040520,
+      "streetName": "미나르숲",
+      "image": "assets/map/map_240040520.png",
+      "mobId": 8190000,
+      "mobName": "Jr. Newtie",
+      "mobCandidates": [
+        {
+          "id": 8190000,
+          "name": "Jr. Newtie",
+          "count": 8
+        },
+        {
+          "id": 8190001,
+          "name": "Jr. Newtie",
+          "count": 5
+        }
+      ],
+      "mobImage": "assets/mob/mob_240040520.png",
+      "mobVer": 62,
+      "mobTotal": 13,
+      "mobKinds": 2
+    },
+    {
+      "name": "뉴트 보호구역",
+      "region": "미나르숲",
+      "area": "리프레",
+      "aliases": [
+        "뉴트"
+      ],
+      "mini": true,
+      "mapId": 240040900,
+      "streetName": "미니던전",
+      "image": "assets/map/map_240040900.png",
+      "mobId": 8190000,
+      "mobName": "Jr. Newtie",
+      "mobCandidates": [
+        {
+          "id": 8190000,
+          "name": "Jr. Newtie",
+          "count": 8
+        },
+        {
+          "id": 8190001,
+          "name": "Jr. Newtie",
+          "count": 5
+        }
+      ],
+      "mobImage": "assets/mob/mob_240040900.png",
+      "mobVer": 188,
+      "mobTotal": 13,
+      "mobKinds": 2
+    },
+    {
+      "name": "위험한 용의 둥지",
+      "region": "미나르숲",
+      "area": "리프레",
+      "aliases": [
+        "위둥",
+        "위용둥"
+      ],
+      "mapId": 240040521,
+      "streetName": "미나르숲",
+      "image": "assets/map/map_240040521.png",
+      "mobId": 8190000,
+      "mobName": "Jr. Newtie",
+      "mobCandidates": [
+        {
+          "id": 8190000,
+          "name": "Jr. Newtie",
+          "count": 7
+        },
+        {
+          "id": 8190001,
+          "name": "Jr. Newtie",
+          "count": 6
+        },
+        {
+          "id": 8190005,
+          "name": "Nest Golem",
+          "count": 5
+        }
+      ],
+      "mobImage": "assets/mob/mob_240040521.png",
+      "mobVer": 62,
+      "mobTotal": 18,
+      "mobKinds": 3
+    },
+    {
+      "name": "죽은 용의 둥지",
+      "region": "미나르숲",
+      "area": "리프레",
+      "aliases": [
+        "죽둥"
+      ],
+      "mapId": 240040510,
+      "streetName": "미나르숲",
+      "image": "assets/map/map_240040510.png",
+      "mobId": 8190003,
+      "mobName": "Skelegon",
+      "mobCandidates": [
+        {
+          "id": 8190003,
+          "name": "Skelegon",
+          "count": 11
+        },
+        {
+          "id": 8190004,
+          "name": "Skelosaurus",
+          "count": 6
+        }
+      ],
+      "mobImage": "assets/mob/mob_240040510.png",
+      "mobVer": 62,
+      "mobTotal": 17,
+      "mobKinds": 2
+    },
+    {
+      "name": "남겨진 용의 둥지",
+      "region": "미나르숲",
+      "area": "리프레",
+      "aliases": [
+        "남둥",
+        "남용둥"
+      ],
+      "mapIdOverride": 240040511,
+      "mapId": 240040511,
+      "streetName": "미나르숲",
+      "image": "assets/map/map_240040511.png",
+      "mobId": 8190004,
+      "mobName": "Skelosaurus",
+      "mobCandidates": [
+        {
+          "id": 8190004,
+          "name": "Skelosaurus",
+          "count": 9
+        },
+        {
+          "id": 8190003,
+          "name": "Skelegon",
+          "count": 8
+        }
+      ],
+      "mobImage": "assets/mob/mob_240040511.png",
+      "mobVer": 62,
+      "mobTotal": 17,
+      "mobKinds": 2
+    },
+    {
+      "name": "부활하는 기억",
+      "region": "미나르숲",
+      "area": "리프레",
+      "aliases": [
+        "부기"
+      ],
+      "mini": true,
+      "mapId": 240040800,
+      "streetName": "히든스트리트",
+      "image": "assets/map/map_240040800.png",
+      "mobId": 8190004,
+      "mobName": "Skelosaurus",
+      "mobCandidates": [
+        {
+          "id": 8190004,
+          "name": "Skelosaurus",
+          "count": 9
+        },
+        {
+          "id": 8190003,
+          "name": "Skelegon",
+          "count": 8
+        }
+      ],
+      "mobImage": "assets/mob/mob_240040800.png",
+      "mobVer": 188,
+      "mobTotal": 17,
+      "mobKinds": 2
+    },
+    {
+      "name": "큰 둥지 봉우리",
+      "region": "미나르숲",
+      "area": "리프레",
+      "aliases": [
+        "큰둥",
+        "큰봉",
+        "큰둥봉"
+      ],
+      "mapId": 240040600,
+      "streetName": "미나르숲",
+      "image": "assets/map/map_240040600.png",
+      "mobId": 8190004,
+      "mobName": "Skelosaurus",
+      "mobCandidates": [
+        {
+          "id": 8190004,
+          "name": "Skelosaurus",
+          "count": 3
+        },
+        {
+          "id": 8190005,
+          "name": "Nest Golem",
+          "count": 3
+        }
+      ],
+      "mobImage": "assets/mob/mob_240040600.png",
+      "mobVer": 62,
+      "mobTotal": 6,
+      "mobKinds": 2
+    },
+    {
+      "name": "초급 수련장",
+      "region": "무릉도원",
+      "area": "무릉",
+      "aliases": [],
+      "mapId": 250020000,
+      "streetName": "무릉사원",
+      "image": "assets/map/map_250020000.png",
+      "mobId": 5120503,
+      "mobName": "Straw Target Dummy",
+      "mobCandidates": [
+        {
+          "id": 5120503,
+          "name": "Straw Target Dummy",
+          "count": 12
+        }
+      ],
+      "mobImage": "assets/mob/mob_250020000.png",
+      "mobVer": 62,
+      "mobTotal": 12,
+      "mobKinds": 1
+    },
+    {
+      "name": "50년 된 약초밭",
+      "region": "무릉도원",
+      "area": "백초마을",
+      "aliases": [],
+      "mapId": 251010100,
+      "streetName": "무릉도원",
+      "image": "assets/map/map_251010100.png",
+      "mobId": 4230506,
+      "mobName": "Ginseng Jar",
+      "mobCandidates": [
+        {
+          "id": 4230506,
+          "name": "Ginseng Jar",
+          "count": 9
+        },
+        {
+          "id": 4230505,
+          "name": "Jar",
+          "count": 4
+        }
+      ],
+      "mobImage": "assets/mob/mob_251010100.png",
+      "mobVer": 62,
+      "mobTotal": 13,
+      "mobKinds": 2
+    },
+    {
+      "name": "도라지골",
+      "region": "무릉도원",
+      "area": "백초마을",
+      "aliases": [],
+      "mapId": 251010300,
+      "streetName": "무릉도원",
+      "image": "assets/map/map_251010300.png",
+      "mobId": 5120502,
+      "mobName": "Sr. Bellflower Root",
+      "mobCandidates": [
+        {
+          "id": 5120502,
+          "name": "Sr. Bellflower Root",
+          "count": 12
+        },
+        {
+          "id": 5120501,
+          "name": "Bellflower Root",
+          "count": 3
+        }
+      ],
+      "mobImage": "assets/mob/mob_251010300.png",
+      "mobVer": 62,
+      "mobTotal": 15,
+      "mobKinds": 2
+    },
+    {
+      "name": "안개 낀 숲",
+      "region": "무릉도원",
+      "area": "백초마을",
+      "aliases": [],
+      "mapId": 250010501,
+      "streetName": "무릉도원",
+      "image": "assets/map/map_250010501.png",
+      "mobId": 5120506,
+      "mobName": "The Book Ghost",
+      "mobCandidates": [
+        {
+          "id": 5120506,
+          "name": "The Book Ghost",
+          "count": 19
+        },
+        {
+          "id": 5120505,
+          "name": "Reindeer",
+          "count": 1
+        }
+      ],
+      "mobImage": "assets/mob/mob_250010501.png",
+      "mobVer": 62,
+      "mobTotal": 20,
+      "mobKinds": 2
+    },
+    {
+      "name": "야생곰의 영토 1",
+      "region": "무릉도원",
+      "area": "백초마을",
+      "aliases": [],
+      "mapId": 250010301,
+      "streetName": "무릉도원",
+      "image": "assets/map/map_250010301.png",
+      "mobId": 5120500,
+      "mobName": "Grizzly",
+      "mobCandidates": [
+        {
+          "id": 5120500,
+          "name": "Grizzly",
+          "count": 19
+        }
+      ],
+      "mobImage": "assets/mob/mob_250010301.png",
+      "mobVer": 62,
+      "mobTotal": 19,
+      "mobKinds": 1
+    },
+    {
+      "name": "요괴의 숲 2",
+      "region": "무릉도원",
+      "area": "백초마을",
+      "aliases": [],
+      "mapId": 250010504,
+      "streetName": "히든스트리트",
+      "image": "assets/map/map_250010504.png",
+      "mobId": 6130209,
+      "mobName": "Sage Cat",
+      "mobCandidates": [
+        {
+          "id": 6130209,
+          "name": "Sage Cat",
+          "count": 12
+        }
+      ],
+      "mobImage": "assets/mob/mob_250010504.png",
+      "mobVer": 62,
+      "mobTotal": 12,
+      "mobKinds": 1
+    },
+    {
+      "name": "빨간코 해적단 소굴 2",
+      "region": "무릉도원",
+      "area": "백초마을",
+      "aliases": [
+        "빨코",
+        "빨코2"
+      ],
+      "mapId": 251010402,
+      "streetName": "무릉도원",
+      "image": "assets/map/map_251010402.png",
+      "mobId": 6130208,
+      "mobName": "Kru",
+      "mobCandidates": [
+        {
+          "id": 6130208,
+          "name": "Kru",
+          "count": 12
+        },
+        {
+          "id": 7130104,
+          "name": "Captain",
+          "count": 9
+        }
+      ],
+      "mobImage": "assets/mob/mob_251010402.png",
+      "mobVer": 62,
+      "mobTotal": 21,
+      "mobKinds": 2
+    },
+    {
+      "name": "빨간코 해적단 소굴 3",
+      "region": "무릉도원",
+      "area": "백초마을",
+      "aliases": [
+        "빨코3"
+      ],
+      "mapId": 251010403,
+      "streetName": "무릉도원",
+      "image": "assets/map/map_251010403.png",
+      "mobId": 7130104,
+      "mobName": "Captain",
+      "mobCandidates": [
+        {
+          "id": 7130104,
+          "name": "Captain",
+          "count": 12
+        },
+        {
+          "id": 6130208,
+          "name": "Kru",
+          "count": 6
+        }
+      ],
+      "mobImage": "assets/mob/mob_251010403.png",
+      "mobVer": 62,
+      "mobTotal": 18,
+      "mobKinds": 2
+    },
+    {
+      "name": "보물섬의 약탈",
+      "region": "무릉도원",
+      "area": "백초마을",
+      "aliases": [],
+      "mini": true,
+      "mapId": 251010410,
+      "streetName": "미니던전",
+      "image": "assets/map/map_251010410.png",
+      "mobId": 7130104,
+      "mobName": "Captain",
+      "mobCandidates": [
+        {
+          "id": 7130104,
+          "name": "Captain",
+          "count": 15
+        }
+      ],
+      "mobImage": "assets/mob/mob_251010410.png",
+      "mobVer": 188,
+      "mobTotal": 15,
+      "mobKinds": 1
+    },
+    {
+      "name": "벨라모아의 굴",
+      "region": "니할 사막",
+      "area": "아리안트",
+      "aliases": [],
+      "mapId": 260010301,
+      "streetName": "히든스트리트",
+      "image": "assets/map/map_260010301.png",
+      "mobId": 2100105,
+      "mobName": "Bellamoa",
+      "mobCandidates": [
+        {
+          "id": 2100105,
+          "name": "Bellamoa",
+          "count": 18
+        }
+      ],
+      "mobImage": "assets/mob/mob_260010301.png",
+      "mobVer": 62,
+      "mobTotal": 18,
+      "mobKinds": 1
+    },
+    {
+      "name": "로얄 카투스 사막",
+      "region": "니할 사막",
+      "area": "아리안트",
+      "aliases": [],
+      "mapId": 260010201,
+      "streetName": "히든스트리트",
+      "image": "assets/map/map_260010201.png",
+      "mobId": 2100104,
+      "mobName": "Royal Cactus",
+      "mobCandidates": [
+        {
+          "id": 2100104,
+          "name": "Royal Cactus",
+          "count": 10
+        }
+      ],
+      "mobImage": "assets/mob/mob_260010201.png",
+      "mobVer": 62,
+      "mobTotal": 10,
+      "mobKinds": 1
+    },
+    {
+      "name": "사헬지대 1",
+      "region": "니할 사막",
+      "area": "아리안트",
+      "aliases": [
+        "사헬1"
+      ],
+      "mapId": 260020700,
+      "streetName": "선셋로드",
+      "image": "assets/map/map_260020700.png",
+      "mobId": 2110300,
+      "mobName": "Sand Rat",
+      "mobCandidates": [
+        {
+          "id": 2110300,
+          "name": "Sand Rat",
+          "count": 30
+        }
+      ],
+      "mobImage": "assets/mob/mob_260020700.png",
+      "mobVer": 188,
+      "mobTotal": 30,
+      "mobKinds": 1
+    },
+    {
+      "name": "사헬지대 2",
+      "region": "니할 사막",
+      "area": "아리안트",
+      "aliases": [
+        "사헬",
+        "사헬2"
+      ],
+      "mapId": 260020600,
+      "streetName": "선셋로드",
+      "image": "assets/map/map_260020600.png",
+      "mobId": 2110301,
+      "mobName": "Scorpion",
+      "mobCandidates": [
+        {
+          "id": 2110301,
+          "name": "Scorpion",
+          "count": 8
+        },
+        {
+          "id": 2110300,
+          "name": "Sand Rat",
+          "count": 6
+        }
+      ],
+      "mobImage": "assets/mob/mob_260020600.png",
+      "mobVer": 188,
+      "mobTotal": 14,
+      "mobKinds": 2
+    },
+    {
+      "name": "사헬지대 3",
+      "region": "니할 사막",
+      "area": "아리안트",
+      "aliases": [
+        "사헬3"
+      ],
+      "mapId": 260020500,
+      "streetName": "선셋로드",
+      "image": "assets/map/map_260020500.png",
+      "mobId": 2110301,
+      "mobName": "Scorpion",
+      "mobCandidates": [
+        {
+          "id": 2110301,
+          "name": "Scorpion",
+          "count": 40
+        }
+      ],
+      "mobImage": "assets/mob/mob_260020500.png",
+      "mobVer": 188,
+      "mobTotal": 40,
+      "mobKinds": 1
+    },
+    {
+      "name": "모래바람 부는 언덕",
+      "region": "니할 사막",
+      "area": "아리안트",
+      "aliases": [
+        "사헬 미던"
+      ],
+      "mini": true,
+      "mapId": 260020630,
+      "streetName": "미니던전",
+      "image": "assets/map/map_260020630.png",
+      "mobId": 2110301,
+      "mobName": "Scorpion",
+      "mobCandidates": [
+        {
+          "id": 2110301,
+          "name": "Scorpion",
+          "count": 35
+        }
+      ],
+      "mobImage": "assets/mob/mob_260020630.png",
+      "mobVer": 188,
+      "mobTotal": 35,
+      "mobKinds": 1
+    },
+    {
+      "name": "잠 자는 사막",
+      "region": "니할 사막",
+      "area": "아리안트",
+      "aliases": [],
+      "mapId": 260020610,
+      "streetName": "선셋로드",
+      "image": "assets/map/map_260020610.png",
+      "mobId": 3110301,
+      "mobName": "Dark Sand Dwarf",
+      "mobCandidates": [
+        {
+          "id": 3110301,
+          "name": "Dark Sand Dwarf",
+          "count": 8
+        },
+        {
+          "id": 2110300,
+          "name": "Sand Rat",
+          "count": 5
+        }
+      ],
+      "mobImage": "assets/mob/mob_260020610.png",
+      "mobVer": 188,
+      "mobTotal": 13,
+      "mobKinds": 2
+    },
+    {
+      "name": "연구소 103호",
+      "region": "니할 사막",
+      "area": "마가티아",
+      "aliases": [
+        "103호"
+      ],
+      "mapId": 261010003,
+      "streetName": "제뉴미스트 연구소",
+      "image": "assets/map/map_261010003.png",
+      "mobId": 3110303,
+      "mobName": "Triple Rumo",
+      "mobCandidates": [
+        {
+          "id": 3110303,
+          "name": "Triple Rumo",
+          "count": 14
+        }
+      ],
+      "mobImage": "assets/mob/mob_261010003.png",
+      "mobVer": 188,
+      "mobTotal": 14,
+      "mobKinds": 1
+    },
+    {
+      "name": "연구소 A-1 구역",
+      "region": "니할 사막",
+      "area": "마가티아",
+      "aliases": [
+        "A1"
+      ],
+      "mapId": 261020100,
+      "streetName": "알카드노 연구소",
+      "image": "assets/map/map_261020100.png",
+      "mobId": 5110300,
+      "mobName": "Reinforced Mithril Mutae",
+      "mobCandidates": [
+        {
+          "id": 5110300,
+          "name": "Reinforced Mithril Mutae",
+          "count": 50
+        }
+      ],
+      "mobImage": "assets/mob/mob_261020100.png",
+      "mobVer": 188,
+      "mobTotal": 50,
+      "mobKinds": 1
+    },
+    {
+      "name": "연구소 B-3 구역",
+      "region": "니할 사막",
+      "area": "마가티아",
+      "aliases": [
+        "B3"
+      ],
+      "mapId": 261020600,
+      "streetName": "알카드노 연구소",
+      "image": "assets/map/map_261020600.png",
+      "mobId": 4110300,
+      "mobName": "Iron Mutae",
+      "mobCandidates": [
+        {
+          "id": 4110300,
+          "name": "Iron Mutae",
+          "count": 13
+        }
+      ],
+      "mobImage": "assets/mob/mob_261020600.png",
+      "mobVer": 188,
+      "mobTotal": 13,
+      "mobKinds": 1
+    },
+    {
+      "name": "연구소 C-1 구역",
+      "region": "니할 사막",
+      "area": "마가티아",
+      "aliases": [
+        "C1"
+      ],
+      "mapId": 261020300,
+      "streetName": "알카드노 연구소",
+      "image": "assets/map/map_261020300.png",
+      "mobId": 5110301,
+      "mobName": "Roid ",
+      "mobCandidates": [
+        {
+          "id": 5110301,
+          "name": "Roid ",
+          "count": 20
+        }
+      ],
+      "mobImage": "assets/mob/mob_261020300.png",
+      "mobVer": 188,
+      "mobTotal": 20,
+      "mobKinds": 1
+    },
+    {
+      "name": "치명적 오류",
+      "region": "니할 사막",
+      "area": "마가티아",
+      "aliases": [],
+      "mini": true,
+      "mapId": 261020301,
+      "streetName": "미니던전",
+      "image": "assets/map/map_261020301.png",
+      "mobId": 5110301,
+      "mobName": "Roid ",
+      "mobCandidates": [
+        {
+          "id": 5110301,
+          "name": "Roid ",
+          "count": 19
+        }
+      ],
+      "mobImage": "assets/mob/mob_261020301.png",
+      "mobVer": 188,
+      "mobTotal": 19,
+      "mobKinds": 1
+    },
+    {
+      "name": "연구소 C-2 구역",
+      "region": "니할 사막",
+      "area": "마가티아",
+      "aliases": [
+        "C2"
+      ],
+      "mapId": 261020400,
+      "streetName": "알카드노 연구소",
+      "image": "assets/map/map_261020400.png",
+      "mobId": 5110301,
+      "mobName": "Roid ",
+      "mobCandidates": [
+        {
+          "id": 5110301,
+          "name": "Roid ",
+          "count": 25
+        },
+        {
+          "id": 5110302,
+          "name": "Neo Huroid",
+          "count": 23
+        }
+      ],
+      "mobImage": "assets/mob/mob_261020400.png",
+      "mobVer": 188,
+      "mobTotal": 48,
+      "mobKinds": 2
+    },
+    {
+      "name": "관계자 외 출입금지",
+      "region": "니할 사막",
+      "area": "마가티아",
+      "aliases": [
+        "관출"
+      ],
+      "mapId": 261020401,
+      "streetName": "히든스트리트",
+      "image": "assets/map/map_261020401.png",
+      "mobId": 6110301,
+      "mobName": "Saitie",
+      "mobCandidates": [
+        {
+          "id": 6110301,
+          "name": "Saitie",
+          "count": 30
+        }
+      ],
+      "mobImage": "assets/mob/mob_261020401.png",
+      "mobVer": 188,
+      "mobTotal": 30,
+      "mobKinds": 1
+    },
+    {
+      "name": "연구소 201호",
+      "region": "니할 사막",
+      "area": "마가티아",
+      "aliases": [
+        "201호"
+      ],
+      "mapId": 261010101,
+      "streetName": "제뉴미스트 연구소",
+      "image": "assets/map/map_261010101.png",
+      "mobId": 6110300,
+      "mobName": "Homun",
+      "mobCandidates": [
+        {
+          "id": 6110300,
+          "name": "Homun",
+          "count": 14
+        }
+      ],
+      "mobImage": "assets/mob/mob_261010101.png",
+      "mobVer": 188,
+      "mobTotal": 14,
+      "mobKinds": 1
+    },
+    {
+      "name": "연구소 202호",
+      "region": "니할 사막",
+      "area": "마가티아",
+      "aliases": [
+        "202호"
+      ],
+      "mapId": 261010102,
+      "streetName": "제뉴미스트 연구소",
+      "image": "assets/map/map_261010102.png",
+      "mobId": 7110301,
+      "mobName": "Homunculus",
+      "mobCandidates": [
+        {
+          "id": 7110301,
+          "name": "Homunculus",
+          "count": 14
+        },
+        {
+          "id": 8110300,
+          "name": "Homunscullo",
+          "count": 2
+        }
+      ],
+      "mobImage": "assets/mob/mob_261010102.png",
+      "mobVer": 188,
+      "mobTotal": 16,
+      "mobKinds": 2
+    },
+    {
+      "name": "연구소 203호",
+      "region": "니할 사막",
+      "area": "마가티아",
+      "aliases": [
+        "203호"
+      ],
+      "mapId": 261010103,
+      "streetName": "제뉴미스트 연구소",
+      "image": "assets/map/map_261010103.png",
+      "mobId": 7110301,
+      "mobName": "Homunculus",
+      "mobCandidates": [
+        {
+          "id": 7110301,
+          "name": "Homunculus",
+          "count": 65
+        }
+      ],
+      "mobImage": "assets/mob/mob_261010103.png",
+      "mobVer": 188,
+      "mobTotal": 65,
+      "mobKinds": 1
+    },
+    {
+      "name": "상해 북부평원",
+      "region": "세계여행",
+      "area": "상해",
+      "aliases": [],
+      "mapId": 701010100,
+      "streetName": "중국",
+      "image": null,
+      "mobId": null,
+      "mobName": null,
+      "mobCandidates": null,
+      "mobImage": null,
+      "mobVer": null
+    },
+    {
+      "name": "야시장 거리 3",
+      "region": "세계여행",
+      "area": "타이완",
+      "aliases": [],
+      "mapId": 741010200,
+      "streetName": "대만",
+      "image": null,
+      "mobId": null,
+      "mobName": null,
+      "mobCandidates": null,
+      "mobImage": null,
+      "mobVer": null
+    },
+    {
+      "name": "야시장 사잇길 1",
+      "region": "세계여행",
+      "area": "타이완",
+      "aliases": [
+        "사잇길"
+      ],
+      "mapId": 741020000,
+      "streetName": "대만",
+      "image": null,
+      "mobId": null,
+      "mobName": null,
+      "mobCandidates": null,
+      "mobImage": null,
+      "mobVer": null
+    },
+    {
+      "name": "월하죽림 2",
+      "region": "세계여행",
+      "area": "상해",
+      "aliases": [],
+      "mapId": 800020120,
+      "streetName": "일본",
+      "image": "assets/map/map_800020120.png",
+      "mobId": 9400012,
+      "mobName": "Water Goblin",
+      "mobCandidates": [
+        {
+          "id": 9400012,
+          "name": "Water Goblin",
+          "count": 16
+        },
+        {
+          "id": 5100004,
+          "name": "Samiho",
+          "count": 8
+        }
+      ],
+      "mobImage": "assets/mob/mob_800020120.png",
+      "mobVer": 62,
+      "mobTotal": 24,
+      "mobKinds": 2
+    },
+    {
+      "name": "월하죽림 3",
+      "region": "세계여행",
+      "area": "상해",
+      "aliases": [],
+      "mapId": 800020130,
+      "streetName": "일본",
+      "image": "assets/map/map_800020130.png",
+      "mobId": 9400013,
+      "mobName": "Dreamy Ghost",
+      "mobCandidates": [
+        {
+          "id": 9400013,
+          "name": "Dreamy Ghost",
+          "count": 16
+        },
+        {
+          "id": 9400014,
+          "name": "Black Crow",
+          "count": 1
+        }
+      ],
+      "mobImage": "assets/mob/mob_800020130.png",
+      "mobVer": 62,
+      "mobTotal": 17,
+      "mobKinds": 2
+    },
+    {
+      "name": "완완 지옥탕",
+      "region": "세계여행",
+      "area": "타이완",
+      "aliases": [],
+      "mapId": 800020400,
+      "streetName": "일본",
+      "image": "assets/map/map_800020400.png",
+      "mobId": 8140500,
+      "mobName": "Bain",
+      "mobCandidates": [
+        {
+          "id": 8140500,
+          "name": "Bain",
+          "count": 21
+        }
+      ],
+      "mobImage": "assets/mob/mob_800020400.png",
+      "mobVer": 62,
+      "mobTotal": 21,
+      "mobKinds": 1
+    },
+    {
+      "name": "버섯의 전당",
+      "region": "세계여행",
+      "area": "버섯신사",
+      "aliases": [],
+      "mapId": 800010100,
+      "streetName": "일본",
+      "image": "assets/map/map_800010100.png",
+      "mobId": 7130000,
+      "mobName": "Lucida",
+      "mobCandidates": [
+        {
+          "id": 7130000,
+          "name": "Lucida",
+          "count": 15
+        },
+        {
+          "id": 9400205,
+          "name": "Blue Mushmom",
+          "count": 1
+        }
+      ],
+      "mobImage": "assets/mob/mob_800010100.png",
+      "mobVer": 62,
+      "mobTotal": 16,
+      "mobKinds": 2
+    },
+    {
+      "name": "주차장",
+      "region": "세계여행",
+      "area": "쇼와 마을",
+      "aliases": [],
+      "mapId": null,
+      "streetName": null,
+      "image": null
+    },
+    {
+      "name": "카에데 성 성문 안",
+      "region": "세계여행",
+      "area": "카에데 성",
+      "aliases": [],
+      "mapId": null,
+      "streetName": null,
+      "image": null
+    },
+    {
+      "name": "카에데 성 복도 2",
+      "region": "세계여행",
+      "area": "카에데 성",
+      "aliases": [],
+      "mapId": null,
+      "streetName": null,
+      "image": null
+    },
+    {
+      "name": "카에데 성 복도 3",
+      "region": "세계여행",
+      "area": "카에데 성",
+      "aliases": [],
+      "mapId": null,
+      "streetName": null,
+      "image": null
+    },
+    {
+      "name": "카에데 성 복도 4",
+      "region": "세계여행",
+      "area": "카에데 성",
+      "aliases": [],
+      "mapId": null,
+      "streetName": null,
+      "image": null
+    },
+    {
+      "name": "카에데 성 복도 9",
+      "region": "세계여행",
+      "area": "카에데 성",
+      "aliases": [],
+      "mapId": null,
+      "streetName": null,
+      "image": null
+    },
+    {
+      "name": "카에데 성 천수각 1층",
+      "region": "세계여행",
+      "area": "카에데 성",
+      "aliases": [
+        "천수각"
+      ],
+      "mapId": null,
+      "streetName": null,
+      "image": null
+    },
+    {
+      "name": "기이한 길 3",
+      "region": "세계여행",
+      "area": "싱가포르",
+      "aliases": [
+        "MP3"
+      ],
+      "mapId": null,
+      "streetName": null,
+      "image": null
+    },
+    {
+      "name": "유령선 1",
+      "region": "세계여행",
+      "area": "싱가포르",
+      "aliases": [],
+      "mapId": null,
+      "streetName": null,
+      "image": null
+    },
+    {
+      "name": "유령선 2",
+      "region": "세계여행",
+      "area": "싱가포르",
+      "aliases": [],
+      "mapId": null,
+      "streetName": null,
+      "image": null
+    },
+    {
+      "name": "유령선 5",
+      "region": "세계여행",
+      "area": "싱가포르",
+      "aliases": [],
+      "mapId": null,
+      "streetName": null,
+      "image": null
+    },
+    {
+      "name": "유령선 6",
+      "region": "세계여행",
+      "area": "싱가포르",
+      "aliases": [],
+      "mapId": null,
+      "streetName": null,
+      "image": null
+    },
+    {
+      "name": "울루 지구 1",
+      "region": "세계여행",
+      "area": "싱가포르",
+      "aliases": [],
+      "mapId": null,
+      "streetName": null,
+      "image": null
+    },
+    {
+      "name": "울루 지구 2",
+      "region": "세계여행",
+      "area": "싱가포르",
+      "aliases": [],
+      "mapId": null,
+      "streetName": null,
+      "image": null
+    },
+    {
+      "name": "스푸키 월드 입구",
+      "region": "세계여행",
+      "area": "말레이시아",
+      "aliases": [],
+      "mapId": null,
+      "streetName": null,
+      "image": null
+    },
+    {
+      "name": "크라키안 정글 분지",
+      "region": "마스테리아",
+      "area": "뉴 리프 시티",
+      "aliases": [],
+      "mapId": null,
+      "streetName": null,
+      "image": null
+    },
+    {
+      "name": "산비탈",
+      "region": "마스테리아",
+      "area": "뉴 리프 시티",
+      "aliases": [],
+      "mapId": null,
+      "streetName": null,
+      "image": null
+    },
+    {
+      "name": "낭떠러지",
+      "region": "마스테리아",
+      "area": "뉴 리프 시티",
+      "aliases": [],
+      "mapId": null,
+      "streetName": null,
+      "image": null
+    },
+    {
+      "name": "불꽃의 방",
+      "region": "마스테리아",
+      "area": "뉴 리프 시티",
+      "aliases": [],
+      "mapId": null,
+      "streetName": null,
+      "image": null
+    },
+    {
+      "name": "얼음의 방",
+      "region": "마스테리아",
+      "area": "뉴 리프 시티",
+      "aliases": [],
+      "mapId": null,
+      "streetName": null,
+      "image": null
+    },
+    {
+      "name": "울프 스파이더의 굴",
+      "region": "마스테리아",
+      "area": "뉴 리프 시티",
+      "aliases": [
+        "울미굴",
+        "울스굴",
+        "거미굴",
+        "울프굴"
+      ],
+      "mapId": null,
+      "streetName": null,
+      "image": null
+    },
+    {
+      "name": "버려진 땅",
+      "region": "마스테리아",
+      "area": "팬텀 포레스트",
+      "aliases": [],
+      "mapId": null,
+      "streetName": null,
+      "image": null
+    },
+    {
+      "name": "굽은 나무",
+      "region": "마스테리아",
+      "area": "팬텀 포레스트",
+      "aliases": [],
+      "mapId": null,
+      "streetName": null,
+      "image": null
+    },
+    {
+      "name": "늪지대",
+      "region": "마스테리아",
+      "area": "팬텀 포레스트",
+      "aliases": [],
+      "mapId": null,
+      "streetName": null,
+      "image": null
+    },
+    {
+      "name": "산비탈 초입",
+      "region": "마스테리아",
+      "area": "크림슨우드 산",
+      "aliases": [],
+      "mapId": null,
+      "streetName": null,
+      "image": null
+    },
+    {
+      "name": "폭풍의 회랑",
+      "region": "마스테리아",
+      "area": "크림슨우드 산",
+      "aliases": [],
+      "mapId": null,
+      "streetName": null,
+      "image": null
+    },
+    {
+      "name": "공포의 동굴",
+      "region": "마스테리아",
+      "area": "크림슨우드 산",
+      "aliases": [],
+      "mapId": null,
+      "streetName": null,
+      "image": null
+    },
+    {
+      "name": "힘의 길",
+      "region": "마스테리아",
+      "area": "크림슨우드 산",
+      "aliases": [],
+      "mapId": null,
+      "streetName": null,
+      "image": null
+    },
+    {
+      "name": "위험의 길",
+      "region": "마스테리아",
+      "area": "크림슨우드 산",
+      "aliases": [],
+      "mapId": null,
+      "streetName": null,
+      "image": null
+    },
+    {
+      "name": "지옥불의 방",
+      "region": "마스테리아",
+      "area": "크림슨우드 성채",
+      "aliases": [],
+      "mapId": null,
+      "streetName": null,
+      "image": null
+    },
+    {
+      "name": "스톰홀",
+      "region": "마스테리아",
+      "area": "크림슨우드 성채",
+      "aliases": [],
+      "mapId": null,
+      "streetName": null,
+      "image": null
+    },
+    {
+      "name": "밤의 분노",
+      "region": "마스테리아",
+      "area": "크림슨우드 성채",
+      "aliases": [],
+      "mapId": null,
+      "streetName": null,
+      "image": null
+    },
+    {
+      "name": "감시의 방",
+      "region": "마스테리아",
+      "area": "크림슨우드 성채",
+      "aliases": [],
+      "mapId": null,
+      "streetName": null,
+      "image": null
+    },
+    {
+      "name": "추억의 길 1",
+      "region": "시간의 신전",
+      "area": "시간의 신전",
+      "aliases": [
+        "추길1"
+      ],
+      "mapId": 328010000,
+      "streetName": "시간의 신전",
+      "image": "assets/map/map_328010000.png",
+      "mobId": 2600701,
+      "mobName": "Memory Monk",
+      "mobPicked": true,
+      "mobCandidates": [
+        {
+          "id": 2600700,
+          "name": "Eye of Time",
+          "count": 9
+        },
+        {
+          "id": 2600701,
+          "name": "Memory Monk",
+          "count": 9
+        }
+      ],
+      "mobImage": "assets/mob/mob_328010000.png",
+      "mobVer": 188,
+      "mobTotal": 18,
+      "mobKinds": 2
+    },
+    {
+      "name": "추억의 길 2",
+      "region": "시간의 신전",
+      "area": "시간의 신전",
+      "aliases": [
+        "추길2"
+      ],
+      "mapId": 328011000,
+      "streetName": "시간의 신전",
+      "image": "assets/map/map_328011000.png",
+      "mobId": 2600701,
+      "mobName": "Memory Monk",
+      "mobCandidates": [
+        {
+          "id": 2600701,
+          "name": "Memory Monk",
+          "count": 12
+        },
+        {
+          "id": 2600700,
+          "name": "Eye of Time",
+          "count": 6
+        }
+      ],
+      "mobImage": "assets/mob/mob_328011000.png",
+      "mobVer": 188,
+      "mobTotal": 18,
+      "mobKinds": 2
+    },
+    {
+      "name": "추억의 길 3",
+      "region": "시간의 신전",
+      "area": "시간의 신전",
+      "aliases": [
+        "추길3"
+      ],
+      "mapId": 328012000,
+      "streetName": "시간의 신전",
+      "image": "assets/map/map_328012000.png",
+      "mobId": 2600702,
+      "mobName": "Memory Monk Trainee",
+      "mobCandidates": [
+        {
+          "id": 2600702,
+          "name": "Memory Monk Trainee",
+          "count": 12
+        },
+        {
+          "id": 2600700,
+          "name": "Eye of Time",
+          "count": 6
+        }
+      ],
+      "mobImage": "assets/mob/mob_328012000.png",
+      "mobVer": 188,
+      "mobTotal": 18,
+      "mobKinds": 2
+    },
+    {
+      "name": "추억의 길 4",
+      "region": "시간의 신전",
+      "area": "시간의 신전",
+      "aliases": [
+        "추길4"
+      ],
+      "mapId": 328013000,
+      "streetName": "시간의 신전",
+      "image": "assets/map/map_328013000.png",
+      "mobId": 2600702,
+      "mobName": "Memory Monk Trainee",
+      "mobCandidates": [
+        {
+          "id": 2600702,
+          "name": "Memory Monk Trainee",
+          "count": 15
+        },
+        {
+          "id": 2600700,
+          "name": "Eye of Time",
+          "count": 3
+        }
+      ],
+      "mobImage": "assets/mob/mob_328013000.png",
+      "mobVer": 188,
+      "mobTotal": 18,
+      "mobKinds": 2
+    },
+    {
+      "name": "추억의 길 5",
+      "region": "시간의 신전",
+      "area": "시간의 신전",
+      "aliases": [
+        "추길5"
+      ],
+      "mapId": 328014000,
+      "streetName": "시간의 신전",
+      "image": "assets/map/map_328014000.png",
+      "mobId": 2600703,
+      "mobName": "Memory Guardian",
+      "mobCandidates": [
+        {
+          "id": 2600703,
+          "name": "Memory Guardian",
+          "count": 12
+        },
+        {
+          "id": 2600700,
+          "name": "Eye of Time",
+          "count": 6
+        }
+      ],
+      "mobImage": "assets/mob/mob_328014000.png",
+      "mobVer": 188,
+      "mobTotal": 18,
+      "mobKinds": 2
+    },
+    {
+      "name": "후회의 길 1",
+      "region": "시간의 신전",
+      "area": "시간의 신전",
+      "aliases": [
+        "후길1"
+      ],
+      "mapId": 328020000,
+      "streetName": "시간의 신전",
+      "image": "assets/map/map_328020000.png",
+      "mobId": 2600706,
+      "mobName": "Qualm Monk",
+      "mobCandidates": [
+        {
+          "id": 2600706,
+          "name": "Qualm Monk",
+          "count": 18
+        }
+      ],
+      "mobImage": "assets/mob/mob_328020000.png",
+      "mobVer": 188,
+      "mobTotal": 18,
+      "mobKinds": 1
+    },
+    {
+      "name": "후회의 길 2",
+      "region": "시간의 신전",
+      "area": "시간의 신전",
+      "aliases": [
+        "후길2"
+      ],
+      "mapId": 328021000,
+      "streetName": "시간의 신전",
+      "image": "assets/map/map_328021000.png",
+      "mobId": 2600706,
+      "mobName": "Qualm Monk",
+      "mobCandidates": [
+        {
+          "id": 2600706,
+          "name": "Qualm Monk",
+          "count": 18
+        }
+      ],
+      "mobImage": "assets/mob/mob_328021000.png",
+      "mobVer": 188,
+      "mobTotal": 18,
+      "mobKinds": 1
+    },
+    {
+      "name": "후회의 길 3",
+      "region": "시간의 신전",
+      "area": "시간의 신전",
+      "aliases": [
+        "후길3"
+      ],
+      "mapId": 328022000,
+      "streetName": "시간의 신전",
+      "image": "assets/map/map_328022000.png",
+      "mobId": 2600707,
+      "mobName": "Qualm Monk Trainee",
+      "mobCandidates": [
+        {
+          "id": 2600707,
+          "name": "Qualm Monk Trainee",
+          "count": 18
+        }
+      ],
+      "mobImage": "assets/mob/mob_328022000.png",
+      "mobVer": 188,
+      "mobTotal": 18,
+      "mobKinds": 1
+    },
+    {
+      "name": "후회의 길 4",
+      "region": "시간의 신전",
+      "area": "시간의 신전",
+      "aliases": [
+        "후길4"
+      ],
+      "mapId": 328023000,
+      "streetName": "시간의 신전",
+      "image": "assets/map/map_328023000.png",
+      "mobId": 2600707,
+      "mobName": "Qualm Monk Trainee",
+      "mobCandidates": [
+        {
+          "id": 2600707,
+          "name": "Qualm Monk Trainee",
+          "count": 18
+        }
+      ],
+      "mobImage": "assets/mob/mob_328023000.png",
+      "mobVer": 188,
+      "mobTotal": 18,
+      "mobKinds": 1
+    },
+    {
+      "name": "후회의 길 5",
+      "region": "시간의 신전",
+      "area": "시간의 신전",
+      "aliases": [
+        "후길5"
+      ],
+      "mapId": 328024000,
+      "streetName": "시간의 신전",
+      "image": "assets/map/map_328024000.png",
+      "mobId": 2600708,
+      "mobName": "Qualm Guardian",
+      "mobCandidates": [
+        {
+          "id": 2600708,
+          "name": "Qualm Guardian",
+          "count": 18
+        }
+      ],
+      "mobImage": "assets/mob/mob_328024000.png",
+      "mobVer": 188,
+      "mobTotal": 18,
+      "mobKinds": 1
+    },
+    {
+      "name": "망각의 길 1",
+      "region": "시간의 신전",
+      "area": "시간의 신전",
+      "aliases": [
+        "망길1"
+      ],
+      "mapId": 328030000,
+      "streetName": "시간의 신전",
+      "image": "assets/map/map_328030000.png",
+      "mobId": 2600711,
+      "mobName": "Oblivion Monk",
+      "mobCandidates": [
+        {
+          "id": 2600711,
+          "name": "Oblivion Monk",
+          "count": 18
+        }
+      ],
+      "mobImage": "assets/mob/mob_328030000.png",
+      "mobVer": 188,
+      "mobTotal": 18,
+      "mobKinds": 1
+    },
+    {
+      "name": "망각의 길 2",
+      "region": "시간의 신전",
+      "area": "시간의 신전",
+      "aliases": [
+        "망길2"
+      ],
+      "mapId": 328031000,
+      "streetName": "시간의 신전",
+      "image": "assets/map/map_328031000.png",
+      "mobId": 2600712,
+      "mobName": "Oblivion Monk Trainee",
+      "mobCandidates": [
+        {
+          "id": 2600712,
+          "name": "Oblivion Monk Trainee",
+          "count": 18
+        }
+      ],
+      "mobImage": "assets/mob/mob_328031000.png",
+      "mobVer": 188,
+      "mobTotal": 18,
+      "mobKinds": 1
+    },
+    {
+      "name": "망각의 길 3",
+      "region": "시간의 신전",
+      "area": "시간의 신전",
+      "aliases": [
+        "망길3"
+      ],
+      "mapId": 328032000,
+      "streetName": "시간의 신전",
+      "image": "assets/map/map_328032000.png",
+      "mobId": 2600712,
+      "mobName": "Oblivion Monk Trainee",
+      "mobCandidates": [
+        {
+          "id": 2600712,
+          "name": "Oblivion Monk Trainee",
+          "count": 18
+        }
+      ],
+      "mobImage": "assets/mob/mob_328032000.png",
+      "mobVer": 188,
+      "mobTotal": 18,
+      "mobKinds": 1
+    },
+    {
+      "name": "망각의 길 4",
+      "region": "시간의 신전",
+      "area": "시간의 신전",
+      "aliases": [
+        "망길4"
+      ],
+      "mapId": 328033000,
+      "streetName": "시간의 신전",
+      "image": "assets/map/map_328033000.png",
+      "mobId": 2600713,
+      "mobName": "Oblivion Guard",
+      "mobCandidates": [
+        {
+          "id": 2600713,
+          "name": "Oblivion Guard",
+          "count": 18
+        }
+      ],
+      "mobImage": "assets/mob/mob_328033000.png",
+      "mobVer": 188,
+      "mobTotal": 18,
+      "mobKinds": 1
+    },
+    {
+      "name": "기억이 닿지 않는 곳",
+      "region": "시간의 신전",
+      "area": "시간의 신전",
+      "aliases": [
+        "망길 미던"
+      ],
+      "mini": true,
+      "mapId": null,
+      "streetName": null,
+      "image": null
+    },
+    {
+      "name": "망각의 길 5",
+      "region": "시간의 신전",
+      "area": "시간의 신전",
+      "aliases": [
+        "망길5"
+      ],
+      "mapId": 328034000,
+      "streetName": "시간의 신전",
+      "image": "assets/map/map_328034000.png",
+      "mobId": 2600713,
+      "mobName": "Oblivion Guard",
+      "mobCandidates": [
+        {
+          "id": 2600713,
+          "name": "Oblivion Guard",
+          "count": 18
+        }
+      ],
+      "mobImage": "assets/mob/mob_328034000.png",
+      "mobVer": 188,
+      "mobTotal": 18,
+      "mobKinds": 1
+    }
+  ]
+}

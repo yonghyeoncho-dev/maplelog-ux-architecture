@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>메인 2.0 비교 — 현행 · 현행 개선 · A 검색 포털 · B 서비스 센터 · C 포털+개인화 · E 작업 우선 (C3)</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-gov-dynamic-subset.min.css">
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<link rel="stylesheet" href="/maplelog-ux-architecture/css/styles.css">
+<!--
+  [2026-12-10 메인 2.0 비교 · Claude 3] 허브(node _dev/mockups/ux_review/serve.js → http://127.0.0.1:8790/_dev/mockups/c3_review/main.html)에서 연다.
+  안쪽 = 진짜 앱(app.html?home=… · 가짜 firebase · 고확 · 개인 기록은 「예시」 · 광고 = C5 vslot 가상 슬롯 · 광고 요청 0 · 운영 쓰기 0). 같은 데이터 · 같은 폭 · 같은 광고 상태로 안만 바꾼다.
+  사용자가 고른다 — 이 쪽은 비교 장치(확정 0).
+-->
+<style>
+  body{ margin:0; background:var(--bg); color:var(--text); }
+  .rv-bar{ position:sticky; top:0; z-index:10; background:var(--card-bg); border-bottom:1px solid var(--border); padding:var(--space-8) var(--space-16); display:flex; flex-wrap:wrap; gap:var(--space-8) var(--space-16); align-items:center; }
+  .rv-bar h1{ font-size:var(--text-md); margin:0 var(--space-8) 0 0; }
+  .rv-ax{ display:flex; align-items:center; gap:var(--space-4); font-size:var(--text-xs); color:var(--text-sub); flex-wrap:wrap; }
+  .rv-ax .btn{ min-height:28px; padding:0 var(--space-8); }
+  .rv-stage{ padding:var(--space-16); overflow:auto; }
+  .rv-frame{ transform-origin:0 0; border:1px solid var(--border); background:var(--card-bg); box-shadow:0 8px 32px rgba(0,0,0,.12); }
+  .rv-frame iframe{ display:block; border:0; }
+  .rv-note{ font-size:var(--text-xs); color:var(--text-sub); margin:0 0 var(--space-8); }
+  .rv-doc{ max-width:1200px; padding:0 var(--space-16) var(--space-24); font-size:var(--text-sm); }
+  .rv-doc h2{ font-size:var(--text-md); margin:var(--space-24) 0 var(--space-8); }
+  .rv-doc table{ border-collapse:collapse; width:100%; background:var(--card-bg); }
+  .rv-doc th, .rv-doc td{ border:1px solid var(--border); padding:var(--space-6) var(--space-8); text-align:left; vertical-align:top; }
+  .rv-doc th{ background:var(--surface-alt); font-weight:600; }
+  .rv-doc td.n{ text-align:center; white-space:nowrap; }
+  .rv-doc .on{ color:var(--accent); font-weight:700; }
+  .rv-doc p, .rv-doc li{ color:var(--text-sub); }
+</style>
+</head>
+<body>
+<nav style="display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;padding:6px 16px;border-bottom:1px solid var(--border);background:var(--surface-alt)"><b>MAPLELOG UX 시안</b><a href="/maplelog-ux-architecture/_dev/mockups/c3_review/main.html?home=C&hs=1&frame=A&nav=D">메인 2.0 × 프레임</a><a href="/maplelog-ux-architecture/_dev/mockups/c3_review/?frame=A&nav=D&screen=search">프레임 · 메뉴 · 통합검색(화면별)</a><a href="/maplelog-ux-architecture/_dev/mockups/dev_nav_proto_20261210.html">GNB · LNB · 메가메뉴</a><a href="/maplelog-ux-architecture/_dev/mockups/ux_review/ia.html">IA AS-IS / TO-BE</a><a href="/maplelog-ux-architecture/_dev/mockups/ux_review/ad_layout/">광고 배치</a><a href="/maplelog-ux-architecture/_dev/mockups/raid_ux_20261207/">공대 UX 2.0</a><a href="/maplelog-ux-architecture/_dev/mockups/dev_raid_recruit_20261210.html">공대 모집</a><a href="/maplelog-ux-architecture/_dev/mockups/timer_v2_20261210/">타이머 2.0</a><a href="/maplelog-ux-architecture/_dev/mockups/timer_v2_20261210/portlet.html?m=list">내 보스 목록형</a><a href="/maplelog-ux-architecture/_dev/mockups/timer_v2_20261210/portlet.html?m=portlet">내 보스 포틀릿형</a><a href="/maplelog-ux-architecture/_dev/mockups/timer_v2_20261210/myboss_cd.html?k=d">내 보스 찾기 C · D</a><a href="/maplelog-ux-architecture/_dev/mockups/my_portlet_20261210/">MY 포틀릿</a><a href="/maplelog-ux-architecture/_dev/mockups/mychar_p134_20261210/">내 캐릭터</a><a href="/maplelog-ux-architecture/_dev/mockups/mychar_charset_20261208/">캐릭터 세팅</a><a href="/maplelog-ux-architecture/_dev/mockups/discord_settings_20261210/">Discord 설정</a></nav><div class="rv-bar" id="bar"><h1>메인 2.0 × 프레임</h1></div>
+<div class="rv-stage">
+  <p class="rv-note" id="note"></p>
+  <div class="rv-frame" id="fr"><iframe id="if" title="메인 시안"></iframe></div>
+</div>
+<div class="rv-doc">
+  <h2>안 한 줄씩</h2>
+  <table id="tVar"></table>
+  <h2>주요 작업 클릭 수(R5 · 이용통계_20261210) — 메인에서 / 다른 화면에서</h2>
+  <p>셈: 누름 1 = 1 · 글자 입력 = 「입력」. 「다른 화면에서」 = 메인이 아닌 기능 화면에서 출발(아이템 · 타이머 작업은 정산시트에서 · 정산 작업은 강화 시뮬에서) — 메뉴 지금 · 메뉴 D(R1 고정 둘) · 머리 검색 있음. 메인은 입구가 아니다(조회 dashboard 5,300 · items 50,000 · settlement 35,000) — 「다른 화면에서」 줄이 더 중요하다.</p>
+  <table id="tClk"></table>
+  <h2>광고 비교(C5 메인광고규칙 §8 · 같은 줄)</h2>
+  <p>메인 수동 광고 = H1 하나(네 안 모두 · 새 자리 0). 아래 값은 캡처 도구가 잰 값(_dev/tools/proto_main_20261210.py · 1440×900 / 375×812).</p>
+  <table id="tAd"></table>
+  <h2>규칙 · 데이터</h2>
+  <ul>
+    <li>새로 나온 것: 공지 날짜(없으면 운영 반영일 · 모르면 커밋 날짜 + 「날짜 임시」) 뒤 30일 · PC 4 · 폰 2 · 누르면 그 기능 · 같은 묶음 한 칸 · gated(거래) 숨김 — C2 내 보스 D안과 같은 규칙.</li>
+    <li>개인화 띠(C): C2 포틀릿 「메인 · MY 연결」 그대로 — 한 구역 · 요약 1칸 · 편집은 MY · 상자 수 PC 4 / 1024 3 / 768 2 / 375 한 열 · 띠 안 광고 0 · 원천 = 지금 「오늘」 모델(_hmTodayModel) · 추가 읽기 0 · 비로그인 = 로그인 안내 + 내 보스(이 브라우저).</li>
+    <li>프레임 × 메인(12-10): 메인 화면에서는 메인 2.0 광고 규칙이 이긴다 — 프레임 A · C 의 띠(B1) · 레일(R1), B 의 옆 메뉴 광고(L1) · 끝(C1), 폰 칸(M1)을 메인에서는 0 으로 두고 H1 하나(첫 화면 밖)만 · 프레임 B 옆 메뉴 상자는 남김 · 앵커는 하나(vslot) · 정산시트 · 강화 시뮬은 같은 프레임 규칙 그대로(A = 레일 · B = 옆 메뉴 칸 · C = 0 · F04 본문 안 0).</li>
+    <li>실시간 검색어 3줄 미만이면 칸 숨김(C6) · 「실시간 인기」 이름 안 씀 · 바로가기 「아이템 거래소」 · 시세 · Desktop · 공대 2.0 · 후원 0.</li>
+    <li>고확 줄 · 개인 기록은 가짜 환경 「예시」(닉 · 말 · 횟수 실측 아님). 아이템 트렌드 = item-pop.json 실제 값. 이용 수치는 이용통계_20261210(사용자 제공 28일)만.</li>
+  </ul>
+</div>
+<script>
+(function(){
+  const AX = [
+    ['home', '메인', [['ASIS','지금'],['IMP','현행 개선'],['A','A 검색 포털'],['B','B 서비스 센터'],['C','C 포털+개인화'],['E','E 작업 우선(독자안)']]],
+    ['hs', '머리 검색', [['0','없음(지금)'],['1','모든 화면']]],
+    ['frame', '프레임', [['ASIS','지금'],['A','A 포털'],['B','B ERP(옆 메뉴)'],['C','C 유형별']]],
+    ['nav', '메뉴', [['ASIS','지금'],['D','D(+R1 고정 둘)']]],
+    ['screen', '화면', [['dashboard','메인'],['settlement','정산시트'],['items','강화 시뮬']]],
+    ['pst', '내 것 상자(C)', [['ok','정상'],['loading','불러오는 중'],['error','실패']]],
+    ['w', '폭', [['1920','1920'],['1440','1440'],['1280','1280'],['1024','1024'],['769','769'],['768','768'],['375','375']]],
+    ['guest', '로그인', [['0','로그인'],['1','비로그인']]],
+    ['theme', '테마', [['light','라이트'],['dark','다크']]],
+    ['ad', '광고', [['filled','정상'],['loading','로딩'],['empty','미수신'],['blocked','차단']]],
+    ['collapse', '차단 빈칸', [['0','남김(지금)'],['1','접기']]],
+    ['anchor', '폰 앵커', [['1','켜짐(운영)'],['0','꺼짐']]],
+  ];
+  const st = Object.assign({ home:'C', hs:'0', frame:'ASIS', nav:'ASIS', pst:'ok', screen:'dashboard', w:'1440', guest:'0', theme:'light', ad:'filled', collapse:'0', anchor:'1' }, Object.fromEntries(new URLSearchParams(location.search)));
+  const bar = document.getElementById('bar'), fr = document.getElementById('fr'), ifr = document.getElementById('if'), note = document.getElementById('note');
+  function drawBar(){
+    bar.querySelectorAll('.rv-ax').forEach(n => n.remove());
+    for (const [k, label, opts] of AX){
+      const d = document.createElement('div'); d.className = 'rv-ax';
+      d.innerHTML = label + ' ' + opts.map(([v, n]) => `<button class="btn btn-sm ${st[k] === v ? 'btn-primary' : 'btn-outline'}" data-k="${k}" data-v="${v}">${n}</button>`).join('');
+      bar.appendChild(d);
+    }
+  }
+  bar.addEventListener('click', e => { const b = e.target.closest('button[data-k]'); if (!b) return; st[b.dataset.k] = b.dataset.v; history.replaceState(null, '', '?' + new URLSearchParams(st)); draw(); });
+  function src(){
+    const p = new URLSearchParams({ home: st.home, hs: st.hs, frame: st.frame, nav: st.nav, ad: st.ad, theme: st.theme, collapse: st.collapse, anchor: st.anchor, pst: st.pst });
+    if (st.guest === '1') p.set('guest', '1');
+    return '/maplelog-ux-architecture/_dev/mockups/c3_review/app.html?' + p + (st.screen === 'dashboard' ? '' : '#' + st.screen);
+  }
+  function fit(){
+    const w = +st.w, h = w <= 768 ? 812 : 900, avail = document.querySelector('.rv-stage').clientWidth - 32, s = Math.min(1, avail / w);
+    ifr.style.width = w + 'px'; ifr.style.height = h + 'px';
+    fr.style.width = w + 'px'; fr.style.height = h + 'px'; fr.style.transform = 'scale(' + s + ')';
+    fr.parentElement.style.height = (h * s + 48) + 'px';
+    note.textContent = '폭 ' + w + 'px · ' + (s < 1 ? Math.round(s * 100) + '% 축소 보기' : '실제 크기') + ' · 안쪽 = 진짜 앱(가짜 데이터 · 고확 · 개인 기록 「예시」 · 광고 = 가상 슬롯 · 광고 요청 0) · 안 안에서 스크롤하면 H1 · 공지까지 보입니다';
+  }
+  const VARS = [
+    ['ASIS', '지금 운영', '검색 → 바로가기 8 → 실시간 고확 · 검색어 · 트렌드 → 오늘(로그인) → 공지 → 디스코드 → H1', '기준'],
+    ['IMP', '현행 개선', '지금 배치 그대로 + 검색 아래 주요 작업 셋(강화 시뮬 · 아이템 DB · 정산시트) · 바로가기에서 겹치는 둘 뺌 · 새로 나온 것(타일 아래) · 검색어 3줄 규칙 · 이름 정정', '바꾸는 양 가장 적음'],
+    ['A', 'A 검색 중심 게임 포털', '검색 → 주요 작업 셋 → 서비스 글자 링크(대메뉴 자동 · 로그인은 내 보스 · 내 공대 · 내 정산내역 링크) → 실시간 고확 · 트렌드 → H1 → 새로 나온 것 · 공지', 'OP.GG 원리 · 개인 블록 없음'],
+    ['B', 'B 서비스 센터 중심', '작은 검색 → 주력 두 카드(강화 시뮬 · 아이템 / 정산시트 · 하위 기능 링크) → 다른 서비스 카드 다섯(ia.json) → 새로 나온 것 → 공지 → H1', '고확 줄 없음 · 처음 온 사람에게 쉬움'],
+    ['C', 'C 포털 + 개인화', '검색 → 주요 작업 셋 → 바로가기 → 내 것 띠(포틀릿 요약 4 · 비로그인 = 로그인 안내 + 내 보스) → 새로 나온 것 → 실시간 고확 · 트렌드 → H1 → 공지', 'R4 그대로 · 정착 축이 메인에'],
+    ['E', 'E 작업 우선(독자안)', '검색 → 주요 작업 셋 → (로그인) 한 줄 요약 칩(내 보스 · 내 공대 · 받을 몫 → 한 번에 그 화면) → 서비스 글자 링크 → 새로 나온 것 → 실시간 고확 · 트렌드 → H1 → 공지', '메인이 입구가 아니라는 통계에 맞춰 가장 짧게 · 상자 대신 칩']
+  ];
+  document.getElementById('tVar').innerHTML = '<tr><th>안</th><th>위에서부터</th><th>한 줄</th></tr>' + VARS.map(v => `<tr><td class="n"><b>${v[1]}</b></td><td>${v[2]}</td><td>${v[3]}</td></tr>`).join('');
+  // 클릭 수 — [강화 시뮬 열기, 아이템 상세, 정산시트 새로, 타이머(혼테일), 내 보스]
+  const T = ['강화 시뮬 열기', '아이템 상세', '정산시트 새로', '타이머', '내 보스'];
+  const CLK = [
+    ['메인에서 · 지금', ['1', '입력+1', '2', '1', '2']],
+    ['메인에서 · 현행 개선', ['1', '입력+1 · 또는 2', '2', '1', '2']],
+    ['메인에서 · A', ['1', '입력+1 · 또는 2', '2', '1', '1(로그인) · 2']],
+    ['메인에서 · B', ['1', '입력+1 · 또는 2', '2', '1', '1']],
+    ['메인에서 · C', ['1', '입력+1 · 또는 2', '2', '1', '1']],
+    ['메인에서 · E', ['1', '입력+1 · 또는 2', '2', '1', '1(로그인) · 2']],
+    ['다른 화면에서 · 메뉴 지금', ['1', '1+입력+1', '2', '1', '2']],
+    ['다른 화면에서 · 메뉴 D(R1 고정 둘)', ['1', '1+입력+1', '2', '2(타이머 ▾ → 혼테일)', '2']],
+    ['다른 화면에서 · 머리 검색 있음', ['1', '입력+1', '2', '입력+1 · 또는 메뉴', '입력+1 · 또는 메뉴']]
+  ];
+  document.getElementById('tClk').innerHTML = '<tr><th></th>' + T.map(t => `<th>${t}</th>`).join('') + '</tr>' + CLK.map(r => `<tr><td><b>${r[0]}</b></td>${r[1].map(x => `<td class="n">${x}</td>`).join('')}</tr>`).join('');
+  // 광고 비교 — 캡처 도구가 잰 값(1440 로그인 · 375 로그인 기준 H1 위치 · 문서 높이)
+  document.getElementById('tAd').innerHTML = '<tr><th>안</th><th>수동 광고</th><th>H1 앞 블록</th><th>H1 위치 y(1440 로그인 · 비로그인 / 375 로그인 · 비로그인)</th><th>H1 첫 화면 밖</th><th>차단 빈칸</th><th>앵커 겹침</th><th>폰 밑 고정 합계</th><th>본문 최대 폭</th></tr>'
+    + [['지금', '검색 · 바로가기 · 고확 · 오늘 · 공지 · 디스코드', '1633 · 1487 / 2035 · 1901'], ['현행 개선', '검색 · 주요 작업 · 바로가기 · 새로 나온 것 · 고확 · 오늘 · 공지 · 디스코드', '1862 · 1716 / 2187 · 2053'], ['A', '검색 · 주요 작업 · 글자 링크 · 고확', '1125 · 1125 / 1363 · 1333'],
+       ['B', '검색 · 주력 카드 · 다른 서비스 · 새로 나온 것 · 공지', '1401 · 1401 / 1954 · 1954'], ['C', '검색 · 주요 작업 · 바로가기 · 내 것 · 새로 나온 것 · 고확', '1507 · 1490 / 2229 · 1973'], ['E', '검색 · 주요 작업 · 요약 칩 · 글자 링크 · 새로 나온 것 · 고확', '1319 · 1268 / 1640 · 1552']]
+      .map(r => `<tr><td><b>${r[0]}</b></td><td class="n">H1 1</td><td>${r[1]}</td><td class="n">${r[2]}</td><td class="n">예(1440 · 375 × 로그인 · 비로그인 × 라이트 · 다크 잼 · 폰 차단 · 앵커 꺼짐 포함)</td><td class="n">남김 122/132 · 접기 0</td><td class="n">0</td><td class="n">앵커 132</td><td class="n">지금과 같음</td></tr>`).join('');
+  function draw(){ drawBar(); document.documentElement.dataset.theme = st.theme; fit(); const u = src(); if (ifr.dataset.u !== u){ ifr.dataset.u = u; ifr.src = u; } }
+  addEventListener('resize', fit);
+  draw();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MY — 포틀릿 적용 예 (C3)</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-gov-dynamic-subset.min.css">
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<link rel="stylesheet" href="../../../css/styles.css">
+<link rel="stylesheet" href="../timer_v2_20261210/proto.css">
+<!--
+  [2026-12-10 · Claude 3 · 목업만 · 운영 반영 0] C2 공통 포틀릿 규격(_dev/정찰/포틀릿규격_20261210.md)의 MY 적용 예 한 장.
+  열기: node _dev/mockups/ux_review/serve.js → http://127.0.0.1:8790/_dev/mockups/my_portlet_20261210/?edit=0|1&t=light|dark&ad=1|0&pst=ok|loading|error&empty=0|1&g=0|1
+  규격 그대로: 머리 44 · 손잡이 · ↑↓ · 1칸/2칸 · 빼기(확인창 · 되돌리기 — 상자 빼기 ≠ 데이터 지우기) · 빈 상태 · 추가 판 · 칸 최소 320 · ≤700 한 열 · 밑 고정 = var(--lz-anchor-h).
+  MY 몫: 상자 종류(대표 캐릭터 = P1 캐릭터 고르기 자리 · 캐릭터 목록 · 신청 현황 · 디스코드 알림) + 「메인에도」(메인 띠 = MY 와 같은 구성 · 4개까지 · C2 「메인 · MY 연결」).
+  구성 저장 = 이 브라우저(localStorage 'px-my-portlets-v1' · 데이터 변경 0) — 사용자 문서 칸 안은 별도 제안. 캐릭터 · 보스 · 공대 · 정산 값은 모두 「예시」.
+-->
+<style>
+  .my-rep{ display:flex; gap:var(--space-12); align-items:center; padding:var(--space-12); }
+  .my-rep img{ width:56px; height:56px; object-fit:contain; flex:none; }
+  .my-rep b{ font-size:var(--text-md); }
+  .my-rep small{ display:block; color:var(--text-sub); font-size:var(--text-xs); }
+  .my-bar{ height:6px; border-radius:var(--radius-pill); background:var(--surface-alt); margin-top:var(--space-6); overflow:hidden; }
+  .my-bar i{ display:block; height:100%; background:var(--accent); }
+  .my-pick{ display:flex; flex-wrap:wrap; gap:var(--space-6); padding:0 var(--space-12) var(--space-12); }
+  .my-row{ display:flex; align-items:center; gap:var(--space-10); padding:var(--space-8) var(--space-12); border-bottom:1px solid var(--row-line); font-size:var(--text-sm); min-height:44px; box-sizing:border-box; }
+  .my-row:last-child{ border-bottom:none; }
+  .my-row img{ width:28px; height:28px; object-fit:contain; }
+  .my-row .nm{ flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .my-row .t{ color:var(--text-sub); font-size:var(--text-xs); white-space:nowrap; }
+  .my-row .on{ color:var(--color-success); font-weight:600; }
+  .my-sk{ height:14px; border-radius:var(--radius-sm); background:var(--surface-alt); margin:var(--space-10) var(--space-12); }
+  .my-sk + .my-sk{ width:64%; } .my-sk + .my-sk + .my-sk{ width:40%; }
+  .my-pin{ color:var(--text-sub); }
+  .px-line .material-icons{ font-size:16px; vertical-align:-3px; }
+  .my-pin.is-on{ color:var(--accent); }
+  .px-plt.is-edit .px-plt-h{ gap:var(--space-4); }
+  .px-plt.is-edit .px-plt-h .btn{ padding:0 var(--space-6); min-width:28px; white-space:nowrap; flex:none; }
+  .px-plt.is-edit .px-plt-h h3{ min-width:48px; }
+  @media (max-width:700px){ .px-plt-h [data-act="size"]{ display:none; } }   /* 한 열 — 1칸/2칸 뜻 없음 */
+  .my-ic::before{ content:attr(data-ic); }
+  .my-main{ font-size:var(--text-xs); color:var(--text-sub); }
+</style>
+</head>
+<body>
+<div class="px-bar" role="toolbar" aria-label="목업 조작">
+  <b class="px-ttl">MY · 포틀릿 적용 예</b>
+  <div class="gr-sw" role="group" aria-label="로그인"><button type="button" data-g="0">로그인</button><button type="button" data-g="1">비로그인</button></div>
+  <div class="gr-sw" role="group" aria-label="상자 상태"><button type="button" data-pst="ok">정상</button><button type="button" data-pst="loading">불러오는 중</button><button type="button" data-pst="error">실패</button><button type="button" data-pst="empty">빈 상태</button></div>
+  <div class="gr-sw" role="group" aria-label="테마"><button type="button" data-t="light">라이트</button><button type="button" data-t="dark">다크</button></div>
+  <div class="gr-sw" role="group" aria-label="모바일 앵커 광고"><button type="button" data-ad="1">앵커 ON</button><button type="button" data-ad="0">OFF</button></div>
+  <button type="button" class="btn btn-text btn-sm" data-act="resetcfg">구성 처음으로</button>
+  <a class="btn-link" href="/maplelog-ux-architecture/_dev/mockups/c3_review/main.html?home=C">메인 C안(띠) →</a>
+</div>
+<main class="px-page" id="plPage"></main>
+<div class="px-anchor" aria-label="모바일 앵커 광고 자리(가짜)">광고 · 모바일 앵커(가짜 자리)</div>
+<div class="modal-overlay" id="plConfirm" role="dialog" aria-modal="true" aria-labelledby="plCfT"><div class="modal" style="max-width:420px;">
+  <h2 id="plCfT" style="margin-bottom:12px;">이 상자를 화면에서 뺄까요?</h2>
+  <p id="plCfBody" class="px-sub" style="margin:0 0 16px;line-height:1.6;"></p>
+  <div class="modal-actions"><button type="button" class="btn btn-outline" data-act="cfno">취소</button><button type="button" class="btn btn-primary" data-act="cfyes">화면에서 빼기</button></div></div></div>
+<script src="my_portlet.js"></script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+{
+ "notices": [
+  {
+   "anchor": "n-20261128",
+   "type": "news",
+   "title": "네오도쿄 업데이트!",
+   "date": "2026-11-28",
+   "big": "32종",
+   "line": "강화 시뮬에 네오도쿄 아이템 32종 추가",
+   "img": "/updates/img/n-20261128.png",
+   "link": "/guide/enhance.html",
+   "page": "/updates/n-20261128.html"
+  },
+  {
+   "anchor": "n-20261113",
+   "type": "update",
+   "title": "자리 거래 및 아이템 거래소를 열어 봅니다",
+   "date": "2026-11-13"
+  },
+  {
+   "anchor": "n-20261105",
+   "type": "update",
+   "title": "정산시트 모바일 화면 정리 · 내 보스에 말레이시아 · 두꺼비 영주 추가",
+   "date": "2026-11-05"
+  },
+  {
+   "anchor": "n-20261102",
+   "type": "update",
+   "title": "메이플랜드 3주년 — 강화 시뮬 65% · 메이플 무기 70% 추가",
+   "date": "2026-11-02"
+  },
+  {
+   "anchor": "n-20261020",
+   "type": "news",
+   "title": "완작 확률 2.8% — 60% 주문서 7장, 다 붙을 확률",
+   "date": "2026-10-20",
+   "big": "2.8%",
+   "line": "60% 7장을 다 바르면 4번 성공(공+8)이 29%로 가장 흔하고, 완작 하나에 평균 36개를 갈아야 합니다",
+   "img": "/updates/img/n-20261020.png",
+   "link": "/guide/odds.html",
+   "page": "/updates/n-20261020.html"
+  }
+ ]
+}

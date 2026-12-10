@@ -1,0 +1,73 @@
+{
+  "_meta": {
+    "source": "https://maplestory.io/api/wz/GMS/64/Item/Consume/{0NNN}.img/{8자리 zero-pad}/spec/time · 수집 2026-09-02",
+    "note": "name 은 지시서 표기(= 메이플랜드에서 부르는 이름), 변형은 괄호로 쓴다 — timer_skills.json 과 같은 관례다. ★ 원천의 spec/time 은 【밀리초】다(스킬의 level/{max}/time 은 초라 단위가 다르다). durationSec 는 그 값을 1000 으로 나눈 것. 「(+알케)」는 별도 아이템이 아니라 같은 itemCode 에 알케미스트(4110000 lv20 의 x=150)를 곱한 값이다. ★ 「1시간」·「30분」·「경험치 쿠폰 15분」·「경험치 쿠폰 30분」의 durationSec 는 【운영자 확정값】이라 원천의 spec/time 과 다를 수 있다 — 원천에서 받지 않고 확정값을 그대로 쓴다. 확정 시점(2026-09-02) 대조로는 경험치 쿠폰 둘이 원천과 같았고, 「1시간」·「30분」의 itemCode 1012098 은 장비(얼굴장식)라 spec/time 자체가 없어 대조할 것이 없다. ★ 아틀리에 표기 「한타임」·「반타임」은 은어라 시간 표기 「1시간」·「30분」으로 바꿨다. 「30분」과 「경험치 쿠폰 30분」은 값이 같지만 아이콘이 달라 두 줄로 둔다. ★ 아틀리에 표기 「밥주세요」는 펫 먹이다 — 원천 한글명은 「펫의 먹이」(2120000)인데 지시서 표기 「펫 먹이」로 넣었다. 이것은 spec 에 time 이 없고 inc=30(포만감)뿐이라 durationSec 는 null 이다. null 인 것은 원천에서 못 찾은 것 — 추측해 채우지 않았다. 자세한 것은 _dev/인계/소비아이템_20260902.md. 아이콘은 모으지 않는다 — js/app.js 의 _itemIconURL 이 itemCode 로 처리한다(GMS/255)."
+  },
+  "items": [
+    {
+      "name": "뿌리기(꽃)",
+      "itemCode": 2022183,
+      "durationSec": 900
+    },
+    {
+      "name": "뿌리기(붕어빵)",
+      "itemCode": 2022265,
+      "durationSec": 900
+    },
+    {
+      "name": "속도 알약",
+      "itemCode": 2002010,
+      "durationSec": 600
+    },
+    {
+      "name": "전사의 비약",
+      "itemCode": 2002017,
+      "durationSec": 480
+    },
+    {
+      "name": "사이다",
+      "itemCode": 2022002,
+      "durationSec": 180
+    },
+    {
+      "name": "전사의 비약(+알케)",
+      "itemCode": 2002017,
+      "durationSec": 720
+    },
+    {
+      "name": "사이다(+알케)",
+      "itemCode": 2022002,
+      "durationSec": 270
+    },
+    {
+      "name": "펫 먹이",
+      "itemCode": 2120000,
+      "durationSec": null
+    },
+    {
+      "name": "아이템 증발",
+      "itemCode": null,
+      "durationSec": null
+    },
+    {
+      "name": "1시간",
+      "itemCode": 1012098,
+      "durationSec": 3600
+    },
+    {
+      "name": "30분",
+      "itemCode": 1012098,
+      "durationSec": 1800
+    },
+    {
+      "name": "경험치 쿠폰 15분",
+      "itemCode": 2450115,
+      "durationSec": 900
+    },
+    {
+      "name": "경험치 쿠폰 30분",
+      "itemCode": 2450064,
+      "durationSec": 1800
+    }
+  ]
+}

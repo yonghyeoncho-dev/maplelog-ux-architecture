@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ad Layout Lab — 화면</title>
+<!-- 실제 운영 CSS(.lz-ad 여백 · 띠 ins.lz-ad-band 단계 크기 · 토큰) 그대로. 광고 스크립트 0 · 가짜 내용 -->
+<link rel="stylesheet" href="../../../../css/styles.css">
+<style>
+  /* 실험실 전용 — 색은 :root 토큰만 */
+  html,body{margin:0;background:var(--bg);color:var(--text)}
+  .lab-hdr{position:sticky;top:0;z-index:41;height:var(--header-h,60px);background:var(--card-bg);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 var(--space-24);font-weight:700;font-size:var(--text-md)}
+  .lab-nav{height:52px;background:var(--card-bg);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:var(--space-24);padding:0 var(--space-24);font-size:var(--text-sm);color:var(--text-sub);overflow:hidden;white-space:nowrap}
+  .lab-main{box-sizing:border-box;margin:0 auto;padding:var(--space-24)}
+  @media (max-width:768px){ .lab-main{padding:var(--space-16)} .lab-hdr,.lab-nav{padding:0 var(--space-16)} }
+  .lab-card{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius);padding:var(--space-16);margin:0 0 var(--space-16);box-sizing:border-box}
+  .lab-card h2{margin:0 0 var(--space-8);font-size:var(--text-md)}
+  .lab-line{height:12px;border-radius:6px;background:var(--surface-alt);margin:10px 0}
+  .lab-row{display:flex;gap:var(--space-12);align-items:center;padding:10px 0;border-top:1px solid var(--row-line)}
+  .lab-row:first-of-type{border-top:0}
+  .lab-row i{display:block;width:32px;height:32px;border-radius:6px;background:var(--surface-alt);flex:none}
+  .lab-row b{flex:1;height:12px;border-radius:6px;background:var(--surface-alt)}
+  .lab-row s{width:72px;height:12px;border-radius:6px;background:var(--surface-alt)}
+  .lab-tiles{display:grid;grid-template-columns:repeat(8,1fr);gap:var(--space-12)}
+  @media (max-width:768px){ .lab-tiles{grid-template-columns:repeat(4,1fr)} }
+  .lab-tiles i{display:block;aspect-ratio:1;border-radius:var(--radius);background:var(--surface-alt)}
+  .lab-foot{border-top:1px solid var(--border);padding:var(--space-24);text-align:center;color:var(--text-sub);font-size:var(--text-xs)}
+  .lab-mark{font-size:var(--text-2xs);color:var(--text-sub);margin:0 0 4px}
+  /* 가상 슬롯(규격 _dev/정찰/광고아키텍처_20261210.md §5-1) — 상자는 운영 .lz-ad 그대로, 안만 실험실이 그린다 */
+  .lz-ad .lab-ad-label{font-size:var(--text-2xs);color:var(--text-sub);text-align:left;line-height:18px;height:18px}
+  .lz-ad .lab-ins{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;vertical-align:top;border-radius:var(--radius);font-size:var(--text-xs);color:var(--text-sub);text-decoration:none}
+  .lz-ad[data-lz-ad-state="filled"] .lab-ins{border:1px dashed var(--text-sub)}
+  .lz-ad[data-lz-ad-state="loading"] .lab-ins{background:var(--surface-alt)}
+  .lz-ad .lab-inline{display:flex;width:100%}
+  .lz-ad ins.lz-ad-band.lab-ins{display:inline-flex}   /* 운영 .lz-ad ins.lz-ad-band 의 inline-block 위에 — 글자 가운데 */
+  .lz-ad .lab-bandwrap{display:inline-block;vertical-align:top;text-align:left}   /* 라벨이 띠 왼쪽 위에 오게 */
+  .lz-ad .lab-bandwrap > ins{display:flex}
+  /* 밑 고정 부품 · 앵커 흉내 */
+  .lab-fix{position:fixed;z-index:60;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font-size:var(--text-xs);font-weight:600;border-radius:var(--radius)}
+  .lab-bar{left:0;right:0;height:56px;border-radius:0;background:var(--card-bg);border-top:1px solid var(--border);color:var(--text)}
+  .lab-toast{height:40px;padding:0 var(--space-16);background:var(--text);color:var(--bg);transform:translateX(-50%)}
+  .lab-tbtn{right:var(--space-16);height:48px;padding:0 var(--space-16);background:var(--accent);color:var(--card-bg)}
+  .lab-anchor{position:fixed;left:0;right:0;bottom:0;height:124px;z-index:100000;box-sizing:border-box;background:var(--surface-alt);border-top:2px dashed var(--color-danger);display:flex;align-items:center;justify-content:center;color:var(--text-sub);font-size:var(--text-xs)}
+  .lab-over{outline:2px solid var(--color-danger);outline-offset:-2px}
+</style>
+</head>
+<body>
+<div class="lab-hdr">로그지지 <span style="font-weight:400;color:var(--text-sub);margin-left:12px;font-size:var(--text-xs)">Ad Layout Lab · 가짜 화면</span></div>
+<div class="lab-nav">강화 시뮬 · 정산시트 · 아이템 거래소 · 자리 거래 · 고확 다시보기 · 타이머 · 공대</div>
+<main id="labMain" class="lab-main"></main>
+<div class="lab-foot">푸터 · 이용약관 · 개인정보처리방침</div>
+<div id="labFixed"></div>
+<script>
+(function(){
+  const $ = s => document.querySelector(s);
+  const card = (title, body) => '<section class="lab-card"><h2>' + title + '</h2>' + body + '</section>';
+  const lines = n => Array.from({length:n}, () => '<div class="lab-line"></div>').join('');
+  const rows = n => Array.from({length:n}, () => '<div class="lab-row"><i></i><b></b><s></s></div>').join('');
+  const slot = (id, kind) => '<div class="lz-ad" data-lz-ad="' + id + '" data-kind="' + kind + '"></div>';
+  // 화면 = 운영 자리 순서 그대로(정찰 §1). 본문 폭: 홈 1040 · 아이템 · 정산/타이머 1152
+  //   정산/타이머 = 수동 자리는 맨 아래 F1 하나(위 여백 112) + 밑 고정 부품(정산 밑 막대 · 토스트 · 타이머 2.0 하단 단추 자리)
+  const SCREENS = {
+    home:   { max:1040, parts:false, html: () => card('통합검색', lines(2)) + '<section class="lab-card"><div class="lab-tiles">' + '<i></i>'.repeat(8) + '</div></section>'
+             + card('실시간 고확', rows(6)) + card('실시간 검색어', rows(5)) + card('오늘', lines(4)) + slot('H1','band') + card('아이템 트렌드', rows(6)) },
+    items:  { max:1152, parts:false, html: () => card('강화 시뮬', lines(2)) + slot('I1','band') + card('검색 · 필터', lines(3)) + card('아이템 목록', rows(24)) + slot('I3','inline') + slot('F1','band') },
+    settle: { max:1152, parts:true, html: () => card('정산시트 · 분배', rows(10)) + card('내 보스 타이머', rows(8)) + slot('F1','band') }
+  };
+  let cfg = {};
+  const narrow = () => innerWidth <= 768;
+
+  function fill(box, st){
+    const kind = box.dataset.kind, id = box.dataset.lzAd;
+    box.dataset.lzAdState = st; box.innerHTML = '';
+    // 접힘: 빈 슬롯(unfilled = 운영도 숨김) · 차단 + 「차단 빈칸 접기」
+    if(st === 'empty' || (st === 'blocked' && cfg.collapse)) return;
+    const label = cfg.label ? '<div class="lab-ad-label">광고</div>' : '';
+    if(kind === 'band'){
+      const wrap = document.createElement('div'); wrap.className = 'lab-bandwrap'; wrap.innerHTML = label; box.appendChild(wrap);
+      const ins = document.createElement('ins'); ins.className = 'lz-ad-band lab-ins'; wrap.appendChild(ins);
+      if(st === 'filled'){ const r = ins.getBoundingClientRect(); ins.textContent = '광고 · ' + id + ' · ' + Math.round(r.width) + '×' + Math.round(r.height); }
+      return;   // 로딩 · 차단 = 운영처럼 띠 크기 그대로(차단은 빈칸)
+    }
+    // 본문 inline — 정상 = 광고 높이(넓은 칸 280 · 폰 250) · 로딩 = 예약 켬이면 같은 높이 · 끔이면 0(운영) · 차단 = 0(운영 · 여백만 남음)
+    if(label) box.insertAdjacentHTML('beforeend', label);
+    const H = narrow() ? 250 : 280;
+    const h = st === 'filled' ? H : (st === 'loading' && cfg.reserve ? H : 0);
+    const d = document.createElement('div'); d.className = 'lab-ins lab-inline'; d.style.height = h + 'px';
+    if(st === 'filled') d.textContent = '광고 · ' + id + ' · 본문 반응형 · 높이 ' + H;
+    box.appendChild(d);
+  }
+  function outerH(el){ const cs = getComputedStyle(el); if(cs.display === 'none') return 0; return Math.round(el.getBoundingClientRect().height + parseFloat(cs.marginTop) + parseFloat(cs.marginBottom)); }
+  function stateOf(box){ return box.dataset.kind === 'band' ? cfg.band : cfg.inline; }
+
+  function fixed(withParts){
+    const host = $('#labFixed'); host.innerHTML = '';
+    document.documentElement.style.setProperty('--lz-anchor-h', cfg.anchor ? '132px' : '0px');   // 운영 _lzAnchorWatch = 앵커 높이 + 8
+    if(cfg.anchor) host.insertAdjacentHTML('beforeend', '<div class="lab-anchor" id="labAnchor">앵커 광고 흉내(구글 자동 · ON 유지 확정 · 사이트 층보다 위 · 폰 ≈124)</div>');
+    if(!withParts) return;   // 밑 고정 부품은 정산/타이머 화면에만(운영도 그 화면에만 있다)
+    host.insertAdjacentHTML('beforeend',
+      '<div class="lab-fix lab-bar" data-part="정산 밑 막대(변수 씀)" style="bottom:var(--lz-anchor-h,0px)">정산 밑 막대 · 분배 완료 · 확정하고 보내기</div>'
+      + '<div class="lab-fix lab-toast" data-part="토스트 showToast(변수 씀)" style="left:50%;bottom:calc(80px + var(--lz-anchor-h,0px))">토스트(showToast)</div>'
+      + '<div class="lab-fix lab-tbtn" data-part="타이머 2.0 하단 단추 자리' + (cfg.timerVar ? '(규격 · 변수 씀)' : '(가정 · 미래 단추가 변수 안 씀)') + '" style="bottom:' + (cfg.timerVar ? 'calc(72px + var(--lz-anchor-h,0px))' : '72px') + '">타이머 2.0 하단 단추</div>');
+  }
+
+  function measure(){
+    const boxes = [...document.querySelectorAll('.lz-ad[data-lz-ad]')];
+    // 로딩 높이(같은 설정에서 광고가 오기 전) → 최종 높이 = 광고가 온 뒤. 차이 = 늦게 들어올 때 아래 콘텐츠가 밀리는 양
+    boxes.forEach(b => fill(b, 'loading'));
+    const load = boxes.map(outerH);
+    boxes.forEach(b => fill(b, stateOf(b)));
+    const fold = innerHeight;
+    const slots = boxes.map((b, i) => {
+      const top = Math.round(b.getBoundingClientRect().top + scrollY), fin = outerH(b);
+      return { id: b.dataset.lzAd, kind: b.dataset.kind, state: stateOf(b), top, load: load[i], fin, delta: fin - load[i], first: top < fold };
+    });
+    const anchor = $('#labAnchor'), aTop = anchor ? anchor.getBoundingClientRect().top : Infinity;
+    const parts = [...document.querySelectorAll('[data-part]')].map(p => {
+      const r = p.getBoundingClientRect(), ov = Math.max(0, Math.round(Math.min(r.bottom, innerHeight) - Math.max(r.top, aTop)));
+      p.classList.toggle('lab-over', ov > 0);
+      return { name: p.dataset.part, bottom: Math.round(innerHeight - r.bottom), overlap: ov };
+    });
+    return { w: innerWidth, h: innerHeight, docH: document.documentElement.scrollHeight, overflow: document.documentElement.scrollWidth > innerWidth,
+             foldShift: slots.filter(s => s.first).reduce((a, s) => a + Math.max(0, s.delta), 0), adTotal: slots.reduce((a, s) => a + s.fin, 0), slots, parts };
+  }
+
+  window.lab = {
+    apply(c){
+      cfg = c; document.documentElement.dataset.theme = c.theme || 'light';
+      const S = SCREENS[c.screen] || SCREENS.home, m = $('#labMain');
+      m.style.maxWidth = (S.max + 48) + 'px';   // 본문 폭 + 좌우 여백 24×2(운영 .main 과 같음)
+      m.className = 'lab-main'; m.innerHTML = S.html();
+      fixed(S.parts);
+      return measure();
+    }
+  };
+})();
+</script>
+</body>
+</html>

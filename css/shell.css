@@ -1,0 +1,166 @@
+/* ═══════════════════════════════════════════════════════════════
+   로그지지 정적 페이지 공유 셸 (guide/*.html, about/privacy/contact)
+   - 토큰 값은 css/styles.css와 동일하게 유지할 것 (수정 시 양쪽 동기화)
+   - 헤더/푸터 마크업은 shell.js가 주입. 이 파일은 셸 스타일 + 타이포 정규화만.
+   - 이 링크는 반드시 각 페이지의 인라인 <style> '뒤'에 와야 함
+     (같은 특이도 셀렉터를 로드 순서로 이겨서 타이포를 정규화하는 구조)
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── 1. KRDS 토큰 (styles.css 발췌 — semantic만, primitive 생략)
+       [20260830] 예외: 간격 primitive 4개와 --text-2xs 는 §5 카드 규칙을 styles.css 에서
+       verbatim 으로 옮기기 위해 들여왔다. 값은 styles.css:96~102·67 과 같다 ── */
+:root{
+  --bg:#f8f9fa; --card-bg:#ffffff; --surface:#f9fafb; --surface-alt:#f3f4f6;
+  --border:#dee2e6; --text:#212529; --text-sub:#6c757d;
+  --accent:#256ef4; --accent-light:#ecf2fe;
+  --radius:8px; --radius-lg:12px; --radius-pill:999px;
+  --sidebar-bg:#ffffff; --sidebar-hover:#f3f4f6;
+  --text-xs:13px; --text-sm:14px; --text-base:15px; --text-md:16px;
+  --text-2xs:11px; --text-lg:19px; --text-xl:23px; --text-2xl:27px;
+  --space-4:4px; --space-6:6px; --space-8:8px; --space-10:10px; --space-12:12px; --space-16:16px; --space-24:24px;
+}
+[data-theme="dark"]{
+  --bg:#0f1117; --card-bg:#1a1d23; --surface:#1e2128; --surface-alt:#161920;
+  --border:#2d3139; --text:#e5e7eb; --text-sub:#9ca3af;
+  --sidebar-bg:#111318; --sidebar-hover:#1e2128;
+  --accent:#4c87f6; --accent-light:#1a3256;
+}
+
+/* ── 2. 셸 헤더 — styles.css 원본 규칙 verbatim 복사 (발명 금지, R1-30)
+       접두사만 body.topnav → .lz-static 치환. 각 규칙 옆 원본 행 번호.
+       마크업도 원본 클래스명(topnav-logo / topnav-logo-text / topnav-logo-tag /
+       theme-toggle / nav-item) 그대로 사용 — shell.js 참조. ── */
+.lz-static .lz-shell-row1{height:52px;background:var(--card-bg);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 24px;position:sticky;top:0;z-index:41;} /* .header 510 + topnav 2723·2727 */
+.lz-static .topnav-logo{display:flex;align-items:center;gap:8px;cursor:pointer;margin-right:6px;flex-shrink:0;text-decoration:none;} /* 2731 */
+.lz-static .topnav-logo img{width:26px;height:26px;border-radius:var(--radius);object-fit:cover;} /* 2732 */
+.lz-static .topnav-logo .topnav-logo-text{font-size:15px;font-weight:800;color:var(--text);display:inline-flex;align-items:center;gap:5px;white-space:nowrap;} /* 2733 */
+.lz-static .topnav-logo .topnav-logo-tag{display:inline-flex;align-items:center;justify-content:center;text-align:center;height:16px;padding:1px 7px 0;box-sizing:border-box;font-size:10px;font-weight:700;line-height:1;letter-spacing:.4px;border-radius:999px;background:var(--accent-light);color:var(--accent);flex:0 0 auto;position:relative;top:0;} /* 2735 */
+.lz-static .theme-toggle{width:36px;height:36px;border-radius:50%;border:1px solid var(--border);background:var(--card-bg);color:var(--text-sub);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .15s,color .15s;flex-shrink:0;} /* 272 */
+.lz-static .theme-toggle:hover{background:var(--accent-light);color:var(--accent);} /* 273 */
+.lz-static .theme-toggle .material-icons{font-size:20px;} /* 274(--icon-md) */
+.lz-static .lz-shell-tabs{display:flex;flex:none;flex-direction:row;align-items:stretch;justify-content:flex-start;gap:2px;height:52px;padding:0 max(16px, calc((100% - 1200px) / 2 + 24px));margin:0;background:var(--sidebar-bg);border-bottom:1px solid var(--border);overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;position:sticky;top:52px;z-index:40;scrollbar-width:none;-ms-overflow-style:none;} /* 2737 */
+.lz-static .lz-shell-tabs::-webkit-scrollbar{display:none;} /* 2738 대응 */
+.lz-static .lz-shell-tabs .nav-item{display:flex;flex-direction:row;align-items:center;height:52px;padding:0 13px;margin:0;border-radius:0;border-bottom:2px solid transparent;background:transparent;white-space:nowrap;gap:6px;font-size:15px;color:var(--text-sub);cursor:pointer;transition:background-color .15s, border-color .15s, color .15s;text-decoration:none;} /* 321 + 2749 */ /* [2026-10-01] transition all → 바뀌는 칠 속성만(포커스 링이 번지지 않게, 9/24 .btn 방식) */
+.lz-static .lz-shell-tabs .nav-item:hover{background:var(--sidebar-hover);} /* 2750 */
+:root:not([data-theme="dark"]) .lz-static .lz-shell-tabs .nav-item{color:#161618;} /* 301 */
+:root:not([data-theme="dark"]) .lz-static .lz-shell-tabs .nav-item:hover{color:#161618;} /* 302 */
+.lz-static .inquiry-btn{position:relative;width:36px;height:36px;border-radius:50%;border:1px solid var(--border);background:var(--card-bg);color:var(--text-sub);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .15s,color .15s;flex-shrink:0;text-decoration:none;} /* 276 (정적: 항상 표시, contact 링크) */
+.lz-static .inquiry-btn:hover{background:var(--accent-light);color:var(--accent);} /* 278 */
+.lz-static .inquiry-btn .material-icons{font-size:20px;} /* 279 */
+.lz-static .lz-shell-right{margin-left:auto;display:flex;align-items:center;gap:12px;} /* .header-right 512 대응 */
+.lz-static .lz-shell-right .theme-toggle{margin-left:0;}
+.lz-static .user-chip{display:flex;align-items:center;gap:8px;position:relative;padding:4px 8px;border-radius:var(--radius);text-decoration:none;} /* 521 */
+.lz-static .user-chip img{width:32px;height:32px;border-radius:50%;border:3px solid transparent;} /* 523 */
+.lz-static .user-chip .uname{font-size:var(--text-base);font-weight:600;color:var(--text);} /* 525 */
+@media (max-width:600px){.lz-static .user-chip .uname{display:none;}}
+
+@media (max-width:768px){
+  .lz-static .lz-shell-row1{height:48px;padding:0 12px;} /* 2761 · [2026-12-01] 52 → 48 */
+  .lz-static .lz-shell-tabs{height:44px;padding:0 var(--space-8);top:48px;} /* 2763 · [2026-12-01] 52 → 44 */
+  .lz-static .lz-shell-tabs .nav-item{height:44px;flex-shrink:0;padding:0 var(--space-10);font-size:14px;} /* 2764 */
+  .lz-static .topnav-logo .topnav-logo-text{font-size:14px;} /* 2767 */
+  .lz-static .topnav-logo{margin-right:2px;} /* 2768 */
+}
+@media (max-width:359px){
+  .lz-static .topnav-logo .topnav-logo-text{display:none;} /* 2772 */
+}
+
+/* ── 3. 통일 푸터 ── */
+.lz-shell-footer{border-top:1px solid var(--border);background:var(--card-bg);
+  padding:22px 20px 28px;text-align:center;margin-top:32px;}
+.lz-shell-flinks{display:flex;gap:16px 18px;justify-content:center;flex-wrap:wrap;margin-bottom:10px;}
+.lz-shell-flinks a{color:var(--text-sub);font-size:var(--text-xs);text-decoration:none;}
+.lz-shell-flinks a:hover{color:var(--text);text-decoration:underline;}
+.lz-shell-flinks a[aria-current="page"]{color:var(--text);font-weight:600;}
+.lz-shell-copy{color:var(--text-sub);font-size:12px;opacity:.8;}
+
+/* ── 4. 타이포 정규화 — 기준 = 정책 3종(about/privacy/contact) 인라인 스타일.
+       h1 27(text-2xl)/800 · 리드 15(text-base) · h2 16(text-md)/700+accent 좌측바
+       · h3 15/700 · 본문 15 · 표 14(text-sm) · 보조 13(text-xs)
+       가이드 5종의 대제목 체계(h2 23/h3 18/리드 18)를 이 기준으로 정렬 ── */
+body.lz-static{font-size:var(--text-base);font-family:'Roboto','Pretendard GOV',-apple-system,sans-serif;letter-spacing:-0.01em;
+  min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;} /* body 291 + sticky footer */
+body.lz-static .lz-shell-footer{margin-top:auto;} /* 콘텐츠 짧은 페이지(문의 등)에서 푸터 바닥 고정 */
+/* [20260830] 마지막 콘텐츠 블록과 푸터가 맞닿아 있었다 — 실측 5개 페이지 전부 0px.
+   위의 margin-top:auto 는 【짧은 페이지에서 바닥에 붙이는】 장치라 내용이 길면 0 이 된다.
+   그래서 여백은 푸터가 아니라 【푸터 바로 앞 블록】이 낸다 — auto 를 건드리지 않고 둘 다 얻는다.
+   :has() 로 잡는 이유는 페이지마다 그 블록이 main.wrap(가이드 15) / div.wrap(정책 4) 로 갈리기 때문이다.
+   값은 섹션 리듬과 같다(--space-16 ×4, ≤768 ×3). */
+body.lz-static > *:has(+ .lz-shell-footer){margin-bottom:calc(var(--space-16) * 4);}
+@media (max-width:768px){
+  body.lz-static > *:has(+ .lz-shell-footer){margin-bottom:calc(var(--space-16) * 3);}
+}
+/* [2026-12-01] 폰 — 본문 폭을 화면 폭으로. body 가 세로 flex 라 margin:0 auto 인 본문이 내용 폭(fit-content)으로 잡히는데, 구글 전체 폭 반응형 광고(왼쪽 -20 · 폭 = 화면)가 최소 폭을 화면 + 20 으로 밀어 쪽 전체가 가로로 20 넓어졌다. */
+@media (max-width:768px){ body.lz-static > .wrap{width:100%;} }
+body.lz-static h1{font-size:var(--text-2xl);font-weight:800;}
+body.lz-static .lede,body.lz-static .lead{font-size:var(--text-base);}
+body.lz-static section h2,body.lz-static main h2{font-size:var(--text-md);font-weight:700;
+  padding-left:10px;border-left:3px solid var(--accent);letter-spacing:0;margin:0 0 12px;} /* 정책 h2 원형 */
+body.lz-static h3{font-size:var(--text-base);font-weight:700;}
+body.lz-static table{font-size:var(--text-sm);}
+body.lz-static .hero{padding:36px 0 28px;}
+@media (max-width:600px){
+  body.lz-static h1{font-size:var(--text-xl);}
+}
+
+/* [20260830] 가이드 바이라인 — 색인 11편 h1 아래 한 줄. 저자·최종 수정일 표기(E-E-A-T).
+   raid·gohwak·history 는 noindex 라 붙이지 않는다. */
+.g-byline{margin:6px 0 0;font-size:var(--text-xs);color:var(--text-sub);}
+
+/* ── 5. 홈 허브 카드 이식 (guide/index.html 전용) ────────────────────────────
+   [20260830] 가이드 색인의 세로 목록을 메인과 같은 카드 격자로 바꿨다.
+   ★ 새 컴포넌트를 만들지 않는다 — 클래스는 메인과 같은 .lz-hub-grid / .lz-hcard / .lz-ico 다.
+     정적 페이지는 css/styles.css 를 읽지 않으므로 필요한 규칙만 여기로 옮겨 적는다.
+     ▸ 정본은 css/styles.css:5293~ 이다. 그쪽을 고치면 여기도 같이 고쳐야 한다(토큰 블록과 같은 규약).
+   ── */
+.lz-hub-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-16)}
+.lz-hcard{display:flex;flex-direction:column;gap:var(--space-6);padding:var(--space-16);
+  background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius-lg);
+  text-decoration:none;color:var(--text);transition:border-color .15s}
+.lz-hcard:hover{border-color:var(--accent)}
+.lz-hcard:focus-visible{outline:none;box-shadow:0 0 0 3px var(--accent-light)}
+.lz-hcard .top{display:flex;align-items:center;gap:var(--space-8)}
+.lz-hcard .ti{font-size:var(--text-md);font-weight:700;word-break:keep-all}
+.lz-hcard .sm{font-size:var(--text-sm);color:var(--text-sub);line-height:1.55;word-break:keep-all}
+.lz-hcard .foot{display:flex;align-items:center;justify-content:space-between;
+  margin-top:auto;padding-top:var(--space-10)}
+.lz-hcard .tags{display:flex;gap:var(--space-4);flex-wrap:wrap}
+.lz-hcard .tag{padding:1px 7px 0;line-height:18px;border-radius:var(--radius-pill);
+  font-size:var(--text-2xs);color:var(--text-sub);background:var(--surface-alt)}
+.lz-hcard .go{font-size:var(--text-xs);color:var(--accent);font-weight:600}
+/* [20260830 정정] .is-mob 의 cover 는 되돌렸다 — 아이템·몹 모두 contain(정본 주석 참조).
+   클래스는 마크업에 남아 있다. */
+.lz-ico{width:32px;height:32px;flex:0 0 32px;object-fit:contain;image-rendering:pixelated;display:block}
+@media (max-width:768px){.lz-hub-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-12)}}
+@media (max-width:480px){.lz-hub-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* 정적 페이지의 인라인 <style> 과 부딪히는 두 곳만 눌러 둔다. 이식본을 고치지 않고 여기서 되돌린다 —
+   guide/index.html 의 a:hover{text-decoration:underline} 는 (0,1,1) 이라 .lz-hcard(0,1,0) 를 이기고,
+   같은 파일의 .tag{margin-left:8px} 는 .tags 의 gap 위에 8px 를 더 얹는다. */
+.lz-static .lz-hcard:hover{text-decoration:none}
+.lz-static .lz-hcard .tag{margin-left:0}
+/* [20260830] 가이드 색인만 카드 제목을 h3 로 둔다 — h1(1) → h2(섹션 2) → h3(글 11) 계층을 세운다.
+   메인 허브는 도구 링크라 heading 이 아닌 편이 맞아 <span class="ti"> 그대로다.
+   크기·굵기는 .lz-hcard .ti(0,2,0) 가 body.lz-static h3(0,1,1) 를 이겨 그대로 16/700 이다.
+   h3 의 UA 기본 margin 만 걷어낸다 — 이식본을 고치지 않고 여기서. */
+.lz-static .lz-hcard h3.ti{margin:0}
+/* 섹션 헤더(h2)와 첫 카드 줄 사이 — h2 의 margin-bottom(12) 과 겹쳐 collapse 되어 16 이 된다.
+   h2 자체를 건드리면 정적 19개 페이지가 다 움직인다. 격자가 뒤따르는 자리에서만 벌린다. */
+.lz-static section > h2 + .lz-hub-grid{margin-top:var(--space-16)}
+/* [2026-10-11] 광고 자리(js/lz-ads.js 가 채운다 · shell.js 가 싣는다) — styles.css .lz-ad 와 같은 규칙. KRDS §3-27.
+   빈 상자는 높이 · 여백 0 · 못 채우면(unfilled) 숨김. */
+.lz-static .lz-ad{width:100%;text-align:center}
+.lz-static .lz-ad:not(:empty){margin:var(--space-16) 0}
+.lz-static .lz-ad:has(> ins[data-ad-status="unfilled"]){display:none}
+/* [2026-12-01] 안 채워진 자동 광고 칸 — styles.css 와 같은 규칙(가로 넘침 230) */
+.lz-static ins.adsbygoogle[data-ad-status="unfilled"]{display:none !important}
+.lz-static .lz-ad[data-lz-ad-dev]{display:flex;align-items:center;justify-content:center;min-height:90px;border:1px dashed var(--border);border-radius:var(--radius);color:var(--text-sub);font-size:var(--text-xs)}
+/* [2026-10-12] 첫 화면 띠 G1 — 본문 폭(main.wrap 안 720) 그대로 × 90 · 768 미만 320×100(375 상자 335). js/lz-ads.js AD_BAND */
+.lz-static .lz-ad ins.lz-ad-band{display:inline-block;vertical-align:top;width:100%;height:90px}
+@media (max-width:767px){ .lz-static .lz-ad ins.lz-ad-band{width:320px;height:100px} }
+.lz-static .lz-ad[data-lz-ad-dev]:has(> ins.lz-ad-band){display:block;min-height:0;border:0}
+.lz-static .lz-ad[data-lz-ad-dev] > ins.lz-ad-band{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;border:1px dashed var(--border);border-radius:var(--radius);text-decoration:none}
+/* G5 — 본문(main.wrap 760) 오른쪽 24 옆에 300×600 고정. 헤더 52 + 탭 52 아래 24.
+   숨김 기준: 760 + 2×(24 + 300 + 바깥 16) = 1440 + 세로 스크롤바 17 = 1457 부터 보인다 */
+.lz-static .lz-ad[data-lz-ad="G5"]{position:fixed;top:calc(104px + var(--space-24));left:calc(50% + 404px);width:300px;margin:0;z-index:30}
+@media (max-width:1456px){ .lz-static .lz-ad[data-lz-ad="G5"]{display:none} }

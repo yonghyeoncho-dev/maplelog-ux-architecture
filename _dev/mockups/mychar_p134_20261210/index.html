@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>내 캐릭터 P1 · P3 · P4 — 실제 화면 목업</title>
+<link rel="stylesheet" href="/maplelog-ux-architecture/css/styles.css">
+<style>
+  /* 목업 전용 — 색은 :root 토큰만 */
+  body { background: var(--bg); color: var(--text); padding: 24px; max-width: 1100px; margin: 0 auto; font-size: var(--text-base); }
+  h1 { font-size: var(--text-xl); margin: 0 0 6px; }
+  .lead { color: var(--text-sub); margin: 0 0 20px; line-height: 1.7; }
+  .px-p { background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; margin-bottom: 16px; }
+  .px-p h2 { font-size: var(--text-lg); margin: 0 0 8px; }
+  .px-p table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); margin: 8px 0; }
+  .px-p th, .px-p td { border-top: 1px solid var(--border); padding: 7px 8px; text-align: left; vertical-align: top; }
+  .px-p th { color: var(--text-sub); font-weight: 600; }
+  .px-p ul { margin: 6px 0 0 18px; padding: 0; line-height: 1.8; }
+  .px-go { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .px-note { color: var(--text-sub); font-size: var(--text-sm); line-height: 1.7; }
+</style>
+</head>
+<body>
+<h1>내 캐릭터 P1 · P3 · P4 — 실제 화면 목업</h1>
+<p class="lead">진짜 앱을 가짜 로그인 · 가짜 DB 로 띄운 화면입니다(운영 요청 0 · 저장은 이 탭 메모리에만). 예시 캐릭터 다섯 — 저장 차례와 내 캐릭터 화면 차례가 일부러 다르고, 「단풍궁수」는 레벨을 안 적었습니다.<br>
+「지금」 = 오늘 운영 그대로 · 「목업」 = 바뀐 뒤. 데이터 구조 · 서버 · 추가 읽기 0.</p>
+
+<section class="px-p">
+  <h2>P1 · 캐릭터 고르기 한 모양</h2>
+  <p class="px-note">캐릭터를 고르는 곳 네 군데의 글과 차례를 하나로 — 「이름 · 직업 · Lv.N」(레벨 모르면 「Lv ?」) · 차례는 내 캐릭터 화면과 같게(대표 계정 묶음 → 대표 → 내가 정한 차례 → 다른 계정).</p>
+  <table>
+    <tr><th>곳</th><th>지금</th><th>목업</th></tr>
+    <tr><td>공대 신청</td><td>새벽검객 · 히어로 · Lv.120 / 단풍궁수 · 보우마스터(저장 차례)</td><td rowspan="4">새벽검객 · 히어로 · Lv.120<br>구름도적 · 나이트로드 · Lv.95<br>별빛사제 · 비숍 · Lv.110<br>바다해적 · 바이퍼 · Lv.75<br>단풍궁수 · 보우마스터 · Lv ?</td></tr>
+    <tr><td>공대 만들기</td><td>새벽검객 (Lv.120 히어로) / 단풍궁수 (Lv.0 보우마스터)</td></tr>
+    <tr><td>내 보스 캐릭터 칸</td><td>이름 + 「히어로 · Lv.120」 / 레벨 없으면 직업만</td></tr>
+    <tr><td>세팅 시뮬 가져오기</td><td>새벽검객 · Lv 120 · 히어로 / 단풍궁수 · Lv 1 · 보우마스터</td></tr>
+  </table>
+  <div class="px-go">
+    <a class="btn btn-fill btn-sm" href="/maplelog-ux-architecture/_dev/mockups/c3_review/app.html?mc=now#todayboss">지금 — 내 보스</a>
+    <a class="btn btn-primary btn-sm" href="/maplelog-ux-architecture/_dev/mockups/c3_review/app.html?mc=new#todayboss">목업 — 내 보스(캐릭터 칸 누르기)</a>
+    <a class="btn btn-fill btn-sm" href="/maplelog-ux-architecture/_dev/mockups/c3_review/app.html?mc=now#mychar">지금 — 내 캐릭터(차례 기준)</a>
+  </div>
+  <p class="px-note">공대 신청 · 만들기 창은 공대 화면에서 엽니다(목업 쪽 주소 ?mc=new). 세팅 시뮬은 아래 P4 주소.</p>
+</section>
+
+<section class="px-p">
+  <h2>P3 · 이름을 바꾸면 내 보스 줄도 옮길지 묻기</h2>
+  <ul>
+    <li>내 캐릭터 → 「수정」 → 이름 바꾸고 「저장」 → 옛 이름으로 적힌 내 보스 줄이 있으면 확인창 한 번</li>
+    <li>「옮기고 저장」 = 타이머 · 순서가 새 이름으로(캐릭터 저장과 같은 쓰기 한 번) · 「이름만 저장」 = 줄은 옛 이름에 남음 · Esc · 빈 공간 = 저장 안 하고 폼으로</li>
+    <li>새 이름 줄이 이미 있는 보스는 옮기지 않음(덮어쓰기 0 · 확인창에 적음) · 같은 이름 캐릭터는 P2 알림이 먼저</li>
+  </ul>
+  <div class="px-go"><a class="btn btn-primary btn-sm" href="/maplelog-ux-architecture/_dev/mockups/c3_review/app.html?mc=new#mychar">목업 — 내 캐릭터(별빛사제 · 구름도적 수정)</a></div>
+</section>
+
+<section class="px-p">
+  <h2>P4 · 세팅 시뮬 장비 찾기 = 공통 검색 칸</h2>
+  <ul>
+    <li>찾기 칸 = 사이트 공통 검색 칸(칸 안 돋보기 · 지우기 · 라벨은 화면 읽기용) — 결과 줄은 지금 그대로(그림 · 이름 · Lv · 한 줄 능력치 · 바꾸면 차이)</li>
+    <li>「전체 보기」 = 강화 시뮬 검색 판과 같은 모양 · 그 칸 부위 아이템만 · 레벨 높은 것부터 · 고르면 그 칸에 바로 끼움(세팅 시뮬의 「고르기」 그대로)</li>
+    <li>판 머리 칩 「내 직업 · 레벨만」 — 처음 켜짐(목록 거르기와 같음) · 한 번 눌러 끄면 앞으로 낄 장비도 보이고, 못 끼는 줄은 「지금 못 낌 · Lv N 필요 / 다른 직업」(사용자 결정 2026-12-10)</li>
+    <li>폰은 전체 화면 판(내 보스 「보스 찾기」 C안과 같은 규칙)</li>
+  </ul>
+  <div class="px-go">
+    <a class="btn btn-fill btn-sm" href="/maplelog-ux-architecture/_dev/mockups/c3_review/app.html?mc=now#charset">지금 — 세팅 시뮬</a>
+    <a class="btn btn-primary btn-sm" href="/maplelog-ux-architecture/_dev/mockups/c3_review/app.html?mc=new#charset">목업 — 세팅 시뮬(가져오기 → 칸 누르기)</a>
+  </div>
+  <p class="px-note">주소로 바로 세팅 시뮬을 열면 「내 캐릭터에서 가져오기」가 빠지던 결함은 rel13 가지에서 고침(fix/mychar-rel13-20261210).</p>
+</section>
+
+<section class="px-p">
+  <h2>구현 때 알아 둘 것</h2>
+  <p class="px-note">세 부품의 공통 규격: <code>_dev/정찰/공통UI자산_20261210.md</code>(캐릭터 고르기 · 장비 찾기 · 데이터 바꿈 확인창)</p>
+  <ul class="px-note">
+    <li>P1 = 공용 함수 하나(차례 · 글) + 네 곳이 부름 · 고르기 값(배열 번호 · cid)은 그대로 — 저장 모양 0</li>
+    <li>P1 로 글이 길어져 폰 세팅 시뮬 머리의 캐릭터 고르기가 옆 칸을 화면 밖으로 밀었음(415px) — 폰 CSS 두 줄(머리 줄 min-width 0 · 고르기 flex 1)로 막음</li>
+    <li>P3 = users 문서 한 번 쓰기(캐릭터 목록과 내 보스 줄을 같은 쓰기에) · 공대 · 정산 기록은 건드리지 않음</li>
+    <li>P4 = 강화 시뮬 판 규칙이 id(#itemSearchOv)에 묶여 있어 공용 클래스로 빼고 KRDS §3 에 등재(내 보스 C안과 같은 일)</li>
+  </ul>
+</section>
+</body>
+</html>

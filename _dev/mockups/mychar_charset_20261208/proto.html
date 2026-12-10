@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>내 캐릭터 × 세팅 시뮬 — 클릭 프로토타입 2026-12-08</title>
+<!-- 목업 전용 · 구현 아님 · 앱 코드 0 · Firestore 0 · 저장 0.
+     바탕 = css/styles.css 토큰(색 hex 0) · 계산 = js/char_calc.js(실제 엔진 cc1) · 아이템 능력치 = 로그지지 DB 복사(data.js) · 버프 = app.js MC_BUFF.
+     캐릭터 · 장비 조합 · 작 결과 · 등록 스공 · 성장 기록 = 예시(지어낸 값). 주소 ?s=card|sim|drawer|result|save|apply&c=0|1|2&t=dark&m=1(폰 탭 고정) -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-gov-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+<link rel="stylesheet" href="../../../css/styles.css">
+<style>
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:'Pretendard GOV',-apple-system,sans-serif;font-size:var(--text-base);line-height:1.5}
+*{box-sizing:border-box}
+button{font:inherit;color:inherit}
+.material-icons{font-size:var(--icon-base, 20px);vertical-align:middle}
+.tab{font-variant-numeric:tabular-nums}
+/* ── 목업 띠(앱 밖) ── */
+.mk-bar{position:sticky;top:0;z-index:60;display:flex;flex-wrap:wrap;gap:var(--space-8);align-items:center;padding:var(--space-6) var(--space-16);background:var(--surface-alt);border-bottom:1px solid var(--border);font-size:var(--text-xs);color:var(--text-sub-strong)}
+.mk-bar b{color:var(--text)}
+.mk-steps{display:flex;gap:var(--space-4);flex-wrap:wrap}
+.mk-steps button{border:1px solid var(--border);background:var(--card-bg);border-radius:var(--radius-pill);padding:2px var(--space-10);cursor:pointer;font-size:var(--text-xs)}
+.mk-steps button.on{border-color:var(--accent);color:var(--accent);font-weight:700}
+.mk-bar .sp{flex:1}
+.mk-bar a{color:var(--accent)}
+/* ── 앱 머리(흉내) ── */
+.ap-top{display:flex;align-items:center;gap:var(--space-16);padding:0 var(--space-24);height:52px;background:var(--card-bg);border-bottom:1px solid var(--border)}
+.ap-logo{font-weight:800;display:flex;align-items:center;gap:var(--space-6)}
+.ap-logo .material-icons{color:var(--accent)}
+.ap-crumb{color:var(--text-sub-strong);font-size:var(--text-sm)}
+.ap-nav{display:flex;gap:var(--space-20);padding:0 var(--space-24);height:48px;align-items:center;background:var(--card-bg);border-bottom:1px solid var(--border);font-size:var(--text-sm);overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+.ap-nav .on{color:var(--accent);font-weight:700}
+.ap-main{max-width:1180px;margin:0 auto;padding:var(--space-24) var(--space-16) 120px}
+.ap-h1{font-size:var(--text-xl);font-weight:800;margin:0}
+.ap-desc{color:var(--text-sub-strong);margin:var(--space-4) 0 var(--space-16)}
+.ap-tabs{display:flex;gap:var(--space-4);border-bottom:1px solid var(--border);margin-bottom:var(--space-16)}
+.ap-tabs span{padding:var(--space-10) var(--space-16);color:var(--text-sub-strong)}
+.ap-tabs .on{color:var(--text);font-weight:700;box-shadow:inset 0 -2px 0 var(--accent)}
+/* ── A 캐릭터 카드 ── */
+.ch-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:var(--space-12)}
+.ch{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius-lg);padding:var(--space-16);display:flex;flex-direction:column;gap:var(--space-12)}
+.ch.is-main{border-color:var(--accent)}
+.ch-head{display:flex;gap:var(--space-12);align-items:center}
+.ch-art{width:64px;height:64px;border-radius:var(--radius-md);background:var(--surface-alt);object-fit:cover;flex:none}
+.ch-nm{font-weight:800;font-size:var(--text-md);display:flex;align-items:center;gap:var(--space-6)}
+.ch-sub{font-size:var(--text-sm);color:var(--text-sub-strong)}
+.ch-main{margin-left:auto;align-self:flex-start;font-size:var(--text-xs);font-weight:700;border:1px solid var(--border);border-radius:var(--radius-pill);padding:1px var(--space-8)}
+.gauge{height:6px;border-radius:var(--radius-pill);background:var(--surface-alt);overflow:hidden}
+.gauge i{display:block;height:100%;background:var(--accent)}
+.gauge-row{display:flex;align-items:center;gap:var(--space-8);font-size:var(--text-xs);color:var(--text-sub-strong)}
+.gauge-row .gauge{flex:1}
+.spec{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--border);border-radius:var(--radius-md);overflow:hidden}
+.spec > div{padding:var(--space-10) var(--space-12);min-width:0}
+.spec > div + div{border-left:1px solid var(--border);background:var(--surface-alt)}
+.spec .lb{font-size:var(--text-xs);color:var(--text-sub-strong);font-weight:600;display:flex;align-items:center;gap:var(--space-4)}
+.spec .v{font-size:var(--text-lg);font-weight:800;letter-spacing:-.01em;margin-top:2px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.spec .v small{font-size:var(--text-xs);font-weight:600;color:var(--text-sub-strong)}
+.spec .s{font-size:var(--text-xs);color:var(--text-sub-strong);margin-top:2px;display:flex;flex-wrap:wrap;gap:var(--space-4);align-items:center}
+.ch-act{display:flex;gap:var(--space-8);align-items:center}
+.ch-act .btn-fill{flex:1;justify-content:center}
+.ch-meta{font-size:var(--text-xs);color:var(--text-sub-strong);border-top:1px solid var(--border);padding-top:var(--space-10);display:flex;gap:var(--space-12);flex-wrap:wrap}
+.btn-fill,.btn-primary,.btn-outline,.btn-link{display:inline-flex;align-items:center;gap:var(--space-6);cursor:pointer}
+/* 등급 칩 · 차이 */
+.gd{display:inline-flex;align-items:center;gap:2px;font-size:var(--text-xs);font-weight:700;border:1px solid currentColor;border-radius:var(--radius-pill);padding:0 var(--space-6);white-space:nowrap;line-height:1.5}
+.gd.a{color:var(--color-success-strong, var(--color-success))}
+.gd.b{color:var(--accent)}
+.gd.c{color:var(--color-warn)}
+.gd.d{color:var(--text-sub-strong)}
+.ref{display:inline-flex;font-size:var(--text-2xs, 11px);font-weight:700;color:var(--text-sub-strong);background:var(--surface-alt);border:1px dashed var(--border-medium, var(--border));border-radius:var(--radius-sm);padding:0 var(--space-4)}
+.is-ref{color:var(--text-sub-strong);text-decoration:underline dotted;text-underline-offset:4px}
+.up{color:var(--color-success-strong, var(--color-success));font-weight:700}
+.dn{color:var(--color-danger);font-weight:700}
+.zr{color:var(--text-sub-strong)}
+/* ── B 세팅 시뮬 ── */
+.crumb{display:flex;align-items:center;gap:var(--space-6);font-size:var(--text-sm);color:var(--text-sub-strong);margin-bottom:var(--space-12)}
+.crumb button{border:0;background:none;cursor:pointer;color:var(--accent);display:inline-flex;align-items:center;padding:var(--space-4) 0}
+.hero{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius-lg);padding:var(--space-16);display:grid;grid-template-columns:auto 1fr auto;gap:var(--space-16);align-items:center}
+.hero .ch-art{width:76px;height:76px}
+.hero-reg{text-align:right}
+.hero-reg .lb{font-size:var(--text-xs);color:var(--text-sub-strong);font-weight:600}
+.hero-reg .v{font-size:var(--text-xl);font-weight:800;font-variant-numeric:tabular-nums}
+.presets{grid-column:1/-1;display:flex;gap:var(--space-8);flex-wrap:wrap;align-items:center;border-top:1px solid var(--border);padding-top:var(--space-12)}
+.pchip{display:inline-flex;align-items:center;gap:var(--space-6);border:1px solid var(--border);background:var(--card-bg);border-radius:var(--radius-pill);padding:var(--space-6) var(--space-12);cursor:pointer;font-size:var(--text-sm);min-height:36px}
+.pchip.on{border-color:var(--accent);background:var(--accent-light);color:var(--accent);font-weight:700}
+.pchip.add{border-style:dashed;color:var(--text-sub-strong)}
+.dirty{font-size:var(--text-xs);color:var(--color-warn);font-weight:700;display:inline-flex;align-items:center;gap:2px}
+.sim{display:grid;grid-template-columns:380px minmax(0,1fr) 300px;gap:var(--space-16);margin-top:var(--space-16);align-items:start}
+.panel{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius-lg);padding:var(--space-16)}
+.panel h2{font-size:var(--text-md);margin:0 0 var(--space-12);display:flex;align-items:center;gap:var(--space-8)}
+.panel h2 .sp{flex:1}
+.panel h2 small{font-size:var(--text-xs);color:var(--text-sub-strong);font-weight:600}
+/* 장비창 — 게임 장비창처럼 캐릭터를 가운데 두고 둘레에 칸 */
+.eqw{display:grid;grid-template-columns:repeat(2,54px) minmax(0,1fr) repeat(2,54px);gap:var(--space-8);align-items:start}
+.eqw .col{display:grid;gap:var(--space-8)}
+.eqw .mid{display:flex;flex-direction:column;align-items:center;justify-content:center;align-self:stretch;background:radial-gradient(circle at 50% 45%,var(--accent-light),transparent 70%);border-radius:var(--radius-lg);min-height:200px}
+.eqw .mid img{width:min(118px,100%);height:auto;aspect-ratio:1;object-fit:contain}
+.eqw .mid .jb{text-align:center}
+.eqw .mid .nm{font-weight:800;margin-top:var(--space-6)}
+.eqw .mid .jb{font-size:var(--text-xs);color:var(--text-sub-strong)}
+.eqw .bot{grid-column:1/-1;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:var(--space-8);margin-top:var(--space-4)}
+.slot{position:relative;width:100%;aspect-ratio:1;min-height:48px;border:1px solid var(--border);border-radius:var(--radius-md);background:var(--surface-alt);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.slot img{width:62%;height:62%;object-fit:contain;image-rendering:pixelated}
+.slot.empty{border-style:dashed;background:var(--card-bg)}
+.slot.empty::after{content:attr(data-lb);font-size:var(--text-2xs, 11px);color:var(--text-sub-strong);text-align:center;line-height:1.2;padding:2px}
+.slot .up-n{position:absolute;right:2px;bottom:1px;font-size:var(--text-2xs, 11px);font-weight:800;font-variant-numeric:tabular-nums}
+.slot.virtual{border-style:dashed;border-color:var(--accent)}
+.slot.virtual::before{content:'가상';position:absolute;left:2px;top:1px;font-size:10px;font-weight:800;color:var(--accent)}
+.slot.sel{outline:2px solid var(--accent);outline-offset:1px}
+.slot.changed{box-shadow:0 0 0 3px var(--accent-light)}
+.slot.off{border-color:var(--color-danger)}
+.g-orange{color:var(--grade-orange)} .g-blue{color:var(--grade-blue)} .g-purple{color:var(--grade-purple)} .g-yellow{color:var(--grade-yellow)}
+.eq-legend{display:flex;gap:var(--space-12);font-size:var(--text-xs);color:var(--text-sub-strong);margin-top:var(--space-12);flex-wrap:wrap}
+.eq-legend i{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid var(--border);vertical-align:-2px;margin-right:var(--space-4);background:var(--surface-alt)}
+.eq-legend i.v{border:1px dashed var(--accent);background:var(--card-bg)}
+/* 능력치 — 게임 능력치 창 */
+.stt{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.stt th{font-size:var(--text-xs);color:var(--text-sub-strong);font-weight:600;text-align:right;padding:0 var(--space-6) var(--space-6)}
+.stt th:first-child{text-align:left}
+.stt td{padding:var(--space-6);text-align:right;border-top:1px solid var(--border)}
+.stt td:first-child{text-align:left;font-weight:800}
+.stt td.tot{font-weight:800}
+.stt tr.is-main td:first-child::after{content:'주';font-size:10px;font-weight:800;color:var(--accent);border:1px solid var(--accent);border-radius:3px;padding:0 2px;margin-left:var(--space-4);vertical-align:2px}
+.stp{display:inline-flex;align-items:center;border:1px solid var(--border);border-radius:var(--radius-md);overflow:hidden;background:var(--card-bg)}
+.stp button{width:30px;height:34px;border:0;background:var(--surface-alt);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.stp input{width:50px;height:34px;border:0;text-align:center;font:inherit;font-weight:700;background:transparent;color:var(--text);font-variant-numeric:tabular-nums}
+.kv{display:grid;grid-template-columns:auto 1fr auto 1fr;gap:var(--space-6) var(--space-12);align-items:baseline;margin-top:var(--space-12);font-size:var(--text-sm)}
+.kv span{color:var(--text-sub-strong)}
+.hist .row{display:flex;justify-content:space-between;align-items:baseline;padding:var(--space-8) 0;border-top:1px solid var(--border);font-variant-numeric:tabular-nums}
+.hist .row span{color:var(--text-sub-strong)}
+.kv b{font-variant-numeric:tabular-nums}
+.bufs{display:flex;gap:var(--space-8);flex-wrap:wrap}
+.buf{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;width:72px;padding:var(--space-8) var(--space-4);border:1px solid var(--border);border-radius:var(--radius-md);background:var(--card-bg);cursor:pointer;font-size:var(--text-xs)}
+.buf img,.buf .ic{width:32px;height:32px;object-fit:contain;display:flex;align-items:center;justify-content:center}
+.buf .ic{border-radius:50%;background:var(--surface-alt);font-weight:800;color:var(--accent)}
+.buf.on{border-color:var(--accent);background:var(--accent-light);color:var(--accent);font-weight:700}
+.buf.on::after{content:'check';font-family:'Material Icons';position:absolute;right:3px;top:3px;font-size:14px}
+.buf-g{font-size:var(--text-xs);color:var(--text-sub-strong);margin:var(--space-12) 0 var(--space-6);font-weight:600}
+.note{font-size:var(--text-xs);color:var(--text-sub-strong);display:flex;gap:var(--space-4);align-items:flex-start;margin-top:var(--space-10);line-height:1.5}
+.note .material-icons{font-size:16px}
+/* C 결과 */
+.res{position:sticky;top:64px}
+.res .big{font-size:var(--text-2xl, 28px);font-weight:900;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.15;margin:var(--space-4) 0}
+.res .lb{font-size:var(--text-xs);color:var(--text-sub-strong);font-weight:600}
+.res .row{display:flex;justify-content:space-between;align-items:baseline;gap:var(--space-8);padding:var(--space-8) 0;border-top:1px solid var(--border);font-size:var(--text-sm)}
+.res .row b{font-variant-numeric:tabular-nums}
+.vs{border-radius:var(--radius-md);background:var(--surface-alt);padding:var(--space-12);margin:var(--space-12) 0}
+.vs .t{font-size:var(--text-xs);color:var(--text-sub-strong);font-weight:600}
+.vs .n{display:flex;align-items:center;gap:var(--space-8);font-size:var(--text-lg);font-weight:800;font-variant-numeric:tabular-nums;flex-wrap:wrap}
+.vs .n .material-icons{color:var(--text-sub-strong)}
+.chg{display:flex;flex-wrap:wrap;gap:var(--space-6);margin-top:var(--space-8)}
+.chg span{font-size:var(--text-xs);border:1px solid var(--border);border-radius:var(--radius-pill);padding:1px var(--space-8);background:var(--card-bg);font-variant-numeric:tabular-nums}
+.res-act{display:grid;gap:var(--space-8);margin-top:var(--space-12)}
+.res-act button{justify-content:center;min-height:40px}
+.flash{animation:fl 1.2s ease-out}
+@keyframes fl{0%{background:var(--accent-light)}100%{background:transparent}}
+/* 서랍(PC 오른쪽 · 폰 아래) */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.32);z-index:70}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--card-bg);border-left:1px solid var(--border);z-index:71;display:flex;flex-direction:column;box-shadow:var(--lz-glass-shadow, 0 8px 24px rgba(0,0,0,.18))}
+.dr-h{display:flex;align-items:center;gap:var(--space-12);padding:var(--space-16);border-bottom:1px solid var(--border)}
+.dr-h .slot{width:56px;flex:none}
+.dr-h .t{flex:1;min-width:0}
+.dr-h .t b{display:block;font-size:var(--text-md);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dr-h .t span{font-size:var(--text-xs);color:var(--text-sub-strong)}
+.x{border:0;background:none;cursor:pointer;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.dr-b{flex:1;overflow:auto;padding:var(--space-16);display:grid;gap:var(--space-16);align-content:start}
+.sec-t{font-size:var(--text-xs);font-weight:700;color:var(--text-sub-strong);margin-bottom:var(--space-8);display:flex;align-items:center;gap:var(--space-6)}
+.seg{display:inline-flex;border:1px solid var(--border);border-radius:var(--radius-pill);overflow:hidden}
+.seg button{border:0;background:var(--card-bg);padding:var(--space-6) var(--space-14, 14px);cursor:pointer;font-size:var(--text-sm);min-height:36px}
+.seg button.on{background:var(--accent);color:var(--krds-gray-0);font-weight:700}
+.vals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-10)}
+.vals label{display:flex;flex-direction:column;gap:2px;font-size:var(--text-xs);color:var(--text-sub-strong);font-weight:600}
+.vals label small{font-weight:500}
+.search{display:flex;align-items:center;gap:var(--space-8);border:1px solid var(--border);border-radius:var(--radius-md);padding:0 var(--space-10);background:var(--card-bg)}
+.search input{flex:1;border:0;background:transparent;height:42px;font:inherit;font-size:16px;color:var(--text)}
+.alts{display:grid;gap:var(--space-6)}
+.alt{display:grid;grid-template-columns:40px 1fr auto;gap:var(--space-10);align-items:center;padding:var(--space-8);border:1px solid var(--border);border-radius:var(--radius-md);background:var(--card-bg);cursor:pointer;text-align:left;width:100%}
+.alt img{width:32px;height:32px;object-fit:contain;justify-self:center}
+.alt b{display:block}
+.alt span{font-size:var(--text-xs);color:var(--text-sub-strong)}
+.alt.cur{border-color:var(--accent);background:var(--accent-light)}
+.alt .d{font-size:var(--text-sm);text-align:right;white-space:nowrap}
+.dr-f{padding:var(--space-12) var(--space-16);border-top:1px solid var(--border);display:flex;gap:var(--space-8)}
+.dr-f button{flex:1;justify-content:center;min-height:44px}
+.chipf{display:inline-flex;align-items:center;gap:var(--space-4);font-size:var(--text-xs);border:1px solid var(--accent);color:var(--accent);border-radius:var(--radius-pill);padding:2px var(--space-8);background:var(--accent-light);font-weight:700}
+/* 확인창 */
+.dlg{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(460px,calc(100% - 32px));background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius-xl, 16px);z-index:72;box-shadow:var(--lz-glass-shadow, 0 8px 24px rgba(0,0,0,.18));max-height:calc(100% - 32px);overflow:auto}
+.dlg-h{padding:var(--space-20) var(--space-20) var(--space-8);font-size:var(--text-lg);font-weight:800}
+.dlg-b{padding:0 var(--space-20) var(--space-16);display:grid;gap:var(--space-12)}
+.dlg-f{padding:var(--space-12) var(--space-20) var(--space-20);display:flex;gap:var(--space-8);justify-content:flex-end}
+.dlg-f button{min-height:42px;justify-content:center;min-width:96px}
+.fld{display:flex;flex-direction:column;gap:var(--space-4);font-size:var(--text-xs);font-weight:600;color:var(--text-sub-strong)}
+.fld input,.fld textarea{font:inherit;font-size:16px;color:var(--text);background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius-md);padding:var(--space-10) var(--space-12)}
+.chk{display:flex;align-items:center;gap:var(--space-8);font-size:var(--text-sm)}
+.chk input{width:20px;height:20px}
+.opt{display:grid;grid-template-columns:auto 1fr auto;gap:var(--space-10);align-items:center;border:1px solid var(--border);border-radius:var(--radius-md);padding:var(--space-10) var(--space-12);cursor:pointer}
+.opt.on{border-color:var(--accent);background:var(--accent-light)}
+.opt b{font-variant-numeric:tabular-nums}
+.opt span{font-size:var(--text-xs);color:var(--text-sub-strong);display:block}
+.ba{display:flex;align-items:center;justify-content:center;gap:var(--space-12);padding:var(--space-16);border-radius:var(--radius-md);background:var(--surface-alt);font-variant-numeric:tabular-nums}
+.ba .o{font-size:var(--text-lg);color:var(--text-sub-strong);text-decoration:line-through}
+.ba .n{font-size:var(--text-2xl, 28px);font-weight:900}
+.warnbox{border:1px solid var(--color-warn);background:var(--color-warn-bg);border-radius:var(--radius-md);padding:var(--space-10) var(--space-12);font-size:var(--text-sm);display:flex;gap:var(--space-8)}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--text);color:var(--card-bg);padding:var(--space-10) var(--space-16);border-radius:var(--radius-pill);font-size:var(--text-sm);z-index:80;display:flex;gap:var(--space-8);align-items:center;max-width:calc(100% - 32px)}
+/* 비교 표 */
+.cmp{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:var(--text-sm)}
+.cmp th{font-size:var(--text-xs);color:var(--text-sub-strong);text-align:right;font-weight:600;padding:var(--space-6) var(--space-8)}
+.cmp td{text-align:right;padding:var(--space-8);border-top:1px solid var(--border)}
+.cmp th:first-child,.cmp td:first-child{text-align:left}
+/* 폰 탭 · 아래 결과 줄 */
+.mtabs{display:none}
+.mbar{display:none}
+@media (max-width: 980px){
+  .sim{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .sim .res{grid-column:1/-1;position:static}
+}
+@media (max-width: 768px){
+  .ap-top{padding:0 var(--space-16)} .ap-nav{padding:0 var(--space-16)}
+  .ap-main{padding:var(--space-16) var(--space-12) 140px}
+  .hero{grid-template-columns:auto 1fr;gap:var(--space-12)}
+  .hero .ch-art{width:60px;height:60px}
+  .hero-reg{grid-column:1/-1;text-align:left;display:flex;align-items:baseline;gap:var(--space-8);border-top:1px solid var(--border);padding-top:var(--space-10)}
+  .hero-reg .v{font-size:var(--text-lg)}
+  .presets{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .pchip{white-space:nowrap}
+  .sim{grid-template-columns:minmax(0,1fr);gap:var(--space-12)}
+  .sim > *{min-width:0}
+  .sim .panel{display:none}
+  .sim .panel.m-on{display:block}
+  .sim .res{display:none}
+  .mtabs{display:flex;position:sticky;top:0;z-index:40;margin:var(--space-12) calc(-1 * var(--space-12)) 0;padding:var(--space-8) var(--space-12);background:var(--bg);border-bottom:1px solid var(--border)}
+  .mtabs .seg{width:100%;display:grid;grid-template-columns:repeat(3,1fr)}
+  .mtabs .seg button{min-height:40px}
+  .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;align-items:center;gap:var(--space-10);padding:var(--space-10) var(--space-12) calc(var(--space-10) + env(safe-area-inset-bottom));background:var(--card-bg);border-top:1px solid var(--border);box-shadow:0 -4px 16px rgba(0,0,0,.08)}
+  .mbar .t{flex:1;min-width:0}
+  .mbar .t .lb{font-size:var(--text-xs);color:var(--text-sub-strong);display:flex;gap:var(--space-4);align-items:center}
+  .mbar .t .v{font-size:var(--text-lg);font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mbar button{min-height:44px;padding:0 var(--space-16)}
+  .drawer{top:auto;left:0;width:100%;height:86vh;border-left:0;border-top:1px solid var(--border);border-radius:var(--radius-xl, 16px) var(--radius-xl, 16px) 0 0}
+  .drawer::before{content:'';width:40px;height:4px;border-radius:2px;background:var(--border);align-self:center;margin-top:var(--space-8)}
+  .stp button{width:44px;height:44px}
+  .stp input{height:44px;width:52px;font-size:16px}
+  .stt{table-layout:fixed}
+  .stt th:nth-child(1){width:64px} .stt th:nth-child(2){width:152px}
+  .stt td,.stt th{padding-left:var(--space-4);padding-right:var(--space-4)}
+  .stt th:nth-child(3),.stt td:nth-child(3),.stt th:nth-child(4),.stt td:nth-child(4){display:none}
+  .dlg{top:auto;bottom:0;transform:translateX(-50%);width:100%;border-radius:var(--radius-xl, 16px) var(--radius-xl, 16px) 0 0}
+  .dlg-f button{flex:1}
+  .rsheet{position:fixed;inset:0;z-index:71;background:var(--bg);overflow:auto;padding:var(--space-12)}
+}
+@media (max-width: 480px){
+  .eqw{grid-template-columns:repeat(2,minmax(0,1fr)) minmax(0,1.2fr) repeat(2,minmax(0,1fr));gap:var(--space-6)}
+  .eqw .mid img{width:84px;height:84px}
+  .eqw .mid{min-height:160px}
+  .eqw .bot{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .spec .v{font-size:var(--text-md)}
+  .vals{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+</head>
+<body>
+<div class="mk-bar">
+  <b>목업</b> 내 캐릭터 × 세팅 시뮬 · 구현 아님 · 저장 0 · 캐릭터 · 장비 · 등록 스공은 예시 · 계산은 실제 엔진(cc1)
+  <span class="sp"></span>
+  <div class="mk-steps" id="mkSteps"></div>
+  <button class="mk-steps" style="border:0;background:none;padding:0" onclick="toggleTheme()"><span class="material-icons" style="font-size:18px">contrast</span></button>
+  <a href="index.html">개요</a>
+</div>
+<div class="ap-top"><span class="ap-logo"><span class="material-icons">diamond</span>로그지지</span><span class="ap-crumb" id="apCrumb">마이로그</span></div>
+<div class="ap-nav"><span>강화 시뮬</span><span>정산시트</span><span>고확 다시보기</span><span>타이머</span><span>공대</span><span>내 공대</span><span>내 정산내역</span><span class="on">내 캐릭터</span></div>
+<main class="ap-main" id="app"></main>
+<div id="layer"></div>
+<script src="../../../js/char_calc.js"></script>
+<script src="data.js"></script>
+<script>
+'use strict';
+const D = window.MK_DATA, CC = window.CharCalc;
+const $ = s => document.querySelector(s);
+const E = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const N = v => (typeof v === 'number' ? v.toLocaleString('en-US') : '—');
+const lookup = c => D.items[c] || null;
+const icon = c => (D.items[c] && D.items[c].icon) ? '../../../' + D.items[c].icon : 'https://maplestory.io/api/GMS/255/item/' + c + '/icon';
+const art = a => '../../../assets/job/' + a + '.webp';
+const clone = o => JSON.parse(JSON.stringify(o));
+const GRADE = { A: ['a', 'A · 화면 검증'], B: ['b', 'B · 확정 아님'], C: ['c', 'C · 미검증'], D: ['d', 'D · 지원 안 함'] };
+const gchip = g => '<span class="gd ' + GRADE[g][0] + '">' + GRADE[g][1] + '</span>';
+const isRef = g => g !== 'A';   // A 가 아니면 「참고값」 — 실제 값처럼 보이지 않게
+const dfmt = (d, pct) => d == null ? '<span class="zr">—</span>' : d > 0 ? '<span class="up">▲ ' + N(d) + (pct != null ? ' (+' + pct + '%)' : '') + '</span>' : d < 0 ? '<span class="dn">▼ ' + N(-d) + (pct != null ? ' (' + pct + '%)' : '') + '</span>' : '<span class="zr">0</span>';
+const q = new URLSearchParams(location.search);
+if(q.get('t') === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+function toggleTheme(){ const r = document.documentElement; r.getAttribute('data-theme') === 'dark' ? r.removeAttribute('data-theme') : r.setAttribute('data-theme', 'dark'); }
+
+// ── 상태 ──
+const S = { screen: 'card', ci: 0, pi: 0, build: null, saved: null, slot: null, layer: null, mtab: 'eq', toast: '', prevMax: null, changed: new Set(), drawerMode: 'real' };
+function ch(){ return D.chars[S.ci]; }
+function buildOf(c, p){ return { job: c.job, family: c.family, level: c.level, base: clone(c.base), masteryPct: c.masteryPct, equip: clone(p.equip), buffs: clone(p.buffs) }; }
+function calc(b){ return CC.compute(b, { lookup, buffDefs: D.buffs }); }
+function openSim(ci, pi){ S.ci = ci; S.pi = pi || 0; const c = ch(); S.build = buildOf(c, c.presets[S.pi]); S.saved = clone(S.build); S.changed = new Set(); S.screen = 'sim'; S.layer = null; render(); window.scrollTo(0, 0); }
+const dirtyN = () => { const a = calc(S.saved), b = calc(S.build); return CC.compare(a, b).filter(x => x.d).length + (JSON.stringify(S.saved) !== JSON.stringify(S.build) && !CC.compare(a, b).some(x => x.d) ? 1 : 0); };
+function enhCls(it){ const d = it && it.delta ? Object.keys(it.delta).reduce((a, k) => a + (/^inc(STR|DEX|INT|LUK|PAD|MAD|PDD|MDD|ACC|EVA|Speed|Jump)$/.test(k) ? it.delta[k] : 0), 0) : 0; if(!d && !(it && it.upg)) return ''; return d <= 5 ? 'g-orange' : d <= 22 ? 'g-blue' : d <= 39 ? 'g-purple' : 'g-yellow'; }
+
+// ── A 내 캐릭터 카드 ──
+function cardHTML(c, i){
+  const p = c.presets[0], r = calc(buildOf(c, p)), g = r.grade, mx = r.range ? r.range.max : null;
+  const d = (mx != null && c.skillAtk) ? mx - c.skillAtk : null;
+  const calcBox = r.range
+    ? '<div><div class="lb">세팅 계산 <span style="font-weight:500">· ' + E(p.name) + '</span></div><div class="v ' + (isRef(g) ? 'is-ref' : '') + '">' + N(r.range.min) + ' ~ ' + N(mx) + '</div><div class="s">' + gchip(g) + (isRef(g) ? '<span class="ref">참고값</span>' : '') + '</div></div>'
+    : '<div><div class="lb">세팅 계산</div><div class="v" style="font-size:var(--text-md);color:var(--text-sub-strong)">마법 스공 계산 준비 중</div><div class="s">' + gchip('D') + '</div></div>';
+  const regBox = '<div><div class="lb">등록 스공</div><div class="v">' + (c.skillAtk ? N(c.skillAtk) : '<span style="color:var(--text-sub-strong);font-size:var(--text-md)">없음</span>') + '</div><div class="s">' + (c.skillAtk ? '직접 입력 · ' + c.skillAtkAt.slice(5).replace('-', '/') : '공대 모집에 안 보여요') + (d != null ? ' · ' + dfmt(d) : '') + '</div></div>';
+  return '<article class="ch' + (c.main ? ' is-main' : '') + '">'
+    + '<div class="ch-head"><img class="ch-art" src="' + art(c.art) + '" alt=""><div style="min-width:0"><div class="ch-nm">' + E(c.name) + '</div><div class="ch-sub">' + E(c.job) + ' · Lv ' + c.level + (c.memo ? ' · ' + E(c.memo) : '') + '</div></div>' + (c.main ? '<span class="ch-main">대표</span>' : '') + '</div>'
+    + '<div class="gauge-row"><div class="gauge"><i style="width:' + Math.round(c.level / c.goalLv * 100) + '%"></i></div>목표 Lv ' + c.goalLv + '</div>'
+    + '<div class="spec">' + regBox + calcBox + '</div>'
+    + '<div class="ch-act"><button class="btn-fill" onclick="openSim(' + i + ')"><span class="material-icons">tune</span>세팅 시뮬</button>'
+    + '<button class="btn-link" onclick="openSim(' + i + ')">세팅 ' + c.presets.length + '개</button></div>'
+    + '<div class="ch-meta"><span>소속 공대 없음</span><span>이번 주 보스 0</span></div></article>';
+}
+function screenCard(){
+  return '<h1 class="ap-h1">마이로그</h1><p class="ap-desc">내 캐릭터 · 공대 · 정산을 한곳에서 봅니다 · 나만 보입니다</p>'
+    + '<div class="ap-tabs"><span>대시보드</span><span class="on">캐릭터</span><span>공대</span><span>정산</span></div>'
+    + '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--space-12);font-size:var(--text-sm);color:var(--text-sub-strong)"><span>3명 · 공대 명단과는 이름으로 이어집니다</span><span class="btn-link">캐릭터 등록 · 수정 →</span></div>'
+    + '<div class="ch-grid">' + D.chars.map(cardHTML).join('') + '</div>'
+    + '<p class="note"><span class="material-icons">info</span>세팅 계산은 저장한 세팅 가운데 첫 세팅 기준 · 등록 스공은 사용자가 직접 적은 값이며 계산값으로 저절로 바뀌지 않습니다.</p>';
+}
+
+// ── B 세팅 시뮬 ──
+const LEFT = ['cap', 'face', 'eye', 'ear', 'pendant', 'cape'], RIGHT = ['top', 'bottom', 'glove', 'shoes', 'belt', 'medal'], BOT = ['weapon', 'ammo', 'shield', 'ring1', 'ring2', 'ring3', 'ring4'];
+const SNAME = Object.fromEntries(D.slots.map(s => [s.id, s.name]));
+function slotHTML(id, r){
+  const it = S.build.equip[id], info = r.items.find(x => x.slot === id);
+  if(!it) return '<button class="slot empty" data-lb="' + E(SNAME[id]) + '" title="' + E(SNAME[id]) + ' — 비어 있음" onclick="openDrawer(\'' + id + '\')"></button>';
+  const cls = ['slot', it.kind === 'virtual' ? 'virtual' : '', S.slot === id ? 'sel' : '', S.changed.has(id) ? 'changed' : '', info && !info.on ? 'off' : ''].join(' ');
+  return '<button class="' + cls + '" title="' + E(SNAME[id] + ' · ' + (D.items[it.code] || {}).name) + '" onclick="openDrawer(\'' + id + '\')"><img src="' + icon(it.code) + '" alt="">' + (it.upg ? '<span class="up-n ' + enhCls(it) + '">+' + it.upg + '</span>' : '') + '</button>';
+}
+function eqPanel(r){
+  const c = ch();
+  return '<section class="panel' + (S.mtab === 'eq' ? ' m-on' : '') + '"><h2>장비<span class="sp"></span><small>칸을 누르면 바꿀 수 있어요</small></h2>'
+    + '<div class="eqw"><div class="col">' + LEFT.slice(0, 3).map(id => slotHTML(id, r)).join('') + '</div><div class="col">' + LEFT.slice(3).map(id => slotHTML(id, r)).join('') + '</div>'
+    + '<div class="mid"><img src="' + art(c.art) + '" alt=""><div class="nm">' + E(c.name) + '</div><div class="jb">' + E(c.job) + ' · Lv ' + c.level + '</div></div>'
+    + '<div class="col">' + RIGHT.slice(0, 3).map(id => slotHTML(id, r)).join('') + '</div><div class="col">' + RIGHT.slice(3).map(id => slotHTML(id, r)).join('') + '</div>'
+    + '<div class="bot">' + BOT.map(id => slotHTML(id, r)).join('') + '</div></div>'
+    + '<div class="eq-legend"><span><i></i>실제 착용</span><span><i class="v"></i>가상(강화 · 바꿔 보기)</span><span><b class="g-blue">+7</b> 작 횟수 · 색 = 강화 등급</span></div>'
+    + (r.warnings.length ? '<p class="note" style="color:var(--color-danger)"><span class="material-icons">error</span>' + E(r.warnings.join(' · ')) + '</p>' : '') + '</section>';
+}
+function statPanel(r){
+  const fam = ch().family, mainK = { 도적: 'LUK', 전사: 'STR', 궁수: 'DEX', 마법사: 'INT', 해적: 'STR' }[fam];
+  const rows = CC.STATS.map(k => { const s = r.stats[k];
+    return '<tr class="' + (k === mainK ? 'is-main' : '') + '"><td>' + k + '</td><td><span class="stp"><button onclick="bump(\'' + k + '\',-1)" aria-label="' + k + ' 1 내리기"><span class="material-icons">remove</span></button><input inputmode="numeric" value="' + s.base + '" onchange="setBase(\'' + k + '\',this.value)" aria-label="' + k + ' 순수"><button onclick="bump(\'' + k + '\',1)" aria-label="' + k + ' 1 올리기"><span class="material-icons">add</span></button></span></td><td>+' + N(s.equip) + '</td><td>' + (s.buff ? '+' + N(s.buff) : '—') + '</td><td class="tot">' + N(s.total) + '</td></tr>'; }).join('');
+  const bufBtn = k => { const b = D.buffs[k]; if(!b) return ''; const on = S.build.buffs[b.g] === k;
+    const ic = b.id ? '<img src="' + icon(b.id) + '" alt="">' : '<span class="ic">' + E(b.v || '') + '</span>';
+    return '<button class="buf' + (on ? ' on' : '') + '" onclick="toggleBuff(\'' + k + '\')">' + ic + '<span>' + E(b.s || b.name) + '</span></button>'; };
+  const buffs = '<div class="buf-g">공격력 · 메인 한 가지 + 중첩 한 가지</div><div class="bufs">' + ['cider', 'elix'].map(bufBtn).join('') + '</div><div class="buf-g">메이플 용사</div><div class="bufs">' + ['h20', 'h30'].map(bufBtn).join('') + '</div>'
+    + '<p class="note"><span class="material-icons">info</span>버프 값은 내 캐릭터 화면과 같은 표 · 용사 30 은 화면 대조 전(B)</p>';
+  return '<section class="panel' + (S.mtab === 'st' ? ' m-on' : '') + '"><h2>능력치<span class="sp"></span><small>Lv ' + ch().level + ' · 숙련도 ' + S.build.masteryPct + '%</small></h2>'
+    + '<table class="stt"><thead><tr><th></th><th>순수(AP)</th><th>장비</th><th>버프</th><th>합</th></tr></thead><tbody>' + rows + '</tbody></table>'
+    + '<div class="kv"><span>공격력</span><b>' + N(r.atk.equip) + ' + ' + N(r.atk.buff) + ' = ' + N(r.atk.total) + '</b><span>마력</span><b>' + N(r.mad.total) + '</b><span>장비 명중</span><b>' + N(r.acc.equip) + '</b><span>장비 회피</span><b>' + N(r.eva.equip) + '</b></div>'
+    + '<p class="note"><span class="material-icons">info</span>명중 · 회피는 장비 합만 보여요 — 스탯 몫 공식은 아직 확인 전(C)</p></section>'
+    + '<section class="panel' + (S.mtab === 'bf' ? ' m-on' : '') + '"><h2>버프 · 도핑<span class="sp"></span><button class="btn-link" onclick="S.build.buffs={};touch()">모두 끄기</button></h2>' + buffs + '</section>';
+}
+function resPanel(r, inSheet){
+  const c = ch(), g = r.grade, sv = calc(S.saved);
+  const rows = CC.compare(sv, r).filter(x => x.d);
+  const vsReg = r.range && c.skillAtk ? r.range.max - c.skillAtk : null;
+  const big = r.range ? '<div class="big ' + (isRef(g) ? 'is-ref' : '') + '" id="resBig">' + N(r.range.min) + ' ~ ' + N(r.range.max) + '</div>' : '<div class="big" style="font-size:var(--text-lg);color:var(--text-sub-strong)">계산하지 않아요</div>';
+  return '<aside class="panel res"' + (inSheet ? ' style="position:static"' : '') + '><div class="lb">예상 스공 · ' + E(c.presets[S.pi].name) + '</div>' + big
+    + '<div style="display:flex;gap:var(--space-6);flex-wrap:wrap;align-items:center">' + gchip(g) + (r.range && isRef(g) ? '<span class="ref">참고값 · 실제와 다를 수 있음</span>' : '') + '</div>'
+    + (r.rangeNoBuff ? '<div class="row"><span class="lb">버프 전</span><b>' + N(r.rangeNoBuff.min) + ' ~ ' + N(r.rangeNoBuff.max) + '</b></div>' : '')
+    + '<div class="vs"><div class="t">등록 스공과 비교(최대 기준)</div><div class="n">' + (c.skillAtk ? N(c.skillAtk) : '없음') + '<span class="material-icons">arrow_forward</span>' + (r.range ? N(r.range.max) : '—') + ' ' + (vsReg != null ? dfmt(vsReg, Math.round(vsReg / c.skillAtk * 1000) / 10) : '') + '</div></div>'
+    + '<div class="lb">저장한 세팅에서 바뀐 것' + (rows.length ? '' : ' — 없음') + '</div>'
+    + (rows.length ? '<div class="chg">' + rows.map(x => '<span>' + E(x.label) + ' ' + dfmt(x.d) + '</span>').join('') + '</div>' : '')
+    + '<div class="res-act"><button class="btn-primary" onclick="openLayer(\'save\')"' + (dirtyN() ? '' : ' disabled') + '><span class="material-icons">save</span>세팅 저장</button>'
+    + '<button class="btn-outline" onclick="openLayer(\'apply\')"><span class="material-icons">sync_alt</span>등록 스공에 반영…</button>'
+    + '<button class="btn-link" onclick="openLayer(\'result\')">자세히 비교 · 성장 기록</button></div>'
+    + '<p class="note"><span class="material-icons">verified</span>' + (r.range ? (g === 'A' ? '나이트로드 · 아대 공식은 게임 화면과 일치(A) · 장비 값은 예시' : '이 무기 공식은 게임 화면과 아직 맞춰 보지 않았어요 — 참고로만 보세요') : '마법 직업 스공은 공식을 확인한 뒤 계산합니다') + ' · 계산 판 ' + r.formula + '</p></aside>';
+}
+function screenSim(){
+  const c = ch(), r = calc(S.build), dn = dirtyN();
+  const presets = c.presets.map((p, i) => '<button class="pchip' + (i === S.pi ? ' on' : '') + '" onclick="openSim(' + S.ci + ',' + i + ')">' + (i === S.pi ? '<span class="material-icons" style="font-size:16px">check</span>' : '') + E(p.name) + '</button>').join('')
+    + '<button class="pchip add"><span class="material-icons" style="font-size:16px">add</span>새 세팅</button>'
+    + (dn ? '<span class="dirty"><span class="material-icons" style="font-size:16px">edit</span>바뀐 것 ' + dn + ' · 저장 안 함</span>' : '<span class="dirty" style="color:var(--text-sub-strong)">저장됨 · ' + E(c.presets[S.pi].savedAt) + '</span>');
+  return '<div class="crumb"><button onclick="S.screen=\'card\';S.layer=null;render()"><span class="material-icons">arrow_back</span>마이로그 캐릭터</button><span>›</span><span>' + E(c.name) + '</span><span>›</span><b style="color:var(--text)">세팅 시뮬</b></div>'
+    + '<div class="hero"><img class="ch-art" src="' + art(c.art) + '" alt=""><div><div class="ch-nm" style="font-size:var(--text-lg)">' + E(c.name) + (c.main ? ' <span class="ch-main" style="margin:0">대표</span>' : '') + '</div><div class="ch-sub">' + E(c.job) + ' · Lv ' + c.level + ' · 저장한 세팅 ' + c.presets.length + '개</div></div>'
+    + '<div class="hero-reg"><div class="lb">등록 스공</div><div class="v">' + (c.skillAtk ? N(c.skillAtk) : '—') + '</div><div class="lb" style="font-weight:500">직접 입력 · 계산값으로 저절로 안 바뀜</div></div>'
+    + '<div class="presets">' + presets + '</div></div>'
+    + '<div class="mtabs"><div class="seg">' + [['eq', '장비'], ['st', '능력치'], ['bf', '버프']].map(([k, l]) => '<button class="' + (S.mtab === k ? 'on' : '') + '" onclick="S.mtab=\'' + k + '\';render()">' + l + '</button>').join('') + '</div></div>'
+    + '<div class="sim">' + eqPanel(r) + '<div style="display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-16);min-width:0">' + statPanel(r) + '</div>' + resPanel(r) + '</div>'
+    + '<div class="mbar"><div class="t"><div class="lb">예상 최대 ' + gchip(r.grade) + '</div><div class="v ' + (isRef(r.grade) ? 'is-ref' : '') + '">' + (r.range ? N(r.range.max) + ' ' + (c.skillAtk ? dfmt(r.range.max - c.skillAtk) : '') : '계산 안 함') + '</div></div><button class="btn-primary" onclick="openLayer(\'result\')">결과 보기</button></div>';
+}
+// 조작
+function touch(id){ if(id) S.changed.add(id); render(); const b = $('#resBig'); if(b){ b.classList.remove('flash'); void b.offsetWidth; b.classList.add('flash'); } }
+function bump(k, d){ S.build.base[k] = Math.max(4, (S.build.base[k] || 0) + d); touch(); }
+function setBase(k, v){ S.build.base[k] = Math.max(4, parseInt(v, 10) || 4); touch(); }
+function toggleBuff(k){ const b = D.buffs[k]; S.build.buffs[b.g] = S.build.buffs[b.g] === k ? null : k; touch(); }
+function openDrawer(id){ S.slot = id; S.layer = 'drawer'; render(); }
+function pickItem(code){ const id = S.slot, cur = S.build.equip[id]; S.build.equip[id] = { code, upg: 0, tucLeft: (D.items[code].stats.tuc || 0), delta: {}, kind: 'virtual', origin: 'manual' }; if(cur && cur.code === code) S.build.equip[id] = cur; S.layer = null; touch(id); toast('「' + D.items[code].name + '」을(를) 가상으로 껴 봤어요 · 저장 전엔 바뀌지 않아요'); }
+function setDelta(k, v){ const it = S.build.equip[S.slot]; const base = (D.items[it.code].stats[k] || 0); it.delta = it.delta || {}; it.delta[k] = (parseInt(v, 10) || 0) - base; if(!it.delta[k]) delete it.delta[k]; S.changed.add(S.slot); render(); }
+function setKind(k){ const it = S.build.equip[S.slot]; if(it){ it.kind = k; S.changed.add(S.slot); render(); } }
+function unequip(){ delete S.build.equip[S.slot]; S.changed.add(S.slot); S.layer = null; render(); }
+function toast(t){ S.toast = t; renderLayer(); clearTimeout(toast.t); toast.t = setTimeout(() => { S.toast = ''; renderLayer(); }, 2600); }
+function openLayer(k){ S.layer = k; render(); }
+function closeLayer(){ S.layer = null; S.slot = null; render(); }
+
+// ── 서랍 · 결과 · 확인창 ──
+function drawerHTML(){
+  const id = S.slot, it = S.build.equip[id], c = ch(), cur = calc(S.build);
+  const alts = (D.alt[id] || []).map(code => { const b = clone(S.build); b.equip[id] = { code, kind: 'virtual', delta: {} }; const r = calc(b); const d = r.range && cur.range ? r.range.max - cur.range.max : null; const st = D.items[code].stats;
+    return '<button class="alt' + (it && it.code === code ? ' cur' : '') + '" onclick="pickItem(' + code + ')"><img src="' + icon(code) + '" alt=""><div><b>' + E(D.items[code].name) + '</b><span>Lv ' + (st.reqLevel || 0) + ' · 공 +' + (st.incPAD || 0) + (st.tuc ? ' · 업횟 ' + st.tuc : '') + (it && it.code === code ? ' · 지금 장비' : '') + '</span></div><div class="d">' + (it && it.code === code ? '<span class="zr">착용 중</span>' : (d == null ? '' : dfmt(d)) + '<div style="font-size:var(--text-2xs,11px);color:var(--text-sub-strong)">순정 · 최대 스공</div>') + '</div></button>'; }).join('');
+  let cur1 = '';
+  if(it){ const st = D.items[it.code].stats, keys = Object.keys(st).filter(k => /^inc/.test(k)).concat(Object.keys(it.delta || {}).filter(k => !(k in st)));
+    const lab = { incPAD: '공격력', incMAD: '마력', incSTR: 'STR', incDEX: 'DEX', incINT: 'INT', incLUK: 'LUK', incPDD: '물리방어', incMDD: '마법방어', incACC: '명중', incEVA: '회피', incMHP: 'HP', incMMP: 'MP', incSpeed: '이동속도', incJump: '점프' };
+    cur1 = '<div><div class="sec-t">지금 장비 · 실제 값<span class="sp" style="flex:1"></span><span class="seg"><button class="' + (it.kind !== 'virtual' ? 'on' : '') + '" onclick="setKind(\'real\')">실제 착용</button><button class="' + (it.kind === 'virtual' ? 'on' : '') + '" onclick="setKind(\'virtual\')">가상</button></span></div>'
+      + '<div class="vals">' + [...new Set(keys)].filter(k => lab[k]).map(k => '<label>' + lab[k] + ' <small>기본 ' + (st[k] || 0) + '</small><span class="stp" style="width:100%"><input style="width:100%;font-size:16px" inputmode="numeric" value="' + ((st[k] || 0) + ((it.delta || {})[k] || 0)) + '" onchange="setDelta(\'' + k + '\',this.value)"></span></label>').join('')
+      + '<label>작 성공 <small>업횟 ' + (st.tuc || 0) + '</small><span class="stp" style="width:100%"><input style="width:100%;font-size:16px" value="+' + (it.upg || 0) + '" readonly></span></label></div>'
+      + '<div style="display:flex;gap:var(--space-8);margin-top:var(--space-10);flex-wrap:wrap"><button class="btn-outline btn-sm"><span class="material-icons">auto_fix_high</span>강화 시뮬에서 강화해 보기</button><button class="btn-link" onclick="unequip()">빼기</button></div></div>'; }
+  return '<div class="scrim" onclick="closeLayer()"></div><div class="drawer" role="dialog" aria-label="' + E(SNAME[id]) + ' 바꾸기">'
+    + '<div class="dr-h">' + (it ? '<div class="slot" style="pointer-events:none"><img src="' + icon(it.code) + '" alt=""></div>' : '<div class="slot empty" data-lb="' + E(SNAME[id]) + '"></div>') + '<div class="t"><b class="' + enhCls(it) + '">' + (it ? E(D.items[it.code].name) + (it.upg ? ' +' + it.upg : '') : '비어 있음') + '</b><span>' + E(SNAME[id]) + ' · ' + E(c.name) + '</span></div><button class="x" onclick="closeLayer()" aria-label="닫기"><span class="material-icons">close</span></button></div>'
+    + '<div class="dr-b">' + cur1
+    + '<div><div class="sec-t">다른 아이템으로 바꿔 보기</div><div class="search"><span class="material-icons" style="color:var(--text-sub-strong)">search</span><input placeholder="이름으로 찾기(예: 람피온, 일비)"></div>'
+    + '<div style="display:flex;gap:var(--space-6);margin:var(--space-8) 0;flex-wrap:wrap"><span class="chipf"><span class="material-icons" style="font-size:14px">check</span>' + E(c.job) + ' · Lv ' + c.level + ' 착용 가능</span><span class="chipf" style="border-color:var(--border);color:var(--text-sub-strong);background:var(--card-bg)">인기순</span></div>'
+    + '<div class="alts">' + (alts || '<p class="note">이 칸은 목업 후보가 없어요(실제 화면은 아이템 DB 전체에서 찾기)</p>') + '</div>'
+    + '<p class="note"><span class="material-icons">info</span>오른쪽 숫자 = 순정(작 0)으로 바꿨을 때 최대 스공 차이 · 같은 계산 엔진</p></div></div>'
+    + '<div class="dr-f"><button class="btn-outline" onclick="closeLayer()">닫기</button><button class="btn-primary" onclick="closeLayer()">적용</button></div></div>';
+}
+function resultSheet(){
+  const c = ch(), r = calc(S.build), sv = calc(S.saved), rows = CC.compare(sv, r);
+  const regRow = '<tr><td>등록 스공(직접 입력)</td><td>' + (c.skillAtk ? N(c.skillAtk) : '—') + '</td><td>' + (r.range ? N(r.range.max) : '—') + '</td><td>' + (r.range && c.skillAtk ? dfmt(r.range.max - c.skillAtk) : '—') + '</td></tr>';
+  const hist = (c.history || []).map(([d, v]) => '<div class="row"><span>' + d + '</span><b class="tab">' + (v == null ? (r.range ? N(r.range.max) + ' <span class="ref">지금</span>' : '—') : N(v)) + '</b></div>').join('');
+  return '<div class="scrim" onclick="closeLayer()"></div><div class="dlg" style="width:min(720px,calc(100% - 32px))" role="dialog" aria-label="계산 결과"><div class="dlg-h" style="display:flex;align-items:center">계산 결과 · ' + E(c.name) + '<span style="flex:1"></span><button class="x" onclick="closeLayer()" aria-label="닫기"><span class="material-icons">close</span></button></div><div class="dlg-b">'
+    + '<div class="ba"><div><div class="lb" style="font-size:var(--text-xs);color:var(--text-sub-strong)">예상 스공 ' + gchip(r.grade) + '</div><div class="n ' + (isRef(r.grade) ? 'is-ref' : '') + '">' + (r.range ? N(r.range.min) + ' ~ ' + N(r.range.max) : '계산 안 함') + '</div></div></div>'
+    + '<table class="cmp"><thead><tr><th></th><th>저장한 세팅</th><th>지금</th><th>차이</th></tr></thead><tbody>' + regRow.replace('<td>' + (c.skillAtk ? N(c.skillAtk) : '—') + '</td>', '<td>' + (c.skillAtk ? N(c.skillAtk) : '—') + ' <span class="ref">등록</span></td>')
+    + rows.map(x => '<tr><td>' + E(x.label) + '</td><td>' + N(x.a) + '</td><td>' + N(x.b) + '</td><td>' + dfmt(x.d, x.pct) + '</td></tr>').join('') + '</tbody></table>'
+    + (hist ? '<div class="hist"><div class="sec-t">성장 기록 · 최대 스공(예시)</div>' + hist + '</div>' : '')
+    + '</div><div class="dlg-f"><button class="btn-outline" onclick="openLayer(\'apply\')">등록 스공에 반영…</button><button class="btn-primary" onclick="openLayer(\'save\')"' + (dirtyN() ? '' : ' disabled') + '>세팅 저장</button></div></div>';
+}
+function saveDlg(){
+  const c = ch(), r = calc(S.build);
+  return '<div class="scrim" onclick="closeLayer()"></div><div class="dlg" role="dialog" aria-label="세팅 저장"><div class="dlg-h">세팅 저장</div><div class="dlg-b">'
+    + '<label class="fld">세팅 이름<input value="' + E(c.presets[S.pi].name) + '"></label>'
+    + '<div class="opt on"><span class="material-icons" style="color:var(--accent)">radio_button_checked</span><div><b>「' + E(c.presets[S.pi].name) + '」 덮어쓰기</b><span>지금 세팅으로 바꿔 저장</span></div></div>'
+    + '<div class="opt"><span class="material-icons" style="color:var(--text-sub-strong)">radio_button_unchecked</span><div><b>새 세팅으로 저장</b><span>예: 자쿰 세팅 · 보스 세팅</span></div></div>'
+    + '<label class="fld">메모(선택)<input placeholder="예: 장갑 공작 3번 성공"></label>'
+    + '<label class="chk"><input type="checkbox" checked>성장 기록에도 남기기 <span class="ref">' + (r.range ? N(r.range.max) : '—') + '</span></label>'
+    + '<p class="note"><span class="material-icons">lock</span>이 브라우저에만 저장 · 다른 사람에게 보이지 않아요 · 등록 스공은 그대로</p>'
+    + '</div><div class="dlg-f"><button class="btn-outline" onclick="closeLayer()">취소</button><button class="btn-primary" onclick="S.saved=clone(S.build);S.changed=new Set();S.layer=null;render();toast(\'저장했어요 · 성장 기록 +1 (목업 — 실제 저장 없음)\')">저장</button></div></div>';
+}
+function applyDlg(){
+  const c = ch(), r = calc(S.build), g = r.grade;
+  const can = r.range && (g === 'A' || g === 'B');
+  const opts = r.range ? [['max', '버프 포함 최대', r.range.max, '지금 켠 버프 · 게임 능력치 창과 같은 기준'], ['nb', '버프 전 최대', r.rangeNoBuff.max, '도핑 없이']] : [];
+  const pick = S.applyKey || 'max', nv = r.range ? (pick === 'max' ? r.range.max : r.rangeNoBuff.max) : null;
+  const body = !r.range ? '<div class="warnbox"><span class="material-icons" style="color:var(--color-warn)">block</span><div>이 직업은 아직 스공을 계산하지 않아서 반영할 값이 없어요(D).</div></div>'
+    : '<div class="ba"><span class="o">' + (c.skillAtk ? N(c.skillAtk) : '없음') + '</span><span class="material-icons">arrow_forward</span><span class="n">' + N(nv) + '</span></div>'
+    + opts.map(([k, l, v, s]) => '<div class="opt' + (pick === k ? ' on' : '') + '" onclick="S.applyKey=\'' + k + '\';render()"><span class="material-icons" style="color:' + (pick === k ? 'var(--accent)' : 'var(--text-sub-strong)') + '">' + (pick === k ? 'radio_button_checked' : 'radio_button_unchecked') + '</span><div><b>' + l + '</b><span>' + s + '</span></div><b>' + N(v) + '</b></div>').join('')
+    + (g === 'B' ? '<div class="warnbox"><span class="material-icons" style="color:var(--color-warn)">warning</span><div><b>확정 아닌 공식(B)</b> — 게임 화면과 맞춰 보지 않은 무기예요. 반영하려면 아래를 체크하세요.<label class="chk" style="margin-top:var(--space-6)"><input type="checkbox">참고값임을 알고 반영</label></div></div>' : '')
+    + (g === 'C' ? '<div class="warnbox"><span class="material-icons" style="color:var(--color-warn)">block</span><div>미검증 공식(C)이라 반영할 수 없어요 · 직접 입력은 내 캐릭터에서</div></div>' : '')
+    + '<p class="note"><span class="material-icons">groups</span>공대 모집 · 지원서에 보이는 스공이 이 값으로 바뀝니다 · 출처 「세팅 시뮬 · ' + E(c.presets[S.pi].name) + '」가 함께 적혀요 · 언제든 직접 고칠 수 있어요</p>';
+  return '<div class="scrim" onclick="closeLayer()"></div><div class="dlg" role="alertdialog" aria-label="등록 스공 바꾸기"><div class="dlg-h">등록 스공을 바꿀까요?</div><div class="dlg-b">' + body + '</div>'
+    + '<div class="dlg-f"><button class="btn-outline" onclick="closeLayer()">취소</button><button class="btn-primary"' + (can ? '' : ' disabled') + ' onclick="S.layer=null;render();toast(\'목업 — 실제 등록 스공은 바꾸지 않았어요\')">' + (r.range ? N(nv) + '(으)로 바꾸기' : '바꾸기') + '</button></div></div>';
+}
+function renderLayer(){
+  let h = '';
+  if(S.layer === 'drawer') h = drawerHTML();
+  else if(S.layer === 'result') h = resultSheet();
+  else if(S.layer === 'save') h = saveDlg();
+  else if(S.layer === 'apply') h = applyDlg();
+  if(S.toast) h += '<div class="toast"><span class="material-icons" style="font-size:18px">check_circle</span>' + E(S.toast) + '</div>';
+  $('#layer').innerHTML = h;
+}
+// ── 흐름 단계(목업 띠) ──
+const STEPS = [['card', '① 내 캐릭터 카드'], ['sim', '② 세팅 시뮬'], ['drawer', '③ 장비 바꾸기'], ['result', '④ 결과 · 비교'], ['save', '⑤ 저장'], ['apply', '⑥ 등록 스공 반영']];
+function go(k, ci){
+  if(k === 'card'){ S.screen = 'card'; S.layer = null; return render(); }
+  if(ci != null || S.screen !== 'sim') openSim(ci != null ? ci : S.ci, 0);
+  if(k === 'drawer'){ S.slot = 'weapon'; S.layer = 'drawer'; }
+  if(k === 'result' || k === 'save' || k === 'apply'){   // 단계 바로가기 — 바뀐 것이 없으면 예시 변경 하나(나이트로드 = 가상 타임리스 람피온 +7 · 다른 캐릭터 = 주 스탯 +5)
+    if(!dirtyN()){ if(S.ci === 0){ S.build.equip.weapon = { code: 1472068, upg: 7, tucLeft: 0, delta: { incPAD: 16 }, kind: 'virtual', origin: 'manual' }; S.changed.add('weapon'); }
+      else { const mk = { 전사: 'STR', 마법사: 'INT', 궁수: 'DEX', 도적: 'LUK', 해적: 'STR' }[ch().family] || 'STR'; S.build.base[mk] += 5; } }
+    S.layer = k; }
+  if(k === 'sim') S.layer = null;
+  render();
+}
+function render(){
+  $('#apCrumb').textContent = S.screen === 'card' ? '마이로그' : '마이로그 / ' + ch().name + ' / 세팅 시뮬';
+  $('#mkSteps').innerHTML = STEPS.map(([k, l]) => '<button class="' + ((S.layer || S.screen) === k ? 'on' : '') + '" onclick="go(\'' + k + '\')">' + l + '</button>').join('');
+  $('#app').innerHTML = S.screen === 'card' ? screenCard() : screenSim();
+  renderLayer();
+}
+const s0 = q.get('s') || 'card', c0 = q.get('c');
+if(q.get('m')) S.mtab = q.get('m');
+if(s0 === 'card') render(); else go(s0, c0 != null ? +c0 : 0);
+</script>
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>통합 UX 검토(C3) — 메뉴 · 프레임 · 광고 · 통합검색 · 도움말 캡처 비교</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-gov-dynamic-subset.min.css">
+<link rel="stylesheet" href="../../css/styles.css">
+<!--
+  [2026-12-10 프로토타입 · Claude 3] 사용자가 고른다 — 이 쪽은 비교만(확정 0). 제품 코드 0.
+  조작: node _dev/mockups/ux_review/serve.js → http://127.0.0.1:8790/_dev/mockups/c3_review/ (전환 축 전부 · 진짜 앱 · 가짜 데이터)
+  캡처: .venv/Scripts/python.exe _dev/tools/proto_nav_20261210.py → _dev/shots/ux_c3_20261210/(추적 안 함 · 이 PC). 아래 그림은 그 폴더를 읽는다.
+  기준: _dev/인계/UX아키텍처_총괄_20261210.md §2 · 정찰 _dev/정찰/통합검색_가이드UX_20261210.md
+-->
+<style>
+  body{ background:var(--bg); color:var(--text); margin:0; }
+  .mk-wrap{ max-width:1240px; margin:0 auto; padding:24px 16px 64px; }
+  .mk-top{ display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:8px; }
+  .mk-top h1{ font-size:var(--text-xl); margin:0 auto 0 0; }
+  .mk-m{ font-size:var(--text-sm); color:var(--text-sub); margin:0 0 10px; line-height:1.6; }
+  .mk-h2{ font-size:var(--text-lg); margin:32px 0 6px; }
+  .mk-tabs{ display:flex; gap:6px; flex-wrap:wrap; margin:8px 0 12px; }
+  .mk-shots{ display:flex; flex-wrap:wrap; gap:12px; align-items:flex-start; }
+  .mk-shots figure{ margin:0; border:1px dashed var(--border); border-radius:var(--radius); padding:8px; background:var(--card-bg); }
+  .mk-shots figcaption{ font-size:var(--text-sm); color:var(--text-sub); margin:0 0 6px; }
+  .mk-shots img{ display:block; max-width:100%; height:auto; }
+  .mk-pc img{ width:600px; } .mk-ph img{ width:220px; }
+  table{ border-collapse:collapse; font-size:var(--text-sm); width:100%; }
+  th,td{ border-bottom:1px solid var(--border); padding:6px 8px; text-align:left; vertical-align:top; }
+  th{ color:var(--text-sub); font-weight:600; }
+</style>
+</head>
+<body>
+<div class="mk-wrap">
+  <div class="mk-top"><h1>통합 UX 검토 — 캡처 비교</h1>
+    <a class="btn btn-primary btn-sm" href="c3_review/">직접 조작(검토 페이지)</a>
+    <button class="btn btn-outline btn-sm" type="button" onclick="document.documentElement.dataset.theme = document.documentElement.dataset.theme==='dark'?'light':'dark'">라이트 / 다크</button></div>
+  <p class="mk-m"><b>메뉴 · 통합검색 · 도움말은 같은 원천</b>(공통 IA <code>ux_review/data/ia.json</code>)에서 그린다 — 손 복사 0. <b>IA 안 둘</b>: 출발점(대메뉴 7) · <b>제안</b>(공대·정산 한 칸 · 보스 타이머 · MY 는 오른쪽 개인 진입 = 대메뉴 5 + MY).</p>
+  <p class="mk-m">대메뉴 7(강화·아이템 · 공대 · 정산 · 타이머 · 고확 · 거래 · MY)은 넷 다 같다 — 다른 것은 <b>하위 기능과 가이드를 어디서 어떻게 보여 주는가</b>. 공대 메뉴 이름은 지금 운영 화면 이름 · 타이머 이름은 C2 타이머 2.0 기준이 나오면 바꾼다. 미출시(거래 잠금 · 고확 휴면 · 게시판 · 숨긴 알림 설정 · 후원 · 광고 · Desktop)는 지금 메뉴 판정을 그대로 따라 안 나온다. 관리자 메뉴는 오른쪽 끝 「관리」로 따로(마스터만).</p>
+
+  <h2 class="mk-h2">시안 넷 — 정보 구조와 탐색 방식</h2>
+  <table>
+    <thead><tr><th>시안</th><th>PC</th><th>모바일</th><th>강점</th><th>약점</th></tr></thead>
+    <tbody>
+      <tr><td><b>A 메가메뉴</b>(포털형)</td><td>대메뉴를 누르면 넓은 판: 기능(이름 + 한 줄) · 가이드 · 도움말 센터</td><td>햄버거 → 아코디언(그룹 → 기능 · 가이드)</td><td>처음 온 사람이 전체를 한 번에 봄 · 가이드가 기능 옆</td><td>자주 쓰는 사람도 매번 펼침 한 번 더</td></tr>
+      <tr><td><b>B ERP형 2Depth</b></td><td>대메뉴 = 그 그룹 첫 기능으로 바로 · 아래 하위 줄이 늘 보임(+ 「가이드」)</td><td>대메뉴 가로 줄 + 하위 줄</td><td>단계 적음 · 지금 탭바와 가장 비슷</td><td>메인에서는 하위가 안 보여 처음 온 사람은 모름 · 줄이 하나 늘어 화면 높이 -44px</td></tr>
+      <tr><td><b>C GNB + LNB</b></td><td>기능 안에서 왼쪽 옆 메뉴(그룹 기능 + 가이드 글 목록)</td><td>옆 메뉴 → 하위 줄 · 햄버거 아코디언</td><td>가이드가 늘 옆에 · 업무 화면(공대 · 정산)에 맞음</td><td>본문 폭 -224px(정산시트 · 표 화면이 좁아짐)</td></tr>
+      <tr><td><b>D 메가 + 상황별 2Depth</b></td><td>메인 = 메가메뉴로 탐색 · 기능 안 = 그 업무 하위 줄(대메뉴는 계속 메가로 펼침)</td><td>A 와 같은 아코디언 + 기능 안 하위 줄</td><td>처음 온 사람(메인)과 자주 쓰는 사람(기능 안) 둘 다</td><td>규칙이 둘이라 구현 · 시험 범위가 가장 큼</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="mk-h2">주요 흐름 — 클릭 수(PC · 프로토타입 기준 · 스크롤 따로)</h2>
+  <table>
+    <thead><tr><th>흐름</th><th>지금</th><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead>
+    <tbody>
+      <tr><td>비로그인 · 메인 → 강화 시뮬 → 아이템 → 그 가이드</td><td>4 + 맨 아래까지 스크롤(가이드가 메뉴에 없음 · 푸터)</td><td>5(펼침 2)</td><td>4(하위 줄 「가이드」 → 도움말 센터 그 칸)</td><td><b>3</b>(옆 메뉴에 글)</td><td>5</td></tr>
+      <tr><td>공대원 · 메인 → 내 공대 → 내 정산내역</td><td><b>2</b></td><td>4</td><td>3(MY → 하위 줄)</td><td>3</td><td>4</td></tr>
+      <tr><td>게임 중 · 메인 → 내 보스 → 작은 창(PIP)</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td></tr>
+      <tr><td>모바일 · 한 기능 가기</td><td>2(가로 탭 · 넘기기)</td><td>3(햄버거 · 그룹 · 기능)</td><td>2(대메뉴 · 하위)</td><td>3</td><td>3</td></tr>
+    </tbody>
+  </table>
+  <p class="mk-m">메가메뉴를 마우스 올림으로 펼치면 A · D 의 「펼침」 클릭이 0 이 된다(대신 지나가다 열리는 문제 · 터치 기기 따로). 지금 탭바보다 단계가 늘지 않는 조건(사용자)을 지키는 것은 B 뿐이고, A · D 는 「올림 펼침」이 있어야 같아진다.</p>
+
+  <h2 class="mk-h2">캡처 — 같은 화면 · 같은 상태</h2>
+  <div class="mk-tabs" id="vt"></div>
+  <div class="mk-tabs" id="st"></div>
+  <div class="mk-shots" id="shots"></div>
+
+  <h2 class="mk-h2">프레임 A/B/C × 화면 × 폭 — 광고 정상 · 폰 앵커 켜짐(운영) · 메뉴 D</h2>
+  <p class="mk-m">A 포털 = 메인 띠 + 옆 레일(여백이 있을 때만 · 없으면 레일이 먼저 빠짐) · B 업무 = 옆 메뉴 아래 한 칸 + 본문 끝 · C 유형별 = 메인 띠 · 정보형 옆 · 업무형 본문 끝 · <b>정산시트 · 강화 시뮬(F04) · 타이머(F05) 작업 영역 안 0</b>. 레일 · 옆 메뉴 칸 크기는 C5 표 밖(자리 표시). 띠 · 본문 크기는 C5 규격.</p>
+  <div class="mk-tabs" id="ft"></div>
+  <div class="mk-shots" id="fshots"></div>
+  <h2 class="mk-h2">광고 상태 · 사용자 결정 비교(프레임 C)</h2>
+  <div class="mk-shots" id="ashots"></div>
+
+  <h2 class="mk-h2">통합검색 — 지금 ↔ 제안</h2>
+  <p class="mk-m">제안: 유형 9(기능 → 공대·모집 → 보스 → 타이머 → 아이템 → 고확 → 거래 게시판 → 가이드 → 공지 · 아이템 이름을 정확히 치면 아이템이 맨 위) · 비공개 0(정산시트 내용 · 내 정산 · 남의 캐릭터 · 비공개 공대 · 문의 · 설정 · 관리자) · 로그인이 필요한 기능은 「로그인」 표시 · 고확 · 거래 글은 그 화면 검색으로(새 읽기 0 · 순위 · 트렌드 정책 그대로) · 도구 검색어(보스 타이머 · 수령액 · 스공 · 디스코드 …) · 메뉴에 없는 운영 화면(내 보스 · 사냥터 · 세팅 시뮬) · 보스 지역(네오도쿄) · 묶음당 PC 5 · 폰 3. 「도구」 목록 = 위 메뉴 표와 같은 목록. 공대 모집 줄은 캡처용 예시(실제는 이미 읽힌 공대 찾기 목록만 · 새 읽기 0).</p>
+  <div class="mk-tabs" id="qt"></div>
+  <div class="mk-shots" id="sshots"></div>
+
+  <h2 class="mk-h2">도움말 센터 — 지금 /guide/ ↔ 목업</h2>
+  <p class="mk-m">카테고리 7 · 검색칸 · 칸마다 「바로 열기」(실제 기능 주소) · 글은 제목 + 한 줄 · 붙일 절(회색)은 C6 사실 확인 뒤 글에 넣는다. 고확 글은 외부 noindex 그대로 · 여기와 통합검색에는 나온다. 직접 보기: <a href="dev_guide_help_20261210.html">dev_guide_help_20261210.html</a>(저장소 뿌리에서 띄울 때 머리 · 푸터가 붙는다).</p>
+  <div class="mk-shots" id="hshots"></div>
+</div>
+<script>
+(function(){
+  const D = '../shots/ux_c3_20261210/';
+  const V = ['ASIS','A','B','C','D','D-alt'], VN = { ASIS:'지금', A:'A 메가', B:'B 2Depth', C:'C LNB', D:'D 메가+2Depth', 'D-alt':'D · 제안 IA' };
+  const S = [['dashboard','메인(A · D = 「공대」 펼침 · 폰 = 서랍)'],['mysettlement','기능 안 — 내 정산내역']];
+  const T = [['pc_light_login','PC 라이트 로그인'],['pc_dark_guest','PC 다크 비로그인'],['m_light_login','폰 라이트 로그인'],['m_dark_guest','폰 다크 비로그인']];
+  let sv = 'D', ss = 'dashboard';
+  const btn = (box, list, cur, set) => { box.innerHTML = list.map(([k, n]) => `<button class="btn btn-sm ${k === cur ? 'btn-primary' : 'btn-outline'}" data-k="${k}">${n}</button>`).join(''); box.onclick = e => { const b = e.target.closest('button'); if (b) set(b.dataset.k); }; };
+  function draw(){
+    btn(document.getElementById('vt'), V.map(v => [v, VN[v]]).concat([['ALL', '모두 나란히']]), sv, k => { sv = k; draw(); });
+    btn(document.getElementById('st'), S, ss, k => { ss = k; draw(); });
+    const vs = sv === 'ALL' ? V : ['ASIS', sv].filter((x, i, a) => a.indexOf(x) === i);
+    document.getElementById('shots').innerHTML = T.map(([t, tn]) => vs.map(v => `<figure class="${t.startsWith('m_') ? 'mk-ph' : 'mk-pc'}"><figcaption>${VN[v]} · ${tn}</figcaption><img loading="lazy" src="${D}nav_${v}_${ss}_${t}.png" alt=""></figure>`).join('')).join('');
+  }
+  draw();
+  let sq = '네오도쿄';
+  function drawQ(){
+    btn(document.getElementById('qt'), [['네오도쿄','네오도쿄'],['수령액','수령액'],['혼테일','혼테일'],['스공','스공']], sq, k => { sq = k; drawQ(); });
+    document.getElementById('sshots').innerHTML = [['pc_light','PC 라이트'],['pc_dark','PC 다크'],['m_light','폰 라이트'],['m_dark','폰 다크']].map(([t, tn]) =>
+      ['ASIS','NEW'].map(v => `<figure class="${t.startsWith('m_') ? 'mk-ph' : 'mk-pc'}"><figcaption>${v === 'ASIS' ? '지금' : '제안'} · 「${sq}」 · ${tn}</figcaption><img loading="lazy" src="${D}search_${v}_${sq}_${t}.png" alt=""></figure>`).join('')).join('');
+  }
+  drawQ();
+  let fs = 'dashboard';
+  function drawF(){
+    btn(document.getElementById('ft'), [['dashboard','메인'],['settlement','정산시트'],['items','강화 시뮬'],['horntail-timer','타이머']], fs, k => { fs = k; drawF(); });
+    document.getElementById('fshots').innerHTML = [1920, 1440, 1024, 375].map(w => ['ASIS','A','B','C'].map(f => `<figure class="${w <= 768 ? 'mk-ph' : 'mk-pc'}"><figcaption>${f === 'ASIS' ? '지금' : '프레임 ' + f} · ${w}</figcaption><img loading="lazy" src="${D}frame_${f}_${fs}_${w}.png" alt=""></figure>`).join('')).join('');
+  }
+  drawF();
+  document.getElementById('ashots').innerHTML = [['ad_loading_reserve','로딩 · 본문 예약 280','pc'],['ad_loading_noreserve','로딩 · 예약 없음(지금)','pc'],['ad_empty_collapse','빈 슬롯 · 접기','pc'],['ad_empty_keep','빈 슬롯 · 그대로(지금)','pc'],['ad_nolabel','「광고」 라벨 없음','pc'],['ad_m_anchor_on','폰 · 앵커 켜짐(운영)','ph'],['ad_m_anchor_off','폰 · 앵커 꺼짐','ph']]
+    .map(([f, n, k]) => `<figure class="mk-${k}"><figcaption>${n}</figcaption><img loading="lazy" src="${D}${f}.png" alt=""></figure>`).join('');
+  document.getElementById('hshots').innerHTML = [['pc_light','PC 라이트'],['pc_dark','PC 다크'],['m_light','폰 라이트'],['m_dark','폰 다크']].map(([t, tn]) =>
+    [['asis','지금'],['new','목업'],['new_q','목업 · 「디스코드」 검색']].map(([v, vn]) => `<figure class="${t.startsWith('m_') ? 'mk-ph' : 'mk-pc'}"><figcaption>${vn} · ${tn}</figcaption><img loading="lazy" src="${D}help_${v}_${t}.png" alt=""></figure>`).join('')).join('');
+})();
+</script>
+</body>
+</html>

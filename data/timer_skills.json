@@ -1,0 +1,199 @@
+{
+  "_meta": {
+    "source": "https://maplestory.io/api/wz/GMS/64/Skill/{job}.img/skill/{id} · 수집 2026-09-10",
+    "note": "name 은 메이플랜드 표기(= build-skills.js 의 TARGETS). KMS 표기를 쓰지 않는 이유는 스크립트 머리말 참고 — 실버호크가 「피닉스」로 개명돼 있다. durationSec 는 【타이머가 셀 초】이고, 그 초가 무엇인지는 timeKind 가 말한다 — 'duration' 이면 level/{마스터레벨}/time(지속시간), 'cooltime' 이면 level/{마스터레벨}/cooltime(재사용 대기시간)의 값이다. ★ 둘 다 있으면 cooltime 을 쓴다 — 타이머가 재는 것은 「언제 다시 쓸 수 있나」이기 때문이다(인피니티·연막탄이 그 경우다. 지속 40·60 이 아니라 쿨 600 이 실린다). 레이드 쪽 SKILL_DERIVE(js/app.js)도 같은 기준이라 두 화면이 같은 값을 말한다. null 이면 원천에 둘 다 없는 것 — 손으로 채우지 않는다. job 은 Skill.wz 직업 img 번호. group 은 화면의 계열 칩이 보는 값이고 「공통」은 계열 칩이 아니라 공통 칩에만 뜬다(job 첫 자리로는 못 가른다 — 부스터는 소드 것 110 을, 메이플용사는 112 를 물려받아 둘 다 전사로 보인다). icon 은 저장소 루트 기준 상대경로."
+  },
+  "skills": [
+    {
+      "id": 2311003,
+      "name": "홀리심볼",
+      "job": "231",
+      "group": "법사",
+      "durationSec": 120,
+      "timeKind": "duration",
+      "icon": "assets/skill/skill_2311003.png"
+    },
+    {
+      "id": 2001002,
+      "name": "매직가드",
+      "job": "200",
+      "group": "법사",
+      "durationSec": 600,
+      "timeKind": "duration",
+      "icon": "assets/skill/skill_2001002.png"
+    },
+    {
+      "id": 2301003,
+      "name": "인빈서블",
+      "job": "230",
+      "group": "법사",
+      "durationSec": 300,
+      "timeKind": "duration",
+      "icon": "assets/skill/skill_2301003.png"
+    },
+    {
+      "id": 2321003,
+      "name": "바하뮤트",
+      "job": "232",
+      "group": "법사",
+      "durationSec": 160,
+      "timeKind": "duration",
+      "icon": "assets/skill/skill_2321003.png"
+    },
+    {
+      "id": 2121004,
+      "name": "인피니티",
+      "job": "212",
+      "group": "법사",
+      "durationSec": 600,
+      "timeKind": "cooltime",
+      "icon": "assets/skill/skill_2121004.png"
+    },
+    {
+      "id": 1301007,
+      "name": "하이퍼바디",
+      "job": "130",
+      "group": "전사",
+      "durationSec": 300,
+      "timeKind": "duration",
+      "icon": "assets/skill/skill_1301007.png"
+    },
+    {
+      "id": 1321007,
+      "name": "비홀더",
+      "job": "132",
+      "group": "전사",
+      "durationSec": 1200,
+      "timeKind": "duration",
+      "icon": "assets/skill/skill_1321007.png"
+    },
+    {
+      "id": 1201007,
+      "name": "파워가드",
+      "job": "120",
+      "group": "전사",
+      "durationSec": 90,
+      "timeKind": "duration",
+      "icon": "assets/skill/skill_1201007.png"
+    },
+    {
+      "id": 3111005,
+      "name": "실버호크",
+      "job": "311",
+      "group": "궁수",
+      "durationSec": 180,
+      "timeKind": "duration",
+      "icon": "assets/skill/skill_3111005.png"
+    },
+    {
+      "id": 3121002,
+      "name": "샤프아이즈",
+      "job": "312",
+      "group": "궁수",
+      "durationSec": 300,
+      "timeKind": "duration",
+      "icon": "assets/skill/skill_3121002.png"
+    },
+    {
+      "id": 3001003,
+      "name": "집중",
+      "job": "300",
+      "group": "궁수",
+      "durationSec": 300,
+      "timeKind": "duration",
+      "icon": "assets/skill/skill_3001003.png"
+    },
+    {
+      "id": 4101004,
+      "name": "헤이스트",
+      "job": "410",
+      "group": "도적",
+      "durationSec": 200,
+      "timeKind": "duration",
+      "icon": "assets/skill/skill_4101004.png"
+    },
+    {
+      "id": 4111001,
+      "name": "메소업",
+      "job": "411",
+      "group": "도적",
+      "durationSec": 120,
+      "timeKind": "duration",
+      "icon": "assets/skill/skill_4111001.png"
+    },
+    {
+      "id": 4111002,
+      "name": "쉐도우파트너",
+      "job": "411",
+      "group": "도적",
+      "durationSec": 180,
+      "timeKind": "duration",
+      "icon": "assets/skill/skill_4111002.png"
+    },
+    {
+      "id": 4211005,
+      "name": "메소가드",
+      "job": "421",
+      "group": "도적",
+      "durationSec": 120,
+      "timeKind": "duration",
+      "icon": "assets/skill/skill_4211005.png"
+    },
+    {
+      "id": 4221006,
+      "name": "연막탄",
+      "job": "422",
+      "group": "도적",
+      "durationSec": 600,
+      "timeKind": "cooltime",
+      "icon": "assets/skill/skill_4221006.png"
+    },
+    {
+      "id": 5121009,
+      "name": "윈드부스터",
+      "job": "512",
+      "group": "해적",
+      "durationSec": 300,
+      "timeKind": "duration",
+      "icon": "assets/skill/skill_5121009.png"
+    },
+    {
+      "id": 5121010,
+      "name": "타임리프",
+      "job": "512",
+      "group": "해적",
+      "durationSec": 1200,
+      "timeKind": "cooltime",
+      "icon": "assets/skill/skill_5121010.png"
+    },
+    {
+      "id": 1101004,
+      "name": "부스터",
+      "job": "110",
+      "group": "공통",
+      "durationSec": 200,
+      "timeKind": "duration",
+      "icon": "assets/skill/skill_1101004.png"
+    },
+    {
+      "id": 1121000,
+      "name": "메이플용사 20",
+      "job": "112",
+      "group": "공통",
+      "durationSec": 600,
+      "timeKind": "duration",
+      "icon": "assets/skill/skill_1121000.png"
+    },
+    {
+      "id": 1121000,
+      "name": "메이플용사 30",
+      "job": "112",
+      "group": "공통",
+      "durationSec": 900,
+      "timeKind": "duration",
+      "icon": "assets/skill/skill_1121000.png",
+      "keySuffix": "30",
+      "specNote": "메이플랜드 마스터리북 사양(lv30 = 900초). GMS/64 원천에는 lv20 까지만 있다."
+    }
+  ]
+}

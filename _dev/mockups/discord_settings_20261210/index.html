@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>목업 — Discord 설정 한 곳 모으기(가 · 나 · 다) · 2026-12-10</title>
+<link rel="stylesheet" href="../../../css/styles.css">
+<style>
+  /* 목업 전용 배치 — 운영 부품(.ms-dc-card · .dn-card · .dn-row · .toggle-switch · .btn · .dn-pill)은 styles.css 그대로 */
+  body{margin:0;background:var(--bg);color:var(--text);font-family:inherit}
+  .mk{max-width:1200px;margin:0 auto;padding:24px 16px 64px}
+  .mk h1{font-size:var(--text-lg);margin:0 0 4px}
+  .mk .lead{color:var(--text-sub);font-size:var(--text-sm);margin:0 0 16px}
+  .mk-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+  .mk-bar .sp{flex:1}
+  .mk-note{font-size:var(--text-sm);color:var(--text-sub);background:var(--surface-alt);border:1px solid var(--border);border-radius:8px;padding:10px 12px;margin-bottom:16px}
+  .mk-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px}
+  @media (max-width:900px){ .mk-grid{grid-template-columns:1fr} }
+  .mk-pane{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px}
+  .mk-pane > .cap{font-size:var(--text-xs);color:var(--text-sub);margin:0 0 8px}
+  .mk-pane h3{font-size:var(--text-md);margin:16px 0 6px}
+  .mk-pane h3:first-of-type{margin-top:0}
+  .mk-row-link{display:flex;justify-content:flex-end;margin-top:8px}
+  .mk-side{display:flex;flex-direction:column;gap:16px}
+  .mk-gone{opacity:.45;text-decoration:line-through}
+  .mk-tag{display:inline-block;font-size:var(--text-2xs);padding:1px 6px;border-radius:999px;background:var(--surface-alt);border:1px solid var(--border);color:var(--text-sub);margin-left:6px;vertical-align:1px}
+  /* 고르지 않은 안만 숨긴다(운영 CSS 의 id 선택자보다 세게) — 고른 안은 부품 본래 display 그대로 */
+  body[data-v="ga"] .mk [data-v]:not([data-v~="ga"]){display:none !important}
+  body[data-v="na"] .mk [data-v]:not([data-v~="na"]){display:none !important}
+  body[data-v="da"] .mk [data-v]:not([data-v~="da"]){display:none !important}
+  body[data-v="an"] .mk [data-v]:not([data-v~="an"]){display:none !important}
+  .mk-diff{margin:6px 0 0;padding-left:18px} .mk-diff li{margin:2px 0}
+  .mk-status{font-size:var(--text-sm);color:var(--text-sub);padding:4px 0 8px}
+  .mk-bar .btn[aria-pressed="true"]{outline:2px solid var(--accent);outline-offset:1px}
+</style>
+</head>
+<body data-v="an">
+<div class="mk">
+  <h1>Discord 설정 — MY 통합 관리 가안 + 비교</h1>
+  <p class="lead">먼저 볼 것: <b>가안 · MY 통합 + 빠른 설정</b>(총괄 검토 우선). 비교용으로 가 · 나 · 다도 남겨 둔다. 정찰 <code>_dev/정찰/Discord_UX_20261210.md</code> 3절. 실제 운영 부품(styles.css)으로 그린 정적 목업 · 운영 0 · 저장 칸 · 함수는 모든 안에서 지금 그대로(새 저장소 0).</p>
+  <div class="mk-bar" role="group" aria-label="안 고르기">
+    <button class="btn btn-outline btn-sm" data-pick="an" aria-pressed="true">가안 · MY 통합 + 빠른 설정 (검토 우선)</button>
+    <button class="btn btn-outline btn-sm" data-pick="ga" aria-pressed="false">가 · 한 곳 + 바로가기</button>
+    <button class="btn btn-outline btn-sm" data-pick="na" aria-pressed="false">나 · 한 곳만</button>
+    <button class="btn btn-outline btn-sm" data-pick="da" aria-pressed="false">다 · 지금 그대로 + 정리만</button>
+    <span class="sp"></span>
+    <button class="btn btn-ghost btn-sm" id="mkTheme">라이트 / 다크</button>
+  </div>
+
+  <div class="mk-note" data-v="an"><b>MY › 알림 및 설정 › 디스코드</b>에서 전부 관리한다: 받는 곳(DM) · 서버 연결 · 전체 · 공대 신청 결과 · 보스 젠 · <b>보스별 켬/끔</b> · 시점 · 공대별 정산. 내 보스 · 공대 화면에는 <b>그 화면 것만</b> 빠른 설정(켬/끔) + 상태 한 줄 + 「MY 에서 전체 설정 →」.
+    <ul class="mk-diff"><li><b>바뀌는 점</b> — 보스별 켬/끔을 MY 목록에서도 바꾼다(지금은 내 보스 화면 종으로만 · 같은 칸 bossNotify["보스|캐릭"]) · 두 화면 머리에 상태 한 줄(연결 · 서버 입장) · 「내 설정 › 알림」 자리가 MY 「알림 및 설정」으로 옮김(옛 진입 주소는 새 자리로 이어 줌) · 「알림 시점」 이름 나눔(내 보스 / 공대) · 서버 낱말 「서버 입장」 하나.</li>
+    <li><b>빠지는 점</b> — 「파티 알림」 스위치(기능 없음 · 값 partyNotify 는 보존) · 공대 탭 공대원 화면의 긴 설명(한 줄 상태로). 데이터 · 함수 · 공대장 전용 설정(공대 전체 정산 · 공대 시점 · 수신 상태 · 최근 발송)은 그대로 공대 화면.</li></ul></div>
+  <div class="mk-note" data-v="ga">설정의 주인은 MY › 알림 및 설정 › 「디스코드」. 내 보스 · 공대 화면에는 <b>같은 칸</b>을 쓰는 빠른 스위치를 남기고 「알림 설정 전체 →」 링크를 단다. 보스 줄 하나 끄기는 지금처럼 한 번.</div>
+  <div class="mk-note" data-v="na">설정은 MY 한 곳에서만. 내 보스 · 공대 화면의 스위치는 걷고 링크만 남긴다. 단순하지만 보스 줄 하나 끄려면 화면을 옮겨야 한다(자주 쓰는 기능 단계 +1).</div>
+  <div class="mk-note" data-v="da">위치는 지금 그대로(내 설정 › 알림 · 내 보스 · 공대 탭). 아래 정리만: 「파티 알림」 걷기 · 「알림 시점」 이름 나누기 · 「서버 입장」 낱말 하나 · 공대장 「(서버 미입장)」.</div>
+
+  <div class="mk-grid">
+    <!-- 왼쪽: 설정 화면 -->
+    <section class="mk-pane" id="msPanel-notify" aria-label="설정 화면">
+      <p class="cap" data-v="ga na an">MY › 알림 및 설정 › <b>디스코드</b></p>
+      <p class="cap" data-v="da">내 설정 › 알림 (지금 자리)</p>
+
+      <h3>연결 상태</h3>
+      <div class="ms-dc-card is-linked">
+        <div class="ms-dc-icon"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.3 4.4a19.8 19.8 0 0 0-4.9-1.5l-.6 1.3a18.3 18.3 0 0 0-5.5 0l-.6-1.3a19.7 19.7 0 0 0-4.9 1.5C.6 9 0 13.6.3 18.1a19.9 19.9 0 0 0 6 3l1.3-2.1a12.9 12.9 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12.1 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.8 19.8 0 0 0 6-3c.5-5.2-.8-9.7-3.7-13.7zM8 15.3c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4z"/></svg></div>
+        <div class="ms-dc-text">
+          <div class="ms-dc-title">디스코드 연동됨 · tester <span class="dn-pill is-warn">서버 입장 필요</span></div>
+          <div class="ms-dc-desc">디스코드는 같은 서버에 있는 봇만 DM을 보낼 수 있어요 · 로그지지 디스코드 서버에 입장해 주세요</div>
+        </div>
+        <button class="btn btn-primary ms-dc-btn" type="button">서버 입장</button>
+      </div>
+
+      <h3>받을 알림</h3>
+      <div class="dn-card" style="padding:0">
+        <div class="dn-row" style="padding:12px 16px" data-v="an"><div class="dn-row-text"><div class="dn-row-title">받는 곳</div><div class="dn-row-desc">디스코드 DM(지금 유일 · 서버 채널 발송 없음)</div></div><span class="dn-pill is-on">DM</span></div>
+        <div class="dn-row" style="padding:12px 16px"><div class="dn-row-text"><div class="dn-row-title">전체 알림</div><div class="dn-row-desc">끄면 아래 모든 디스코드 DM이 가지 않아요</div></div><label class="toggle-switch"><input type="checkbox" checked><span class="toggle-slider"></span></label></div>
+        <div class="dn-row" style="padding:12px 16px;border-top:1px solid var(--row-line)"><div class="dn-row-text"><div class="dn-row-title">공대 신청 결과</div><div class="dn-row-desc">내가 신청한 공대 승인 · 거절</div></div><label class="toggle-switch"><input type="checkbox" checked><span class="toggle-slider"></span></label></div>
+        <div class="dn-row" style="padding:12px 16px;border-top:1px solid var(--row-line)"><div class="dn-row-text"><div class="dn-row-title">보스 젠 알림</div><div class="dn-row-desc" data-v="ga na da">내 보스의 젠 시각에 맞춰 · 보스 줄마다 끄기는 내 보스 화면의 종</div><div class="dn-row-desc" data-v="an">내 보스의 젠 시각에 맞춰 · 보스별 켬/끔은 아래 목록</div></div><label class="toggle-switch"><input type="checkbox" checked><span class="toggle-slider"></span></label></div>
+        <div class="dn-row" style="padding:12px 16px;border-top:1px solid var(--row-line)"><div class="dn-row-text"><div class="dn-row-title">내 보스 알림 시점</div><div class="dn-row-desc">젠 30분 전 · 10분 전</div></div><button class="btn btn-outline btn-sm" type="button">바꾸기</button></div>
+        <div class="dn-row mk-gone" style="padding:12px 16px;border-top:1px solid var(--row-line)"><div class="dn-row-text"><div class="dn-row-title">파티 알림 <span class="mk-tag">걷음 · 파티 기능 없음 · 값은 보존</span></div></div></div>
+      </div>
+
+      <h3 data-v="an">보스별 알림</h3>
+      <div class="dn-card" style="padding:0" data-v="an">
+        <div class="dn-row" style="padding:12px 16px"><div class="dn-row-text"><div class="dn-row-title">자쿰 · 캐릭A</div><div class="dn-row-desc">다음 젠 21:40</div></div><label class="toggle-switch"><input type="checkbox" checked><span class="toggle-slider"></span></label></div>
+        <div class="dn-row" style="padding:12px 16px;border-top:1px solid var(--row-line)"><div class="dn-row-text"><div class="dn-row-title">자쿰 · 캐릭B</div><div class="dn-row-desc">캐릭 설정 없음 → 「자쿰」 값을 따름</div></div><label class="toggle-switch"><input type="checkbox" checked><span class="toggle-slider"></span></label></div>
+        <div class="dn-row" style="padding:12px 16px;border-top:1px solid var(--row-line)"><div class="dn-row-text"><div class="dn-row-title">혼테일 · 캐릭A</div><div class="dn-row-desc">꺼 둠</div></div><label class="toggle-switch"><input type="checkbox"><span class="toggle-slider"></span></label></div>
+      </div>
+      <h3>공대별 정산 알림</h3>
+      <div class="dn-card" style="padding:0">
+        <div class="dn-row" style="padding:12px 16px"><div class="dn-row-text"><div class="dn-row-title">자쿰 정예 공대</div></div><label class="toggle-switch"><input type="checkbox" checked><span class="toggle-slider"></span></label></div>
+        <div class="dn-row" style="padding:12px 16px;border-top:1px solid var(--row-line);opacity:.5"><div class="dn-row-text"><div class="dn-row-title">혼테일 주말 공대</div><div class="dn-row-desc">공대장이 정산 알림을 껐어요</div></div><div class="dn-row-desc">—</div></div>
+      </div>
+      <div class="mk-row-link" data-v="ga na an"><button class="btn-link" type="button">내가 공대장인 공대: 공대 알림 설정 →</button></div>
+      <p class="dn-row-desc" style="margin-top:12px">알림 갈래 · 조용한 시간은 서버 지원 뒤에 이 아래에 붙는다(지금 숨김 그대로).</p>
+    </section>
+
+    <!-- 오른쪽: 다른 화면에서 보이는 모습 -->
+    <div class="mk-side">
+      <section class="mk-pane" id="tbPanel-alert" aria-label="내 보스 화면">
+        <p class="cap">내 보스(타이머) 머리 · 줄</p>
+        <div class="mk-status" data-v="an">디스코드 DM · 켜짐 · <b>서버 입장 필요</b></div>
+        <div class="dn-row" style="padding:8px 0" data-v="ga da an"><div class="dn-row-text"><div class="dn-row-title">디스코드 알림</div><div class="dn-row-desc">보스 젠 알림과 같은 스위치</div></div><label class="toggle-switch"><input type="checkbox" checked><span class="toggle-slider"></span></label></div>
+        <div class="dn-row" style="padding:8px 0;border-top:1px solid var(--row-line)" data-v="ga da an"><div class="dn-row-text"><div class="dn-row-title">자쿰 · 캐릭A</div><div class="dn-row-desc">다음 젠 21:40 · 종 켜짐</div></div><button class="btn btn-outline btn-sm" type="button" aria-label="알림 끄기">종</button></div>
+        <div class="dn-row" style="padding:8px 0" data-v="na"><div class="dn-row-text"><div class="dn-row-title">디스코드 알림: 켜짐</div><div class="dn-row-desc">보스 줄마다 끄기도 설정에서</div></div></div>
+        <div class="mk-row-link" data-v="ga na"><button class="btn-link" type="button">알림 설정 전체 →</button></div>
+        <div class="mk-row-link" data-v="an"><button class="btn-link" type="button">MY 에서 전체 설정 →</button></div>
+      </section>
+
+      <section class="mk-pane" id="rdPanel-discord" aria-label="공대 화면">
+        <p class="cap">공대 › 디스코드 알림 탭</p>
+        <div class="mk-status" data-v="an">디스코드 DM · 내 정산 알림 켜짐 · <b>서버 입장 필요</b></div>
+        <div class="dn-row" style="padding:8px 0" data-v="ga da an"><div class="dn-row-text"><div class="dn-row-title">내 정산 알림</div><div class="dn-row-desc">이 공대에서 정산이 생기면 DM</div></div><label class="toggle-switch"><input type="checkbox" checked><span class="toggle-slider"></span></label></div>
+        <div class="dn-row" style="padding:8px 0" data-v="na"><div class="dn-row-text"><div class="dn-row-title">내 정산 알림: 켜짐</div></div></div>
+        <h3 style="margin-top:12px">공대장 전용 <span class="mk-tag">모든 안에서 이 화면에 남음</span></h3>
+        <div class="dn-row" style="padding:8px 0"><div class="dn-row-text"><div class="dn-row-title">공대 알림 시점(공대장이 정함)</div><div class="dn-row-desc">공대원 전체 · 젠 30분 전</div></div></div>
+        <div class="dn-row" style="padding:8px 0;border-top:1px solid var(--row-line)"><div class="dn-row-text"><div class="dn-row-title">캐릭B</div><div class="dn-row-desc">3시간 전 (서버 미입장)</div></div></div>
+        <div class="mk-row-link" data-v="ga na"><button class="btn-link" type="button">내 알림 설정 →</button></div>
+        <div class="mk-row-link" data-v="an"><button class="btn-link" type="button">MY 에서 전체 설정 →</button></div>
+      </section>
+    </div>
+  </div>
+</div>
+<script>
+  document.querySelectorAll('[data-pick]').forEach(b => b.addEventListener('click', () => {
+    document.body.dataset.v = b.dataset.pick;
+    document.querySelectorAll('[data-pick]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  }));
+  document.getElementById('mkTheme').addEventListener('click', () => {
+    const h = document.documentElement; h.dataset.theme = h.dataset.theme === 'dark' ? 'light' : 'dark';
+  });
+</script>
+</body>
+</html>

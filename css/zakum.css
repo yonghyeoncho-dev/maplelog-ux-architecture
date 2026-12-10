@@ -1,0 +1,103 @@
+/* css/zakum.css — 자쿰 채널 체크판(zakum.html · 2026-10-13 · 목업 _dev/mockups/zakum_channel_mockup.html)
+   ★ zk- 클래스는 이 파일에만 있다(결정대기 2026-10-13 ④). 값은 KRDS 토큰만 — hex 0.
+   ★ 버튼 · 입력칸 · 칸 크기 세그먼트는 styles.css 의 기존 클래스(.btn .btn-fill · .modal-input · .qs-seg)를 쓴다.
+   ★ 브레이크포인트를 더하지 않는다(R2-4). 열 수는 칸 최소 폭(--zk-cw)으로 auto-fill 이 정한다 — 목업과 같은 방식. */
+
+.zk-wrap { max-width: 1040px; margin: 0 auto; padding: var(--space-24) var(--space-16); }
+.zk-title { font-size: var(--text-xl); font-weight: 700; margin: 0 0 var(--space-4); color: var(--text); }
+.zk-desc { font-size: var(--text-sm); color: var(--text-sub); margin: 0 0 var(--space-16); word-break: keep-all; }
+.zk-card { padding: var(--space-16); border-radius: var(--radius-lg); margin-bottom: 0; }
+.zk-sub { color: var(--text-sub); font-size: var(--text-xs); }
+
+/* 안내(비로그인 · 비구성원) */
+.zk-gate-msg { margin: 0; font-size: var(--text-base); color: var(--text); }
+#zkGate > .btn { margin-top: var(--space-12); text-decoration: none; }   /* 전역 a 밑줄을 버튼에서만 끈다 · 2026-10-14 사이에 숨은 줄이 생겨 인접 선택자(.zk-gate-msg + .btn) → 직계 자식으로 */
+/* [2026-10-14] 비로그인 — 돌아올 주소(# 키 포함). 긴 키가 375 를 넘지 않게 아무 데서나 줄바꿈 · 눌러서 한 번에 고르기 */
+.zk-gate-url { margin: var(--space-12) 0 0; word-break: break-all; user-select: all; }
+
+/* [2026-10-14] 비회원 체크 — 목업 _dev/mockups/zakum_guest_mockup.html ① 닉네임 · ② 비회원 줄 · ③ 판 없음. 간격 = 지시서 값(6 · 8 · 12 · 14)의 같은 값 토큰 */
+.zk-guest-form { display: flex; gap: var(--space-6); margin: var(--space-12) 0 var(--space-8); }   /* 위 12 = 목업 안내 글 아래 간격 */
+.zk-guest-form .modal-input { flex: 1; }
+.zk-guest-form[hidden], .zk-gate-or[hidden], .zk-bar[hidden] { display: none; }   /* display:flex 가 [hidden] 기본값을 덮으므로 되돌린다 */
+#zkGuestHint, .zk-guest-err { margin: 0; }
+.zk-guest-err { margin-top: var(--space-4); color: var(--color-danger); }
+.zk-gate-sub { margin: var(--space-12) 0 0; }
+.zk-gate-or { display: flex; align-items: center; justify-content: space-between; gap: var(--space-8); margin-top: var(--space-14); padding-top: var(--space-12); border-top: 1px solid var(--border); }
+.zk-gate-or #zkGateHome { flex: 0 0 auto; text-decoration: none; }
+.zk-me { font-size: var(--text-xs); color: var(--text-sub); }
+.zk-me b { color: var(--text); font-weight: 600; }
+.zk-me .btn-link { font-size: inherit; padding: 0; }   /* .btn-link 의 --text-sm · 좌우 8 을 이 줄 글자(--text-xs)에 맞춘다(목업 ②) */
+
+/* 머리 줄 — 목업 .bar · .stat */
+.zk-bar { display: flex; flex-wrap: wrap; gap: var(--space-8) var(--space-16); align-items: center; justify-content: space-between; margin-bottom: var(--space-12); }
+.zk-stat { display: flex; gap: var(--space-16); align-items: baseline; flex-wrap: wrap; font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
+.zk-stat b { font-size: var(--text-lg); }
+/* styles.css 모바일 블록의 .qs-seg{margin-left:auto}(캡처 모달용)가 여기서는 세그먼트를 오른쪽으로 민다 — 이 판 안에서만 되돌린다 */
+.zk-bar .qs-seg { margin-left: 0; }
+.zk-jump { display: flex; gap: var(--space-8); align-items: center; }
+.zk-jump .zk-jump-no { width: 120px; }
+
+/* 채널 칸 — 크게(기본) · 보통 .zk-d-m · 작게 .zk-d-s
+   글자는 컨테이너에 한 번(--text-2xs · 경과 분/닉네임), 번호만 한 단 위(--text-xs) — R1-26 */
+.zk-grid { --zk-cw: 96px; --zk-ch: 50px; display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--zk-cw), 1fr)); gap: var(--space-6); font-size: var(--text-2xs); }
+.zk-grid.zk-d-m { --zk-cw: 72px; --zk-ch: 44px; gap: var(--space-4); }
+.zk-grid.zk-d-s { --zk-cw: 54px; --zk-ch: 26px; gap: var(--space-4); }
+
+.zk-ch { min-width: 0; min-height: var(--zk-ch); padding: var(--space-8) var(--space-6); display: flex; flex-direction: column; justify-content: center; gap: 2px;
+  border: 1px solid var(--border); border-radius: var(--radius); background: var(--card-bg); color: var(--text);
+  font: inherit; text-align: center; cursor: pointer; transition: background-color .15s, border-color .15s; }
+.zk-ch:hover { background: var(--accent-light); border-color: var(--accent); }
+.zk-no { font-size: var(--text-xs); font-weight: 700; line-height: var(--leading-tight); font-variant-numeric: tabular-nums; }
+.zk-meta { color: var(--text-sub); line-height: var(--leading-tight); word-break: keep-all; }
+
+.zk-ch.zk-done { background: var(--lz-fill-bg); border-color: transparent; }
+.zk-ch.zk-done:hover { background: var(--lz-fill-bg-hover); }
+.zk-ch.zk-done .zk-no { color: var(--text-sub); text-decoration: line-through; }
+.zk-ch.zk-done .zk-meta { color: var(--text); }
+/* [2026-10-14] 1~3시간 — 빈 칸 모양 + 흐린 글씨(목업 .cell.stale · 없는 채널 X 칸과 같은 --text-sub + opacity 방식) */
+.zk-ch.zk-stale .zk-meta { color: var(--text-sub); opacity: .6; }
+
+.zk-d-m .zk-ch { gap: 1px; padding: var(--space-4); }
+.zk-d-m .zk-meta { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.zk-d-s .zk-ch { padding: 2px; border-radius: var(--radius-sm); }
+.zk-d-s .zk-meta { display: none; }
+/* 작게 — 번호 옆에 경과 분만(목업 .d-s .no::after) */
+.zk-d-s .zk-done .zk-no { text-decoration: none; }
+.zk-d-s .zk-done .zk-no::after { content: attr(data-m); margin-left: 2px; font-size: var(--text-2xs); font-weight: 400; color: var(--text); }
+
+/* [2026-10-14] 전체 초기화 · 채널 편집 — 목업 _dev/mockups/zakum_reset_closed_mockup.html ①②③. 값은 토큰(목업 값과 같은 단 · 색은 기존 토큰)
+   버튼: 채널 편집 .btn-fill · 전체 초기화 .btn-fill-danger(§3-3 3단 · 확인창이 뒤따르는 부정적 동작) · 확인 창 확정 .btn-danger-solid(4단) */
+.zk-tools { display: flex; gap: var(--space-6); }
+.zk-tools[hidden], .zk-edit-band[hidden], .zk-range[hidden] { display: none; }
+.zk-reset-log { font-size: var(--text-xs); color: var(--text-sub); margin: calc(var(--space-4) * -1) 0 var(--space-12); }
+.zk-reset-log b { color: var(--text); font-weight: 600; }
+/* ② 편집 띠 · 범위 입력 */
+.zk-edit-band { display: flex; align-items: center; justify-content: space-between; gap: var(--space-10); flex-wrap: wrap; margin-bottom: var(--space-12);
+  padding: var(--space-8) var(--space-12); border: 1px solid var(--accent); border-radius: var(--radius); background: var(--accent-light); font-size: var(--text-sm); }
+.zk-edit-band .zk-sub { display: block; }
+.zk-range { display: flex; gap: var(--space-6); margin-bottom: var(--space-12); }   /* [2026-10-14] 편집 영역 덩어리 사이 = 편집 띠 아래와 같은 12 */
+.zk-range .modal-input { flex: 1; min-width: 0; }
+.zk-range-err { margin: 0 0 var(--space-12); font-size: var(--text-xs); color: var(--color-danger); }   /* 범위 · 번호 입력 · 확인 창 오류 한 줄 */
+/* [2026-10-14] 범위 · 최대 채널 줄 바로 아래 오류 줄 — 보일 때만 줄 아래 4 에 붙고 그 아래 12(숨김은 display:none 이라 자리 0) */
+.zk-range + .zk-range-err { margin-top: calc(var(--space-8) * -1); }
+/* [2026-10-14] 최대 채널 줄(목업 ② .zk-max) — 범위 입력과 같은 줄 뼈대 · 375 에서 줄바꿈 */
+.zk-max { flex-wrap: wrap; }
+.zk-max .zk-sub { align-self: center; }
+.zk-max .zk-sub:first-child { white-space: nowrap; }
+.zk-range.zk-max .modal-input { flex: 0 0 88px; }
+.zk-edit-count { margin: var(--space-12) 0 0; }
+/* 없는 채널(편집 중에만 보인다) — 점선 테두리 · 흐린 글자 · X 두 줄(목업 .cell.closed) */
+.zk-ch.zk-closed { position: relative; border-style: dashed; background: none; color: var(--text-sub); opacity: .6; }
+.zk-ch.zk-closed::before, .zk-ch.zk-closed::after { content: ""; position: absolute; left: 22%; right: 22%; top: 50%; height: 1.5px; background: currentColor; }
+.zk-ch.zk-closed::before { transform: rotate(25deg); }
+.zk-ch.zk-closed::after { transform: rotate(-25deg); }
+/* ③ 확인 창 — KRDS §3-6 뼈대 · 확인 계열 폭(R3-6b) · 본문 보조 문단(R3-6c) */
+.zk-reset-modal { max-width: 420px; }
+.zk-reset-desc { margin: 0 0 var(--space-12); font-size: var(--text-sm); color: var(--text-sub); line-height: 1.7; }
+#zkResetErr { margin: var(--space-6) 0 0; }
+#zkResetGo:disabled { opacity: .45; cursor: not-allowed; }   /* 전역 .btn:disabled 가 없다 — KRDS §4 값(.trd-tools 와 같은 방식) */
+
+/* 범례 */
+.zk-legend { display: flex; gap: var(--space-14); flex-wrap: wrap; margin-top: var(--space-14); color: var(--text-sub); font-size: var(--text-xs); }
+.zk-sw { display: inline-block; width: 12px; height: 12px; margin-right: var(--space-4); vertical-align: -2px; border: 1px solid var(--border); border-radius: 3px; background: var(--card-bg); }
+.zk-sw.zk-sw-done { background: var(--lz-fill-bg); border-color: transparent; }

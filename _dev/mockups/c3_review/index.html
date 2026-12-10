@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>통합 UX 검토 — 프레임 · 내비게이션 · 통합검색 · 도움말 센터 (C3)</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-gov-dynamic-subset.min.css">
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<link rel="stylesheet" href="/maplelog-ux-architecture/css/styles.css">
+<!--
+  [2026-12-10 통합 UX 검토 · Claude 3] 허브(node _dev/mockups/ux_review/serve.js → http://127.0.0.1:8790/_dev/mockups/c3_review/) 아래에서 연다.
+  전환 축 = 프레임 · 내비게이션 · 화면 · 폭 · 로그인 · 테마 · 광고 상태. 안쪽 = 진짜 앱(app.html · 가짜 firebase · 광고 요청 0).
+  사용자가 고른다 — 이 쪽은 비교 장치(확정 0). 프레임 규격 px · 슬롯 크기는 C1 기준 문서 §6 표가 채워지면 inject_frame.js SLOT 표만 바꾼다.
+-->
+<style>
+  body{ margin:0; background:var(--bg); color:var(--text); }
+  .rv-bar{ position:sticky; top:0; z-index:10; background:var(--card-bg); border-bottom:1px solid var(--border); padding:var(--space-8) var(--space-16); display:flex; flex-wrap:wrap; gap:var(--space-8) var(--space-16); align-items:center; }
+  .rv-bar h1{ font-size:var(--text-md); margin:0 var(--space-8) 0 0; }
+  .rv-ax{ display:flex; align-items:center; gap:var(--space-4); font-size:var(--text-xs); color:var(--text-sub); }
+  .rv-ax .btn{ min-height:28px; padding:0 var(--space-8); }
+  .rv-stage{ padding:var(--space-16); overflow:auto; }
+  .rv-frame{ transform-origin:0 0; border:1px solid var(--border); background:var(--card-bg); box-shadow:0 8px 32px rgba(0,0,0,.12); }
+  .rv-frame iframe{ display:block; border:0; }
+  .rv-note{ font-size:var(--text-xs); color:var(--text-sub); margin:0 0 var(--space-8); }
+</style>
+</head>
+<body>
+<div class="rv-bar" id="bar"><h1>통합 UX 검토</h1></div>
+<div class="rv-stage">
+  <p class="rv-note" id="note"></p>
+  <div class="rv-frame" id="fr"><iframe id="if" title="검토 화면"></iframe></div>
+</div>
+<script>
+(function(){
+  const AX = [
+    ['frame', '프레임', [['ASIS','지금'],['A','A 포털'],['B','B 업무(LNB)'],['C','C 유형별']]],
+    ['nav', '내비', [['ASIS','지금'],['A','A 메가'],['B','B 2Depth'],['C','C LNB'],['D','D 메가+2Depth']]],
+    ['screen', '화면', [['dashboard','메인'],['items','강화 시뮬'],['raids','공대 찾기'],['myraids-v2','내 공대'],['settlement','정산시트'],['horntail-timer','타이머'],['todayboss','내 보스'],['mychar','내 캐릭터'],['search','통합검색'],['help','도움말 센터']]],
+    ['w', '폭', [['1920','1920'],['1600','1600'],['1440','1440'],['1280','1280'],['1024','1024'],['768','768'],['375','375']]],
+    ['guest', '로그인', [['0','로그인'],['1','비로그인']]],
+    ['theme', '테마', [['light','라이트'],['dark','다크']]],
+    ['ad', '광고', [['normal','정상'],['empty','빈 슬롯'],['loading','로딩']]],
+    ['label', '광고 라벨', [['1','있음'],['0','없음']]],
+    ['reserve', '본문 예약', [['1','280/250'],['0','없음(지금)']]],
+    ['collapse', '차단 빈칸', [['1','접기'],['0','그대로(지금)']]],
+    ['anchor', '폰 앵커', [['1','켜짐(운영 · 12-07)'],['0','꺼짐']]],
+  ];
+  const st = Object.assign({ frame:'ASIS', nav:'ASIS', screen:'dashboard', w:'1440', guest:'0', theme:'light', ad:'normal', label:'1', reserve:'1', collapse:'1', anchor:'1' }, Object.fromEntries(new URLSearchParams(location.search)));
+  const bar = document.getElementById('bar'), fr = document.getElementById('fr'), ifr = document.getElementById('if'), note = document.getElementById('note');
+  function drawBar(){
+    bar.querySelectorAll('.rv-ax').forEach(n => n.remove());
+    for (const [k, label, opts] of AX){
+      const d = document.createElement('div'); d.className = 'rv-ax';
+      d.innerHTML = label + ' ' + opts.map(([v, n]) => `<button class="btn btn-sm ${st[k] === v ? 'btn-primary' : 'btn-outline'}" data-k="${k}" data-v="${v}">${n}</button>`).join('');
+      bar.appendChild(d);
+    }
+  }
+  bar.addEventListener('click', e => { const b = e.target.closest('button[data-k]'); if (!b) return; st[b.dataset.k] = b.dataset.v; history.replaceState(null, '', '?' + new URLSearchParams(st)); draw(); });
+  function src(){
+    if (st.screen === 'help') return '/maplelog-ux-architecture/_dev/mockups/dev_guide_help_20261210.html';
+    const p = new URLSearchParams({ nav: st.nav, frame: st.frame, ad: st.ad, theme: st.theme, label: st.label, reserve: st.reserve, collapse: st.collapse, anchor: st.anchor });
+    if (st.guest === '1') p.set('guest', '1');
+    if (st.screen === 'search') p.set('q', '네오도쿄');
+    return '/maplelog-ux-architecture/_dev/mockups/c3_review/app.html?' + p + (['dashboard', 'search'].includes(st.screen) ? '' : '#' + st.screen);
+  }
+  function fit(){
+    const w = +st.w, h = w <= 768 ? 812 : 900, avail = document.querySelector('.rv-stage').clientWidth - 32, s = Math.min(1, avail / w);
+    ifr.style.width = w + 'px'; ifr.style.height = h + 'px';
+    fr.style.width = w + 'px'; fr.style.height = h + 'px'; fr.style.transform = 'scale(' + s + ')';
+    fr.parentElement.style.height = (h * s + 48) + 'px';
+    note.textContent = '폭 ' + w + 'px · ' + (s < 1 ? Math.round(s * 100) + '% 축소 보기' : '실제 크기') + ' · 안쪽 = 진짜 앱(가짜 데이터 · 광고 요청 0)' + (st.screen === 'help' ? ' · 도움말 센터는 정적 쪽(프레임 · 내비 축 해당 없음 · 테마는 쪽 안 저장값)' : '');
+  }
+  function draw(){
+    drawBar(); document.documentElement.dataset.theme = st.theme; fit();
+    if (st.screen === 'help'){ try{ localStorage.setItem('erp-theme', st.theme); }catch(e){} }
+    const u = src(); if (ifr.dataset.u !== u){ ifr.dataset.u = u; ifr.src = u; }
+  }
+  addEventListener('resize', fit);
+  draw();
+})();
+</script>
+</body>
+</html>

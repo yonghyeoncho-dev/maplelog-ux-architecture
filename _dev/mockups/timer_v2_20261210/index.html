@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>타이머 2.0 프로토타입 — 정제안 · 재설계안</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-gov-dynamic-subset.min.css">
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<link rel="stylesheet" href="../../../css/styles.css">
+<link rel="stylesheet" href="proto.css">
+<!--
+  [2026-12-10 · Claude 2 · 타이머 서비스 전체 UX 고도화 — 조작 가능한 프로토타입 · 제품 코드 0 · 운영 0]
+  열기: 저장소 루트에서 node _dev/mockups/ux_review/serve.js → http://127.0.0.1:8790/_dev/mockups/timer_v2_20261210/
+        주소 뒤 ?v=a|b&s=1..9&t=light|dark&ad=1|0 으로 바로 열 수 있다(캡처 도구가 쓴다).
+  안 둘: A 「기존 구조 정제안」(화면 셋 · 탭 셋 그대로 다듬음) / B 「정보 구조 재설계안」(타이머 홈 · 보스 / 방 / 내 타이머 셋으로 다시 묶음) + 추천.
+  데이터: 보스 = 운영 TB_PRESET 30종(그림 · 쿨타임 글자 · 미출시 핑크빈 제외 · bosses.json) · 사냥 = data/timer_skills.json 21 · data/timer_items.json 13(운영 파일 그대로 읽음).
+          시각 · 등록 줄 · 방 이름은 가짜 표본(실제 사용자 데이터 0). 확정 계산(공무 40초 · 인레이지 8분 · 하이퍼바디 5:00)은 바꾸지 않는다.
+  부품: 사이트 css 그대로(.card · .btn 사다리 · .tr-tag · .gr-sw · .rd-tabs · 전역 table · .tr-room · .b-ico · .st-ac-pop · #itemSearchOv). proto.css = 목업 틀(배치)만 · 색은 토큰만.
+-->
+</head>
+<body>
+<div class="px-bar" id="pxBar" role="toolbar" aria-label="프로토타입 조작">
+  <b class="px-ttl">타이머 2.0</b>
+  <div class="gr-sw" role="group" aria-label="안"><button type="button" data-v="a">A 정제안</button><button type="button" data-v="b">B 재설계안</button><button type="button" data-v="rec">추천</button></div>
+  <select class="krds-select" id="pxScreen" aria-label="화면"></select>
+  <div class="gr-sw" role="group" aria-label="테마"><button type="button" data-t="light">라이트</button><button type="button" data-t="dark">다크</button></div>
+  <div class="gr-sw" role="group" aria-label="모바일 앵커 광고"><button type="button" data-ad="1">앵커 ON</button><button type="button" data-ad="0">OFF</button></div>
+  <span class="px-note" id="pxNote"></span>
+</div>
+<main class="px-page" id="pxPage"></main>
+<div class="px-anchor" id="pxAnchor" aria-label="모바일 앵커 광고 자리(가짜)">광고 · 모바일 앵커(가짜 자리 · 높이 = --lz-anchor-h)</div>
+<script src="proto.js"></script>
+</body>
+</html>
