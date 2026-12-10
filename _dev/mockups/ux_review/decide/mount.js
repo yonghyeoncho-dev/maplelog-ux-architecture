@@ -60,6 +60,9 @@
   } else if (at('/discord_settings_20261210/') || at('/discord_settings_20261210/index.html')) {
     from = 'discord'; label = 'Discord 설정';
     cards = [{ id: 'raid', area: 'discord', areaLabel: 'Discord 설정', groups: ['discord'], detect: { discord: () => ({ an: 'ga-an', ga: 'ga', na: 'na', da: 'da' })[document.body.dataset.v] || '' } }];
+  } else if (at('/service_home_20261211/') || at('/service_home_20261211/index.html')) {
+    from = 'svchome'; label = '서비스별 홈(공대 · 정산 · 강화·아이템)';
+    cards = [{ id: 'svchome', area: 'svchome', areaLabel: '서비스별 홈 시안', groups: ['raidhome', 'settlehome', 'itemhome'], detect: {} }];
   }
   if (!cards || !window.mluxDock) return;
   const me = document.currentScript && document.currentScript.src;

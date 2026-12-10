@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>로그지지 — 서비스 홈 시안(가짜 데이터)</title>
+<meta name="robots" content="noindex">
+<!--
+  [2026-12-11 UX2 ⑧ 서비스별 홈 시안 · Claude 5] 진짜 앱(/maplelog-ux-architecture/_app/index.html)을 가짜 firebase 로 띄우고, 채택 조합(프레임 A · 메뉴 B · 머리 검색 · 메인 A)을 C3 주입 파일 그대로 얹은 뒤
+  home.js 가 「공대 · 정산 · 강화·아이템」 서비스 홈 한 화면을 더한다. C3 적재기(c3_review/app.html)와 같은 순서 · 같은 파일 — C3 파일은 고치지 않는다.
+  - 운영 Firebase 요청 0 · 광고 요청 0(광고 = vslot · inject_frame 가상 슬롯) · 쓰기는 이 탭 메모리에만. 제품 코드 0.
+  - 쿼리: svc=raid|settle|items · guest=1 · theme=light|dark · ad=filled|loading|empty|blocked · anchor=0|1 · collapse=0|1
+-->
+</head>
+<body>
+<p style="font-family:sans-serif;color:#888;padding:24px">불러오는 중…</p>
+<script>
+(async function(){
+  const q = new URLSearchParams(location.search);
+  if (!q.get('home')) { q.set('home', 'A'); q.set('hs', '1'); q.set('frame', 'A'); q.set('nav', 'B'); history.replaceState(null, '', '?' + q); }   // 채택 조합 고정(메인 A · 머리 검색 · 프레임 A · 메뉴 B)
+  const theme = q.get('theme') === 'dark' ? 'dark' : 'light';
+  let h = await (await fetch('/maplelog-ux-architecture/_app/index.html', { cache: 'no-store' })).text();
+  const pre = '<base href="/maplelog-ux-architecture/">'
+    + '<script>window.__GUEST=' + (q.get('guest') === '1') + ';window.__LAT=5;window.__AUTHMS=100;'
+    + 'try{localStorage.setItem("erp-theme",' + JSON.stringify(theme) + ');localStorage.setItem("_membersMigrated_v1","1");}catch(e){}<\/script>'
+    + '<script src="/maplelog-ux-architecture/_dev/tools/_fake_firebase_boot.js"><\/script>'
+    + '<script src="/maplelog-ux-architecture/_dev/mockups/c3_review/seed_main.js"><\/script>';
+  h = h.replace(/<script[^>]*src="https:\/\/(?:www\.gstatic\.com\/firebasejs|pagead2\.googlesyndication\.com)[^"]*"[^>]*><\/script>/g, '')
+       .replace(/<script[^>]*src="js\/lz-ads\.js[^"]*"[^>]*><\/script>/g, '')
+       .replace(/<head>/i, '<head>' + pre);
+  const post = '<script src="/maplelog-ux-architecture/_dev/mockups/search_guide_20261210/inject_search.js"><\/script>'
+    + '<script src="/maplelog-ux-architecture/_dev/mockups/c3_review/inject_main.js"><\/script><script src="/maplelog-ux-architecture/_dev/mockups/ux_review/ad_layout/vslot.js"><\/script>'
+    + '<script src="/maplelog-ux-architecture/_dev/mockups/service_home_20261211/home.js"><\/script>'
+    + '<script src="/maplelog-ux-architecture/_dev/mockups/c3_review/inject_frame.js"><\/script>'
+    + '<script src="/maplelog-ux-architecture/_dev/mockups/search_guide_20261210/inject_nav.js"><\/script>';
+  h = h.replace(/<\/body>/i, post + '</body>');
+  document.open(); document.write(h); document.close();
+})();
+</script>
+</body>
+</html>

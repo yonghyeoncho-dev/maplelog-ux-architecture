@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>서비스별 홈 시안 — 공대 · 정산 · 강화·아이템 (C5)</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-gov-dynamic-subset.min.css">
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<link rel="stylesheet" href="/maplelog-ux-architecture/css/styles.css">
+<!--
+  [2026-12-11 UX2 ⑧ 서비스별 홈 시안 · Claude 5] 허브(node _dev/mockups/ux_review/serve.js → /_dev/mockups/service_home_20261211/)에서 연다.
+  안쪽 = 진짜 앱 + 채택 조합(메인 A · 머리 검색 · 프레임 A · 메뉴 B — C3 주입 파일 그대로) + home.js(서비스 홈 한 화면). 디자인 미승인 · 운영 전 별도 검토.
+-->
+<style>
+  body{ margin:0; background:var(--bg); color:var(--text); }
+  .rv-bar{ position:sticky; top:0; z-index:10; background:var(--card-bg); border-bottom:1px solid var(--border); padding:var(--space-8) var(--space-16); display:flex; flex-wrap:wrap; gap:var(--space-8) var(--space-16); align-items:center; }
+  .rv-bar h1{ font-size:var(--text-md); margin:0 var(--space-8) 0 0; }
+  .rv-ax{ display:flex; align-items:center; gap:var(--space-4); font-size:var(--text-xs); color:var(--text-sub); flex-wrap:wrap; }
+  .rv-ax .btn{ min-height:28px; padding:0 var(--space-8); }
+  .rv-stage{ padding:var(--space-16); overflow:auto; }
+  .rv-frame{ transform-origin:0 0; border:1px solid var(--border); background:var(--card-bg); box-shadow:0 8px 32px rgba(0,0,0,.12); }
+  .rv-frame iframe{ display:block; border:0; }
+  .rv-note{ font-size:var(--text-xs); color:var(--text-sub); margin:0 0 var(--space-8); }
+  .rv-doc{ max-width:1200px; padding:0 var(--space-16) var(--space-24); font-size:var(--text-sm); }
+  .rv-doc h2{ font-size:var(--text-md); margin:var(--space-24) 0 var(--space-8); }
+  .rv-doc table{ border-collapse:collapse; width:100%; background:var(--card-bg); }
+  .rv-doc th, .rv-doc td{ border:1px solid var(--border); padding:var(--space-6, 6px) var(--space-8); text-align:left; vertical-align:top; }
+  .rv-doc th{ background:var(--surface-alt); font-weight:600; }
+  .rv-doc p, .rv-doc li{ color:var(--text-sub); }
+  @media (max-width:768px){ .rv-doc table{ display:block; overflow-x:auto; } }
+</style>
+</head>
+<body>
+<div class="rv-bar" id="bar"><h1>서비스별 홈</h1></div>
+<div class="rv-stage">
+  <p class="rv-note" id="note"></p>
+  <div class="rv-frame" id="fr"><iframe id="if" title="서비스 홈 시안"></iframe></div>
+</div>
+<div class="rv-doc">
+  <h2>공통</h2>
+  <ul>
+    <li>들어가는 길: 위 대메뉴(공대 · 정산 · 강화·아이템)를 누르면 그 홈이 열립니다. 하위 줄 첫 칸이 「홈」이고, 나머지 칸은 지금 기능 화면으로 바로 갑니다. 옛 주소 · 해시 · 북마크는 그대로입니다.</li>
+    <li>홈은 소개 페이지가 아니라 입구입니다. 위에 주요 작업 버튼, 아래에 지금 상태(내 것)가 있습니다. 비로그인이면 공개 내용과 로그인 안내만 보입니다.</li>
+    <li>광고: 홈 안 0 · 첫 화면 0. 프레임이 본문 끝(C1)과 넓은 화면 레일(R1)을 두고, 폰은 홈 묶음 뒤에 한 칸(M1) · 앵커 켜짐. 기준은 광고 슬롯 기준 문서.</li>
+    <li>화면 틀(프레임 A · 메뉴 B · 머리 검색)은 C3 시안 파일을 그대로 씁니다. 홈 칸 모양은 운영 .card · .btn 그대로 · 색은 토큰만.</li>
+  </ul>
+  <h2>칸마다 데이터(추가 서버 읽기 여부)</h2>
+  <table>
+    <tr><th>홈</th><th>칸</th><th>원천(지금 앱)</th><th>추가 읽기</th></tr>
+    <tr><td rowspan="4"><b>공대</b></td><td>내 공대 · 역할 · 인원 · 다음 젠</td><td>allRaids · allCharacters(구독 중) · _raidNextSpawn</td><td>0</td></tr>
+    <tr><td>공대장 할 일(가입 · 손님 신청 대기)</td><td>_rvPending(raidId)</td><td>공대장인 공대마다 쿼리 2</td></tr>
+    <tr><td>내 신청</td><td>allRaidApplications(내 uid 구독)</td><td>0</td></tr>
+    <tr><td>모집 중인 공대</td><td>allRaids(공대 찾기와 같은 원천)</td><td>0</td></tr>
+    <tr><td rowspan="3"><b>정산</b></td><td>이번 달 · 지난달 받은 몫</td><td>allMySettlements(옛 정산 + 내 시트 · 예상 제외) — 내 정산내역 요약과 같은 셈</td><td>0(내 정산내역과 같은 받기)</td></tr>
+    <tr><td>받을 정산</td><td>_msRecvDone 이 아닌 것 · 예상 제외</td><td>0</td></tr>
+    <tr><td>최근 정산</td><td>같은 목록 앞 다섯 · 시트 확정/예상 · 옛 정산 진행/종결</td><td>0</td></tr>
+    <tr><td rowspan="3"><b>강화·아이템</b></td><td>인기 · 급상승 10</td><td>/item-pop.json(배포 때 굽는 파일 · 실제 값)</td><td>0(정적 파일)</td></tr>
+    <tr><td>최근 본 아이템</td><td>localStorage lz_item_recent(이 브라우저 · 최대 8)</td><td>0</td></tr>
+    <tr><td>바로 가기 넷 · 가이드</td><td>메뉴 정의(ia.json) · guide</td><td>0</td></tr>
+  </table>
+  <h2>넣지 않은 것</h2>
+  <ul>
+    <li>공대 일정 · 참석 응답 · 시트 공유 · 「다음 일정」 카드 — 미출시(보이면 안 됨). 다음 젠으로 대신합니다.</li>
+    <li>정산 이번 주 합계 — 지금 앱에 없는 셈이라 새로 만들지 않았습니다.</li>
+    <li>강화 시뮬 최근 기록 — 지금 저장하지 않습니다(새로 저장하려면 별도 결정). 대신 최근 본 아이템을 둡니다.</li>
+    <li>아이템 DB 「정확도 확인됨」 표시 — 아이템마다 확인 표시가 없어, 확인 안 한 아이템이 부정확해 보일 수 있습니다.</li>
+  </ul>
+</div>
+<script>
+(function(){
+  const AX = [
+    ['svc', '홈', [['raid','공대'],['settle','정산'],['items','강화·아이템']]],
+    ['w', '폭', [['1440','1440'],['1024','1024'],['980','980'],['375','375']]],
+    ['guest', '로그인', [['0','로그인'],['1','비로그인']]],
+    ['theme', '테마', [['light','라이트'],['dark','다크']]],
+    ['ad', '광고', [['filled','정상'],['loading','로딩'],['empty','미수신'],['blocked','차단']]],
+    ['anchor', '폰 앵커', [['1','켜짐(운영)'],['0','꺼짐']]],
+  ];
+  const st = Object.assign({ svc:'raid', w:'1440', guest:'0', theme:'light', ad:'filled', anchor:'1' }, Object.fromEntries(new URLSearchParams(location.search)));
+  const bar = document.getElementById('bar'), fr = document.getElementById('fr'), ifr = document.getElementById('if'), note = document.getElementById('note');
+  function drawBar(){
+    bar.querySelectorAll('.rv-ax').forEach(n => n.remove());
+    for (const [k, label, opts] of AX){
+      const d = document.createElement('div'); d.className = 'rv-ax';
+      d.innerHTML = label + ' ' + opts.map(([v, n]) => `<button class="btn btn-sm ${st[k] === v ? 'btn-primary' : 'btn-outline'}" data-k="${k}" data-v="${v}">${n}</button>`).join('');
+      bar.appendChild(d);
+    }
+  }
+  bar.addEventListener('click', e => { const b = e.target.closest('button[data-k]'); if (!b) return; st[b.dataset.k] = b.dataset.v; history.replaceState(null, '', '?' + new URLSearchParams(st)); draw(); });
+  function src(){
+    const p = new URLSearchParams({ home:'A', hs:'1', frame:'A', nav:'B', svc: st.svc, ad: st.ad, theme: st.theme, anchor: st.anchor });
+    if (st.guest === '1') p.set('guest', '1');
+    return '/maplelog-ux-architecture/_dev/mockups/service_home_20261211/app.html?' + p;
+  }
+  function fit(){
+    const w = +st.w, h = w <= 768 ? 812 : 900, avail = document.querySelector('.rv-stage').clientWidth - 32, s = Math.min(1, avail / w);
+    ifr.style.width = w + 'px'; ifr.style.height = h + 'px';
+    fr.style.width = w + 'px'; fr.style.height = h + 'px'; fr.style.transform = 'scale(' + s + ')';
+    fr.parentElement.style.height = (h * s + 48) + 'px';
+    note.textContent = '폭 ' + w + 'px · ' + (s < 1 ? Math.round(s * 100) + '% 축소 보기' : '실제 크기') + ' · 안쪽 = 진짜 앱(가짜 데이터) + 프레임 A · 메뉴 B · 머리 검색 · 광고 = 가상 슬롯(요청 0) · 위 대메뉴로 다른 홈 · 하위 줄로 기능 화면';
+  }
+  function draw(){ drawBar(); document.documentElement.dataset.theme = st.theme; fit(); const u = src(); if (ifr.dataset.u !== u){ ifr.dataset.u = u; ifr.src = u; } }
+  addEventListener('resize', fit);
+  draw();
+})();
+</script>
+<script src="/maplelog-ux-architecture/_dev/mockups/ux_review/decide/items.js"></script><script src="/maplelog-ux-architecture/_dev/mockups/ux_review/decide/panel.js"></script><script src="/maplelog-ux-architecture/_dev/mockups/ux_review/decide/mount.js"></script>
+</body>
+</html>
