@@ -6,6 +6,10 @@
   const ITEMS = window.UX_ITEMS, N = ITEMS.length;
   const DEC = { adopt: '채택', hold: '보류', revise: '수정 요청' };
   const FROM = { ia: 'IA 화면', review: '검토 화면' };
+  const fromName = s => s.fromLabel || FROM[s.from] || s.from || '검토 화면';
+  // 화면별 결정(9 · 10번처럼 한 항목이 여러 시안 화면에 걸칠 때 — panel.js 의 areas)
+  const areasOf = (x, s) => Object.entries((s && s.areas) || {}).map(([k, a]) => { const o = x.groups.map(g => g.opts.find(p => p[0] === a.v)).find(Boolean);
+    return { area: k, label: a.label || k, decision: a.d || '', decisionLabel: a.d ? DEC[a.d] : '미결정', variant: o ? o[1] : (a.v || ''), comment: a.c || '', decidedAt: a.at ? new Date(a.at).toISOString() : null, decidedIn: a.d ? fromName(a) : null }; });
   const $ = id => document.getElementById(id);
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const now = () => Date.now();
@@ -71,7 +75,7 @@
   // ── 카드
   function cardHTML(x) {
     const s = st.items[x.id] || { d: '', g: {}, c: '' };
-    const badge = (s.d && s.from && s.from !== 'review' ? '<span class="dc-saved">' + esc(FROM[s.from] || s.from) + '에서 제출 ' + (s.at ? fmt(s.at).slice(5) : '') + '</span>' : '')
+    const badge = (s.d && s.from && s.from !== 'review' ? '<span class="dc-saved">' + esc(fromName(s)) + '에서 제출 ' + (s.at ? fmt(s.at).slice(5) : '') + '</span>' : '')
       + (s.d ? '<span class="sh-badge ' + (s.d === 'adopt' ? 'is-done' : s.d === 'revise' ? 'is-est' : 'is-off') + '">' + DEC[s.d] + '</span>' : '<span class="sh-badge is-off">미검토</span>');
     const links = x.links.map(([t, h]) => '<a class="btn-link" href="../../' + h + '" target="_blank" rel="noopener">' + esc(t) + '<span class="material-icons" aria-hidden="true">open_in_new</span></a>').join('');
     const groups = x.groups.map(g => {
@@ -87,7 +91,7 @@
       + '<div class="dc-txt"><dl><dt>지금과 차이</dt><dd>' + esc(x.diff) + '</dd><dt>장점</dt><dd>' + esc(x.pros) + '</dd><dt>단점</dt><dd>' + esc(x.cons) + '</dd></dl>'
       + '<div class="dc-rec"><b>권장</b> · ' + esc(x.rec) + '</div>' + (x.note ? '<p class="dc-note">' + esc(x.note) + '</p>' : '')
       + (links ? '<div class="dc-links">' + links + '</div>' : '') + '</div></div>'
-      + '<div class="dc-pick">' + groups
+      + '<div class="dc-pick">' + (areasOf(x, s).length ? '<div><p class="dc-grp-l">화면별 결정</p><ul style="margin:0;padding-left:var(--space-16);line-height:var(--leading-relaxed)">' + areasOf(x, s).map(a => '<li><b>' + esc(a.label) + '</b> — ' + a.decisionLabel + (a.variant ? ' · ' + esc(a.variant) : '') + (a.comment ? '<br><span class="dc-muted">' + esc(a.comment) + '</span>' : '') + '</li>').join('') + '</ul></div>' : '') + groups
       + '<div role="group" aria-label="결정"><p class="dc-grp-l">결정</p><div class="dc-dec">'
       + Object.entries(DEC).map(([k, t]) => '<button type="button" class="btn btn-fill" aria-pressed="' + (s.d === k) + '" data-id="' + x.id + '" data-d="' + k + '">' + t + '</button>').join('') + '</div></div>'
       + '<div class="dc-com"><label for="c-' + x.id + '">코멘트</label><textarea id="c-' + x.id + '" data-id="' + x.id + '" rows="3" placeholder="선택 이유 · 수정 요청 · 개선 의견 · 추가 요구사항">' + esc(s.c) + '</textarea></div></div>';
@@ -162,7 +166,7 @@
     });
   }
   function model() {
-    const rows = ITEMS.map(x => { const s = st.items[x.id] || {}; return { no: x.no, id: x.id, title: x.title, decision: s.d || '', decisionLabel: s.d ? DEC[s.d] : '미검토', decidedAt: s.d && s.at ? new Date(s.at).toISOString() : null, decidedIn: s.d ? (FROM[s.from] || s.from || '검토 화면') : null, choices: chosen(x), recommended: x.rec, comment: s.c || '', updatedAt: s.t ? new Date(s.t).toISOString() : null }; });
+    const rows = ITEMS.map(x => { const s = st.items[x.id] || {}; return { no: x.no, id: x.id, title: x.title, decision: s.d || '', decisionLabel: s.d ? DEC[s.d] : '미검토', decidedAt: s.d && s.at ? new Date(s.at).toISOString() : null, decidedIn: s.d ? fromName(s) : null, areas: areasOf(x, s), choices: chosen(x), recommended: x.rec, comment: s.c || '', updatedAt: s.t ? new Date(s.t).toISOString() : null }; });
     const by = k => rows.filter(r => r.decision === k);
     return { rows, adopt: by('adopt'), hold: by('hold'), revise: by('revise'), todo: rows.filter(r => !r.decision), done: rows.filter(r => r.decision).length };
   }
@@ -175,6 +179,8 @@
     L.push('- 출처: https://yonghyeoncho-dev.github.io/maplelog-ux-architecture/ (이 브라우저에 저장된 검토 내용)', '');
     L.push('## 항목별 결과', '', '| # | 항목 | 결정 | 고른 안 |', '|---|---|---|---|');
     m.rows.forEach(r => L.push('| ' + r.no + ' | ' + r.title + ' | ' + r.decisionLabel + (r.decidedIn && r.decidedIn !== '검토 화면' ? ' (' + r.decidedIn + '에서 제출' + (r.decidedAt ? ' ' + fmt(Date.parse(r.decidedAt)).slice(5) : '') + ')' : '') + ' | ' + (chTxt(r) || '—').replace(/\|/g, '/') + ' |'));
+    const ar = m.rows.filter(r => r.areas.length);
+    if (ar.length) { L.push('', '## 화면별 결정', ''); ar.forEach(r => r.areas.forEach(a => L.push('- ' + r.no + '. ' + r.title + ' › ' + a.label + ': ' + a.decisionLabel + (a.variant ? ' — ' + a.variant : '') + (a.decidedAt ? ' (' + a.decidedIn + ' ' + fmt(Date.parse(a.decidedAt)).slice(5) + ')' : '')))); }
     L.push('', '## 채택한 시안', '');
     (m.adopt.length ? m.adopt : [null]).forEach(r => L.push(r ? '- ' + r.no + '. ' + r.title + (chTxt(r) ? ' — ' + chTxt(r) : '') : '- 없음'));
     L.push('', '## 보류한 항목', '');
@@ -183,9 +189,10 @@
     (m.revise.length ? m.revise : [null]).forEach(r => L.push(r ? '- ' + r.no + '. ' + r.title + (chTxt(r) ? ' — ' + chTxt(r) : '') + (r.comment ? '\n  - 요청: ' + r.comment.replace(/\n/g, '\n    ') : '') : '- 없음'));
     if (m.todo.length) { L.push('', '## 미검토', ''); m.todo.forEach(r => L.push('- ' + r.no + '. ' + r.title)); }
     L.push('', '## 코멘트 전체', '');
-    const withC = m.rows.filter(r => r.comment.trim());
+    const withC = m.rows.filter(r => r.comment.trim() || r.areas.some(a => a.comment.trim()));
     if (!withC.length) L.push('- 없음');
-    withC.forEach(r => { L.push('### ' + r.no + '. ' + r.title + ' (' + r.decisionLabel + ')', ''); r.comment.split('\n').forEach(l => L.push('> ' + l)); L.push(''); });
+    withC.forEach(r => { L.push('### ' + r.no + '. ' + r.title + ' (' + r.decisionLabel + ')', ''); if (r.comment.trim()) { r.comment.split('\n').forEach(l => L.push('> ' + l)); L.push(''); }
+      r.areas.filter(a => a.comment.trim()).forEach(a => { L.push('- 화면 「' + a.label + '」 (' + a.decisionLabel + ')', ''); a.comment.split('\n').forEach(l => L.push('> ' + l)); L.push(''); }); });
     return L.join('\n').replace(/\n{3,}/g, '\n\n') + '\n';
   }
   function json() {
@@ -198,14 +205,15 @@
     const m = model();
     const line = r => '<li><b>' + r.no + '. ' + esc(r.title) + '</b>' + (chTxt(r) ? ' — ' + esc(chTxt(r)) : '') + ' <button type="button" class="btn-link" data-edit="' + r.id + '">수정</button></li>';
     const list = (a, none) => a.length ? '<ul>' + a.map(line).join('') + '</ul>' : '<p class="dc-muted" style="margin:0">' + none + '</p>';
-    const withC = m.rows.filter(r => r.comment.trim());
+    const withC = m.rows.filter(r => r.comment.trim() || r.areas.some(a => a.comment.trim()));
+    const areaC = r => r.areas.filter(a => a.comment.trim() || a.decision).map(a => '<div class="dc-muted">화면 「' + esc(a.label) + '」 · ' + a.decisionLabel + (a.variant ? ' · ' + esc(a.variant) : '') + '</div>' + (a.comment.trim() ? '<div class="dc-quote">' + esc(a.comment) + '</div>' : '')).join('');
     return '<p class="dc-muted" style="margin:0 0 var(--space-8)">검토 ' + m.done + ' / ' + N + ' · 채택 ' + m.adopt.length + ' · 보류 ' + m.hold.length + ' · 수정 요청 ' + m.revise.length + ' · 미검토 ' + m.todo.length + '</p>'
       + (m.todo.length ? '<p class="dc-warn" style="display:block;margin:0 0 var(--space-8)">아직 고르지 않은 항목이 ' + m.todo.length + '개 있습니다. 그대로 제출해도 되고, 「수정」을 눌러 돌아가 고를 수 있습니다.</p>' : '')
       + '<h3>항목별 결과</h3><table><thead><tr><th>#</th><th>항목</th><th>결정</th><th>고른 안</th><th></th></tr></thead><tbody>'
       + m.rows.map(r => '<tr><td>' + r.no + '</td><td>' + esc(r.title) + '</td><td>' + (r.decision ? '<span class="sh-badge ' + (r.decision === 'adopt' ? 'is-done' : r.decision === 'revise' ? 'is-est' : 'is-off') + '">' + r.decisionLabel + '</span>' : '<span class="dc-muted">미검토</span>') + '</td><td>' + esc(chTxt(r) || '—') + '</td><td><button type="button" class="btn-link" data-edit="' + r.id + '">수정</button></td></tr>').join('')
       + '</tbody></table>'
       + '<h3>채택한 시안</h3>' + list(m.adopt, '없음') + '<h3>보류한 항목</h3>' + list(m.hold, '없음') + '<h3>수정 요청</h3>' + list(m.revise, '없음')
-      + '<h3>작성한 코멘트</h3>' + (withC.length ? withC.map(r => '<div><b>' + r.no + '. ' + esc(r.title) + '</b> <span class="dc-muted">(' + r.decisionLabel + ')</span> <button type="button" class="btn-link" data-edit="' + r.id + '">수정</button><div class="dc-quote">' + esc(r.comment) + '</div></div>').join('') : '<p class="dc-muted" style="margin:0">없음</p>');
+      + '<h3>작성한 코멘트</h3>' + (withC.length ? withC.map(r => '<div><b>' + r.no + '. ' + esc(r.title) + '</b> <span class="dc-muted">(' + r.decisionLabel + ')</span> <button type="button" class="btn-link" data-edit="' + r.id + '">수정</button>' + (r.comment.trim() ? '<div class="dc-quote">' + esc(r.comment) + '</div>' : '') + areaC(r) + '</div>').join('') : '<p class="dc-muted" style="margin:0">없음</p>');
   }
   let step = 1;
   function drawSum() {

@@ -37,6 +37,7 @@
   const AX = [
     ['frame', '프레임', [['ASIS','지금'],['A','A 포털'],['B','B 업무(LNB)'],['C','C 유형별']]],
     ['nav', '내비', [['ASIS','지금'],['A','A 메가'],['B','B 2Depth'],['C','C LNB'],['D','D 메가+2Depth']]],
+    ['ia', 'IA', [['base','기본(대메뉴 7)'],['alt','C3 제안']]],   // [12-10 C1] inject_nav 가 이미 읽는 ia 값을 안쪽 앱으로 넘긴다(새 시안 0)
     ['screen', '화면', [['dashboard','메인'],['items','강화 시뮬'],['raids','공대 찾기'],['myraids-v2','내 공대'],['settlement','정산시트'],['horntail-timer','타이머'],['todayboss','내 보스'],['mychar','내 캐릭터'],['search','통합검색'],['help','도움말 센터']]],
     ['w', '폭', [['1920','1920'],['1600','1600'],['1440','1440'],['1280','1280'],['1024','1024'],['768','768'],['375','375']]],
     ['guest', '로그인', [['0','로그인'],['1','비로그인']]],
@@ -47,7 +48,7 @@
     ['collapse', '차단 빈칸', [['1','접기'],['0','그대로(지금)']]],
     ['anchor', '폰 앵커', [['1','켜짐(운영 · 12-07)'],['0','꺼짐']]],
   ];
-  const st = Object.assign({ frame:'ASIS', nav:'ASIS', screen:'dashboard', w:'1440', guest:'0', theme:'light', ad:'normal', label:'1', reserve:'1', collapse:'1', anchor:'1' }, Object.fromEntries(new URLSearchParams(location.search)));
+  const st = Object.assign({ frame:'ASIS', nav:'ASIS', ia:'base', screen:'dashboard', w:'1440', guest:'0', theme:'light', ad:'normal', label:'1', reserve:'1', collapse:'1', anchor:'1' }, Object.fromEntries(new URLSearchParams(location.search)));
   const bar = document.getElementById('bar'), fr = document.getElementById('fr'), ifr = document.getElementById('if'), note = document.getElementById('note');
   function drawBar(){
     bar.querySelectorAll('.rv-ax').forEach(n => n.remove());
@@ -62,6 +63,7 @@
     if (st.screen === 'help') return '/maplelog-ux-architecture/_dev/mockups/dev_guide_help_20261210.html';
     const p = new URLSearchParams({ nav: st.nav, frame: st.frame, ad: st.ad, theme: st.theme, label: st.label, reserve: st.reserve, collapse: st.collapse, anchor: st.anchor });
     if (st.guest === '1') p.set('guest', '1');
+    if (st.ia === 'alt') p.set('ia', 'alt');
     if (st.screen === 'search') p.set('q', '네오도쿄');
     return '/maplelog-ux-architecture/_dev/mockups/c3_review/app.html?' + p + (['dashboard', 'search'].includes(st.screen) ? '' : '#' + st.screen);
   }
@@ -81,5 +83,6 @@
   draw();
 })();
 </script>
+<script src="/maplelog-ux-architecture/_dev/mockups/ux_review/decide/items.js"></script><script src="/maplelog-ux-architecture/_dev/mockups/ux_review/decide/panel.js"></script><script src="/maplelog-ux-architecture/_dev/mockups/ux_review/decide/mount.js"></script>
 </body>
 </html>
