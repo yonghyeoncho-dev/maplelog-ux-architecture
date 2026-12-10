@@ -6,6 +6,7 @@
 <meta name="robots" content="noindex">
 <title>로그지지 IA — AS-IS / TO-BE (검토용)</title>
 <link rel="stylesheet" href="/maplelog-ux-architecture/css/styles.css">
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
 <style>
   /* 검토 전용(목업 폴더 · 배포 안 됨) — 색은 :root 토큰만 */
   body{margin:0;background:var(--bg);color:var(--text);font-family:Pretendard GOV,Pretendard,sans-serif;font-size:var(--text-sm)}
@@ -28,6 +29,9 @@
 <div class="ia-wrap">
   <h1 style="font-size:var(--text-xl);margin:0">로그지지 정보 구조 — AS-IS / TO-BE 출발점</h1>
   <p class="ia-note">원천 <code>data/ia.json</code> 하나를 메뉴 시안 · 통합검색 · 도움말 센터가 같이 읽습니다. TO-BE 대메뉴 일곱은 <b>출발점</b> — 이름 · 묶음은 시안을 보고 정합니다. 주소(url)는 바꾸지 않습니다.</p>
+  <!-- [12-10 사용자 지시] 이 화면에서 바로 결정 · 제출 — 11항목 검토(decide/)와 같은 저장 · MD/JSON 에 들어감 · 외부 전송 0 -->
+  <h2 style="font-size:var(--text-md);margin:var(--space-16) 0 var(--space-8)">이 화면에서 결정하기 <span class="ia-note" style="font-weight:400">— 이 브라우저에만 바로 저장 · <a href="decide/" target="_blank" rel="noopener">11항목 검토 · 제출 화면</a>과 연결</span></h2>
+  <div id="mluxIa"></div>
   <div class="ia-bar">
     <label>묶음 <select id="grp" class="form-select"><option value="top">TO-BE 대메뉴</option><option value="asIs">AS-IS 들어가는 곳</option><option value="help">도움말 카테고리</option><option value="searchType">통합검색 유형</option><option value="frame">화면 유형(프레임)</option></select></label>
     <label>보는 사람 <select id="who" class="form-select"><option value="all">전부(설계자)</option><option value="public">비로그인</option><option value="login">로그인</option></select></label>
@@ -40,6 +44,9 @@
   <h2 style="font-size:var(--text-md);margin-top:var(--space-24)">통합검색에 절대 나오지 않는 것</h2>
   <p id="never" class="ia-note"></p>
 </div>
+<script src="decide/items.js"></script>
+<script src="decide/panel.js"></script>
+<script>mluxPanel(document.getElementById('mluxIa'), ['ia', 'common'], { from: 'ia', fromLabel: 'IA 화면', reviewHref: 'decide/' });</script>
 <script>
 (async function(){
   const d = await (await fetch('data/ia.json')).json();

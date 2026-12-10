@@ -5,6 +5,7 @@
   const KEY = 'mlux-review-v1', BACKUP = KEY + '-before-reset', THEME = 'mlux-theme';
   const ITEMS = window.UX_ITEMS, N = ITEMS.length;
   const DEC = { adopt: '채택', hold: '보류', revise: '수정 요청' };
+  const FROM = { ia: 'IA 화면', review: '검토 화면' };
   const $ = id => document.getElementById(id);
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const now = () => Date.now();
@@ -70,7 +71,8 @@
   // ── 카드
   function cardHTML(x) {
     const s = st.items[x.id] || { d: '', g: {}, c: '' };
-    const badge = s.d ? '<span class="sh-badge ' + (s.d === 'adopt' ? 'is-done' : s.d === 'revise' ? 'is-est' : 'is-off') + '">' + DEC[s.d] + '</span>' : '<span class="sh-badge is-off">미검토</span>';
+    const badge = (s.d && s.from && s.from !== 'review' ? '<span class="dc-saved">' + esc(FROM[s.from] || s.from) + '에서 제출 ' + (s.at ? fmt(s.at).slice(5) : '') + '</span>' : '')
+      + (s.d ? '<span class="sh-badge ' + (s.d === 'adopt' ? 'is-done' : s.d === 'revise' ? 'is-est' : 'is-off') + '">' + DEC[s.d] + '</span>' : '<span class="sh-badge is-off">미검토</span>');
     const links = x.links.map(([t, h]) => '<a class="btn-link" href="../../' + h + '" target="_blank" rel="noopener">' + esc(t) + '<span class="material-icons" aria-hidden="true">open_in_new</span></a>').join('');
     const groups = x.groups.map(g => {
       const v = s.g[g.id];
@@ -106,7 +108,7 @@
   $('dcList').addEventListener('click', e => {
     const b = e.target.closest('button[data-id]'); if (!b) return;
     const x = ITEMS.find(i => i.id === b.dataset.id), s = it(x.id);
-    if (b.dataset.d) s.d = s.d === b.dataset.d ? '' : b.dataset.d;          // 한 번 더 누르면 풀린다
+    if (b.dataset.d) { s.d = s.d === b.dataset.d ? '' : b.dataset.d; s.at = s.d ? now() : 0; s.from = s.d ? 'review' : ''; }   // 한 번 더 누르면 풀린다
     else {
       const g = x.groups.find(q => q.id === b.dataset.g), o = b.dataset.o;
       if (g.multi) { const a = Array.isArray(s.g[g.id]) ? s.g[g.id] : []; s.g[g.id] = a.includes(o) ? a.filter(v => v !== o) : a.concat(o); }
@@ -160,7 +162,7 @@
     });
   }
   function model() {
-    const rows = ITEMS.map(x => { const s = st.items[x.id] || {}; return { no: x.no, id: x.id, title: x.title, decision: s.d || '', decisionLabel: s.d ? DEC[s.d] : '미검토', choices: chosen(x), recommended: x.rec, comment: s.c || '', updatedAt: s.t ? new Date(s.t).toISOString() : null }; });
+    const rows = ITEMS.map(x => { const s = st.items[x.id] || {}; return { no: x.no, id: x.id, title: x.title, decision: s.d || '', decisionLabel: s.d ? DEC[s.d] : '미검토', decidedAt: s.d && s.at ? new Date(s.at).toISOString() : null, decidedIn: s.d ? (FROM[s.from] || s.from || '검토 화면') : null, choices: chosen(x), recommended: x.rec, comment: s.c || '', updatedAt: s.t ? new Date(s.t).toISOString() : null }; });
     const by = k => rows.filter(r => r.decision === k);
     return { rows, adopt: by('adopt'), hold: by('hold'), revise: by('revise'), todo: rows.filter(r => !r.decision), done: rows.filter(r => r.decision).length };
   }
@@ -172,7 +174,7 @@
     L.push('- 진행: ' + m.done + ' / ' + N + ' · 채택 ' + m.adopt.length + ' · 보류 ' + m.hold.length + ' · 수정 요청 ' + m.revise.length + ' · 미검토 ' + m.todo.length);
     L.push('- 출처: https://yonghyeoncho-dev.github.io/maplelog-ux-architecture/ (이 브라우저에 저장된 검토 내용)', '');
     L.push('## 항목별 결과', '', '| # | 항목 | 결정 | 고른 안 |', '|---|---|---|---|');
-    m.rows.forEach(r => L.push('| ' + r.no + ' | ' + r.title + ' | ' + r.decisionLabel + ' | ' + (chTxt(r) || '—').replace(/\|/g, '/') + ' |'));
+    m.rows.forEach(r => L.push('| ' + r.no + ' | ' + r.title + ' | ' + r.decisionLabel + (r.decidedIn && r.decidedIn !== '검토 화면' ? ' (' + r.decidedIn + '에서 제출' + (r.decidedAt ? ' ' + fmt(Date.parse(r.decidedAt)).slice(5) : '') + ')' : '') + ' | ' + (chTxt(r) || '—').replace(/\|/g, '/') + ' |'));
     L.push('', '## 채택한 시안', '');
     (m.adopt.length ? m.adopt : [null]).forEach(r => L.push(r ? '- ' + r.no + '. ' + r.title + (chTxt(r) ? ' — ' + chTxt(r) : '') : '- 없음'));
     L.push('', '## 보류한 항목', '');
